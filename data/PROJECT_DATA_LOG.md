@@ -67,6 +67,8 @@ Record every material data change. Never overwrite a prior entry; append a new r
 | Date | Change ID | Area | Before | After | Files/URLs | Reason | Verified by |
 |---|---|---|---|---|---|---|---|
 | 2026-10-05 | `DATA-001` | Initial registry | No registry | Added candidate source registry and metadata template | This file; survey PDF | Establish provenance before extraction | Codex |
+| 2026-10-06 | `DATA-002` | Legal research validation | Survey catalogue only | Added official-source validation and expanded 14-domain map | `LEGAL_RESEARCH_VALIDATION.md` | Validate the survey and prevent a flat, incomplete labour corpus | Codex |
+| 2026-10-06 | `DATA-003` | Machine-readable preparation | Markdown-only notes | Added `source_registry.json`, `corpus_manifest.json`, and core extraction plan | `data/source_registry.json`; `data/corpus_manifest.json`; `data/corpus/CORE_EXTRACTION_PLAN.md` | Make corpus preparation reproducible before exact-text extraction | Codex |
 
 ## 6. Extraction and review log
 
@@ -92,6 +94,8 @@ Record every material data change. Never overwrite a prior entry; append a new r
 - [ ] Create independent dev/test qrels from manually reviewed policy cases.
 - [ ] Install and benchmark the selected Vietnamese-capable dense model.
 - [ ] Add tests that reject citations to `candidate`, `repealed`, or `unknown` sources for current-law answers.
+- [ ] Download and hash official source files, then extract exact article-level Markdown.
+- [ ] Create `corpus_2026-10-06_core_v1` after article-level review.
 
 ## 9. Update protocol
 
@@ -105,4 +109,3 @@ When changing project data:
 6. Update the change log and extraction log.
 7. Run validation and evaluation against the new snapshot.
 8. Commit the file and generated corpus changes together.
-

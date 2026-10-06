@@ -1,0 +1,25 @@
+{
+  "snapshot_id": "corpus_2026-10-06_core_v1",
+  "reference_date": "2026-10-05",
+  "created_at": "2026-10-06",
+  "source_registry": "data/source_registry.json",
+  "status": "metadata_prepared_text_extraction_pending",
+  "included_layers": {
+    "core": ["labor_code_consolidated_2026", "labor_code_2019", "labor_decree_145_2020"],
+    "optional_salary": ["minimum_wage_293_2025"],
+    "extended_not_indexed": ["employment_law_2025", "social_insurance_2024", "occupational_safety_law_2015", "trade_union_law_2024", "foreign_workers_219_2025", "retirement_age_135_2020"],
+    "separate_enforcement": ["penalties_283_2026"],
+    "specialized_not_indexed": ["overseas_workers_69_2020", "overseas_workers_decree_112_2021", "overseas_workers_amendment_372_2025"]
+  },
+  "initial_topic_scope": ["contract", "trial", "working_time", "overtime", "annual_leave"],
+  "excluded_until_reviewed": ["circulars", "technical_regulations", "local_regulations", "court_decisions", "unverified_summaries"],
+  "chunk_policy": {
+    "unit": "article_clause_point",
+    "preserve_original_text": true,
+    "required_locator": true,
+    "parent_context": true,
+    "duplicate_policy": "Do not index consolidated and superseded text as current evidence without legal-status filtering."
+  },
+  "approval_requirements": ["official_url", "official_pdf_url", "sha256", "issue_date", "effective_date", "amendment_chain", "reviewer", "verification_date", "article_locator", "citation_audit"],
+  "quality_gates": {"approved_chunk_locator_rate": 1.0, "citation_resolution_rate": 1.0, "current_answer_excludes_unknown_status": true, "unsupported_query_must_abstain": true}
+}
