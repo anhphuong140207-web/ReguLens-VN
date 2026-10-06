@@ -1,0 +1,4 @@
+{"query_id":"Q001","selected_text":"Thời gian thử việc cần được xác định theo loại công việc và thỏa thuận.","gold_ids":["DEMO-001::1","DEMO-001::2"]}
+{"query_id":"Q002","selected_text":"Chính sách làm thêm cần nêu quy trình phê duyệt.","gold_ids":["DEMO-002::1","DEMO-002::2"]}
+{"query_id":"Q003","selected_text":"Tôi muốn biết quy định về bảo hiểm trong corpus.","gold_ids":[]}
+

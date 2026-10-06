@@ -1,0 +1,9 @@
+{
+  "corpus_snapshot_id": "demo_v0",
+  "dense_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "top_k": 5,
+  "parent_context": true,
+  "prompt_version": "v1",
+  "min_evidence_score": 0.0
+}
+
