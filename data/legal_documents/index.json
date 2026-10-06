@@ -1,0 +1,158 @@
+{
+  "index_id": "regulens_vn_legal_documents",
+  "source_file": "regulens_toan_bo_luat_va_nghi_dinh_from_survey.txt",
+  "document_count": 25,
+  "status": "metadata_only_not_legal_text",
+  "documents": [
+    {
+      "document_id": "BLLD2019",
+      "document_number": "45/2019/QH14",
+      "path": "data/legal_documents/BLLD2019.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "BLLD_VBHN_2026",
+      "document_number": "18/VBHN-VPQH",
+      "path": "data/legal_documents/BLLD_VBHN_2026.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "LUAT_VIEC_LAM_2025",
+      "document_number": "74/2025/QH15",
+      "path": "data/legal_documents/LUAT_VIEC_LAM_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "LUAT_ATVSLD_2015",
+      "document_number": "84/2015/QH13",
+      "path": "data/legal_documents/LUAT_ATVSLD_2015.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "LUAT_BHXH_2024",
+      "document_number": "41/2024/QH15",
+      "path": "data/legal_documents/LUAT_BHXH_2024.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "LUAT_CONG_DOAN_2024",
+      "document_number": "50/2024/QH15",
+      "path": "data/legal_documents/LUAT_CONG_DOAN_2024.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "LUAT_NLD_NUOC_NGOAI_2020",
+      "document_number": "69/2020/QH14",
+      "path": "data/legal_documents/LUAT_NLD_NUOC_NGOAI_2020.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND145_2020",
+      "document_number": "145/2020/NĐ-CP",
+      "path": "data/legal_documents/ND145_2020.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND135_2020",
+      "document_number": "135/2020/NĐ-CP",
+      "path": "data/legal_documents/ND135_2020.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND293_2025",
+      "document_number": "293/2025/NĐ-CP",
+      "path": "data/legal_documents/ND293_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND219_2025",
+      "document_number": "219/2025/NĐ-CP",
+      "path": "data/legal_documents/ND219_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND283_2026",
+      "document_number": "283/2026/NĐ-CP",
+      "path": "data/legal_documents/ND283_2026.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND318_2025",
+      "document_number": "318/2025/NĐ-CP",
+      "path": "data/legal_documents/ND318_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND338_2025",
+      "document_number": "338/2025/NĐ-CP",
+      "path": "data/legal_documents/ND338_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND352_2025",
+      "document_number": "352/2025/NĐ-CP",
+      "path": "data/legal_documents/ND352_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND374_2025",
+      "document_number": "374/2025/NĐ-CP",
+      "path": "data/legal_documents/ND374_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND158_2025",
+      "document_number": "158/2025/NĐ-CP",
+      "path": "data/legal_documents/ND158_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND159_2025",
+      "document_number": "159/2025/NĐ-CP",
+      "path": "data/legal_documents/ND159_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND176_2025",
+      "document_number": "176/2025/NĐ-CP",
+      "path": "data/legal_documents/ND176_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND274_2025",
+      "document_number": "274/2025/NĐ-CP",
+      "path": "data/legal_documents/ND274_2025.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND39_2016",
+      "document_number": "39/2016/NĐ-CP",
+      "path": "data/legal_documents/ND39_2016.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND44_2016",
+      "document_number": "44/2016/NĐ-CP",
+      "path": "data/legal_documents/ND44_2016.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND88_2020",
+      "document_number": "88/2020/NĐ-CP",
+      "path": "data/legal_documents/ND88_2020.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND105_2026",
+      "document_number": "105/2026/NĐ-CP",
+      "path": "data/legal_documents/ND105_2026.json",
+      "review_state": "metadata_only"
+    },
+    {
+      "document_id": "ND112_2021",
+      "document_number": "112/2021/NĐ-CP",
+      "path": "data/legal_documents/ND112_2021.json",
+      "review_state": "metadata_only"
+    }
+  ]
+}

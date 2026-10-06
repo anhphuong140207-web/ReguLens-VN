@@ -69,6 +69,7 @@ Record every material data change. Never overwrite a prior entry; append a new r
 | 2026-10-05 | `DATA-001` | Initial registry | No registry | Added candidate source registry and metadata template | This file; survey PDF | Establish provenance before extraction | Codex |
 | 2026-10-06 | `DATA-002` | Legal research validation | Survey catalogue only | Added official-source validation and expanded 14-domain map | `LEGAL_RESEARCH_VALIDATION.md` | Validate the survey and prevent a flat, incomplete labour corpus | Codex |
 | 2026-10-06 | `DATA-003` | Machine-readable preparation | Markdown-only notes | Added `source_registry.json`, `corpus_manifest.json`, and core extraction plan | `data/source_registry.json`; `data/corpus_manifest.json`; `data/corpus/CORE_EXTRACTION_PLAN.md` | Make corpus preparation reproducible before exact-text extraction | Codex |
+| 2026-10-06 | `DATA-004` | Survey document inventory | 14-source registry | Generated separate metadata JSON files for all 25 survey-listed documents | `data/legal_documents/*.json` | Ensure no law/decree listed in the survey is omitted from the data plan | Codex |
 
 ## 6. Extraction and review log
 
