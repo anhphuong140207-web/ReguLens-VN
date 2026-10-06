@@ -1,0 +1,56 @@
+"""Validate ReguLens article-level JSONL records without approving legal content."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+REQUIRED = {
+    "chunk_id", "provision_id", "document_id", "document_number", "document_title",
+    "article_number", "locator", "citation_text", "raw_text", "embedding_text",
+    "source_url", "source_type", "parent_ids", "related_ids", "validity_status",
+    "review_state", "snapshot_id", "text_hash", "text_hash_algorithm", "schema_version"
+}
+
+
+def main(path: str) -> int:
+    errors: list[str] = []
+    seen: set[str] = set()
+    for line_no, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as exc:
+            errors.append(f"line {line_no}: invalid JSON: {exc}")
+            continue
+        missing = REQUIRED - row.keys()
+        if missing:
+            errors.append(f"line {line_no}: missing {sorted(missing)}")
+        chunk_id = row.get("chunk_id")
+        if chunk_id in seen:
+            errors.append(f"line {line_no}: duplicate chunk_id {chunk_id}")
+        seen.add(chunk_id)
+        if not isinstance(row.get("raw_text"), str) or not row.get("raw_text", "").strip():
+            errors.append(f"line {line_no}: raw_text is empty")
+        if row.get("review_state") == "approved" and row.get("validity_status") == "effective_candidate":
+            errors.append(f"line {line_no}: candidate validity cannot be approved")
+        if row.get("text_hash_algorithm") == "md5":
+            expected = hashlib.md5(row["raw_text"].encode("utf-8")).hexdigest()
+            if row.get("text_hash") != expected:
+                errors.append(f"line {line_no}: md5 does not match raw_text")
+        if row.get("text_hash_algorithm") == "sha256":
+            expected = hashlib.sha256(row["raw_text"].encode("utf-8")).hexdigest()
+            if row.get("text_hash") != expected:
+                errors.append(f"line {line_no}: sha256 does not match raw_text")
+    if errors:
+        print("\\n".join(errors))
+        return 1
+    print(f"Valid JSONL: {len(seen)} record(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 else "data/legal_corpus.jsonl"))
+

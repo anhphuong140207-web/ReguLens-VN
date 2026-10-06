@@ -7,5 +7,6 @@ __pycache__/
 data/index/
 data/runs/
 outputs/
+data/raw/
 .streamlit/secrets.toml
 *.pdf
