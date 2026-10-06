@@ -1,9 +1,11 @@
 {
   "snapshot_id": "corpus_2026-10-06_core_v1",
+  "schema_version": "1.0",
   "reference_date": "2026-10-05",
-  "created_at": "2026-10-06",
+  "created_at": "2026-10-06T08:55:00+07:00",
   "source_registry": "data/source_registry.json",
   "status": "metadata_prepared_text_extraction_pending",
+  "jurisdiction": {"country": "VN", "legal_system": "Vietnam", "language": "vi"},
   "included_layers": {
     "core": ["labor_code_consolidated_2026", "labor_code_2019", "labor_decree_145_2020"],
     "optional_salary": ["minimum_wage_293_2025"],
@@ -18,8 +20,50 @@
     "preserve_original_text": true,
     "required_locator": true,
     "parent_context": true,
-    "duplicate_policy": "Do not index consolidated and superseded text as current evidence without legal-status filtering."
+    "embed_with_parent_headers": true,
+    "stable_chunk_ids": true,
+    "duplicate_policy": {
+      "allow_storage": true,
+      "allow_indexing": true,
+      "current_evidence_requires_legal_status_filter": true,
+      "rule": "Do not use consolidated and superseded text together as current evidence unless the applicable legal status and reference date have been resolved."
+    }
   },
-  "approval_requirements": ["official_url", "official_pdf_url", "sha256", "issue_date", "effective_date", "amendment_chain", "reviewer", "verification_date", "article_locator", "citation_audit"],
-  "quality_gates": {"approved_chunk_locator_rate": 1.0, "citation_resolution_rate": 1.0, "current_answer_excludes_unknown_status": true, "unsupported_query_must_abstain": true}
+  "legal_status_policy": {
+    "allowed_current_statuses": ["effective", "partially_effective"],
+    "excluded_current_statuses": ["expired", "repealed", "superseded", "unknown"],
+    "unknown_status_behavior": "exclude_from_current_answer",
+    "reference_date_required": true
+  },
+  "approval_requirements": {
+    "provenance": ["official_url", "official_pdf_url", "sha256"],
+    "document_metadata": ["issue_date", "effective_date"],
+    "legal_status": ["amendment_chain"],
+    "review": ["reviewer", "verification_date"],
+    "citation": ["article_locator", "citation_audit"]
+  },
+  "quality_gates": {
+    "approved_chunk_locator_rate": 1.0,
+    "citation_resolution_rate": 1.0,
+    "approved_chunk_source_resolution_rate": 1.0,
+    "approved_chunk_hash_rate": 1.0,
+    "current_answer_excludes_unknown_status": true,
+    "current_answer_requires_reference_date": true,
+    "unsupported_query_must_abstain": true,
+    "citation_must_resolve_to_source": true
+  },
+  "retrieval_policy": {
+    "default_layer": "core",
+    "filter_by_reference_date": true,
+    "filter_by_legal_status": true,
+    "prefer_consolidated_text": true,
+    "fallback_to_original_and_amendments": true,
+    "include_superseded_for_historical_queries": true,
+    "exclude_unapproved_chunks": true
+  },
+  "answer_policy": {
+    "current_law_questions": {"require_effective_status": true, "require_citation": true, "allow_unknown_status": false},
+    "historical_questions": {"allow_superseded_sources": true, "require_date_alignment": true},
+    "insufficient_evidence": {"action": "abstain", "message_class": "insufficient_verified_legal_evidence"}
+  }
 }
