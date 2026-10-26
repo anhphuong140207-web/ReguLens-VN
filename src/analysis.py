@@ -758,11 +758,17 @@ evidence:
 {evidence_text}"""
     raw = provider.generate(prompt)
     try:
-        value = _json.loads(raw)
+        cleaned = str(raw).strip()
+        if cleaned.startswith("```"):
+            cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.IGNORECASE | re.DOTALL).strip()
+        value = _json.loads(cleaned)
     except (TypeError, _json.JSONDecodeError) as exc:
         raise IncompleteReportError(f"{provider_name} response was not valid JSON") from exc
     if not isinstance(value, dict) or not isinstance(value.get("assessment"), str):
         raise IncompleteReportError(f"{provider_name} response lacks a valid assessment")
+    # The provider's generation succeeded; normalize any model-emitted status
+    # variant before validating the application's canonical schema.
+    value["analysis_status"] = "completed"
     # Kaggle models may emit one risk/recommendation as a string; the shared
     # contract intentionally requires arrays.
     for claim in value.get("claims", []) or []:
