@@ -2,8 +2,13 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from time import perf_counter
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.prepare import load_corpus
 from src.retrieval import Retriever
@@ -17,7 +22,7 @@ def metrics(results: list[dict], gold: list[str], k: int) -> tuple[float, float]
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parents[1]
+    root = ROOT
     chunks = load_corpus(root / "data" / "corpus")
     retriever = Retriever(chunks)
     queries = [json.loads(line) for line in (root / "data" / "eval" / "queries.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]

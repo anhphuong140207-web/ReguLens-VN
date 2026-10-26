@@ -1,0 +1,7 @@
+datasets==3.5.1
+transformers>=4.51.0
+trl>=0.15.2
+peft>=0.14.0
+accelerate>=1.5.2
+bitsandbytes>=0.45.3
+unsloth==2025.4.7

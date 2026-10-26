@@ -10,3 +10,14 @@ outputs/
 data/raw/
 .streamlit/secrets.toml
 *.pdf
+!docs/*.pdf
+
+# Local research/import artifacts and generated benchmark output.
+download/
+external/
+.tmp-*/
+.tools/
+retrieval_benchmark.json
+data/eval/review_bundle.md
+data/eval/REVIEW_QUEUE.md
+data/document_id_mapping.json

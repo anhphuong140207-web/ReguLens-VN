@@ -12,6 +12,11 @@ REQUIRED = {
     "source_url", "source_type", "parent_ids", "related_ids", "validity_status",
     "review_state", "snapshot_id", "text_hash", "text_hash_algorithm", "schema_version"
 }
+REQUIRED_DRAFT = {
+    "chunk_id", "provision_id", "document_id", "document_number", "document_title",
+    "article_number", "locator", "citation_text", "raw_text", "source_url",
+    "source_type", "validity_status", "review_state", "snapshot_id", "schema_version"
+}
 
 
 def main(path: str) -> int:
@@ -25,7 +30,8 @@ def main(path: str) -> int:
         except json.JSONDecodeError as exc:
             errors.append(f"line {line_no}: invalid JSON: {exc}")
             continue
-        missing = REQUIRED - row.keys()
+        required = REQUIRED_DRAFT if row.get("review_state") == "needs_human_verification" else REQUIRED
+        missing = required - row.keys()
         if missing:
             errors.append(f"line {line_no}: missing {sorted(missing)}")
         chunk_id = row.get("chunk_id")

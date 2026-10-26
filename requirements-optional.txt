@@ -1,0 +1,6 @@
+# Dense retrieval; downloads PyTorch and can require multiple GB.
+sentence-transformers>=3.0
+
+# OCR for image-only PDFs; not required to run the Streamlit demo.
+pymupdf>=2.0
+rapidocr_onnxruntime>=1.4

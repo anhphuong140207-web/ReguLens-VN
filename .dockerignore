@@ -1,0 +1,15 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+.streamlit/secrets.toml
+data/index
+data/runs
+data/raw
+outputs
+download
+*.pdf
+*.pt
+*.bin

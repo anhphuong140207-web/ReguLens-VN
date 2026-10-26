@@ -1,5 +1,5 @@
 {
-  "corpus_snapshot_id": "demo_v0",
+  "corpus_snapshot_id": "corpus_2026-10-06_core_v1",
   "dense_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "top_k": 5,
   "parent_context": true,

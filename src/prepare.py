@@ -35,6 +35,10 @@ def load_corpus(corpus_dir: str | Path) -> list[Chunk]:
             continue
         document_id = path.stem
         meta = {m.group(1).strip().lower().replace(" ", "_"): m.group(2).strip() for m in META_RE.finditer(raw)}
+        # Planning/README Markdown is not evidence. A source identifier is
+        # required before a file can enter the retrieval index.
+        if not meta.get("source_id"):
+            continue
         for idx, heading in enumerate(headings):
             start = heading.end()
             end = headings[idx + 1].start() if idx + 1 < len(headings) else len(raw)
