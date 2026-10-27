@@ -77,6 +77,10 @@ st.warning("Đây là công cụ nghiên cứu, không phải tư vấn pháp l�
 @st.cache_resource
 def resources(enable_dense: bool, corpus_fingerprint: str):
     legal_chunks = load_legal_corpus(ROOT / "data" / "legal_corpus.jsonl")
+    if os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}:
+        draft_path = ROOT / "data" / "survey" / "survey_draft_corpus.jsonl"
+        if draft_path.exists():
+            legal_chunks.extend(load_legal_corpus(draft_path, include_unapproved=True, include_unknown_status=True))
     if legal_chunks:
         return legal_chunks, Retriever(legal_chunks, dense_model=DENSE_MODEL if enable_dense else None), True
     demo_chunks = load_corpus(ROOT / "data" / "corpus")

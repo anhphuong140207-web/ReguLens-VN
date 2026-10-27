@@ -6,6 +6,7 @@ Thư mục này lưu bộ survey danh mục luật, bộ luật, văn bản hợ
 
 - `survey_labor_laws.pdf`: bản PDF survey gốc.
 - `survey_catalog_utf8.txt`: bản văn bản UTF-8 đã sửa lỗi mã hóa để tra cứu.
+- `survey_draft_corpus.jsonl`: 51 chunk draft được tạo từ toàn bộ catalog, chỉ bật khi `REGULENS_INCLUDE_SURVEY_DRAFTS=true`.
 
 ## Trạng thái dữ liệu
 
