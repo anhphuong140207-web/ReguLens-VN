@@ -1,0 +1,73 @@
+{
+  "snapshot_date": "2026-10-27",
+  "status": "research_candidates_only",
+  "warning": "Các bản ghi chưa phải evidence approved; phải đối chiếu PDF chính thức và human review trước khi nhập legal_corpus.jsonl.",
+  "records": [
+    {
+      "document_id": "BLLD_VBHN_18_2026",
+      "title": "Văn bản hợp nhất Bộ luật Lao động",
+      "document_number": "18/VBHN-VPQH",
+      "document_type": "van_ban_hop_nhat",
+      "issued_date": "2026-02-12",
+      "effective_status": "reference_current_snapshot",
+      "scope": ["hợp đồng lao động", "thử việc", "tiền lương", "thời giờ làm việc", "nghỉ ngơi", "kỷ luật", "tranh chấp"],
+      "official_source": "https://vanban.chinhphu.vn/?docid=217002&pageid=27160",
+      "review_state": "needs_human_verification"
+    },
+    {
+      "document_id": "LUAT_VIEC_LAM_74_2025",
+      "title": "Luật Việc làm",
+      "document_number": "74/2025/QH15",
+      "document_type": "luat",
+      "issued_date": "2025-06-16",
+      "effective_date": "2026-01-01",
+      "scope": ["việc làm", "dịch vụ việc làm", "bảo hiểm thất nghiệp"],
+      "official_source": "https://vanban.chinhphu.vn/?classid=1&docid=214560&pageid=27160",
+      "review_state": "needs_human_verification"
+    },
+    {
+      "document_id": "LUAT_BHXH_41_2024",
+      "title": "Luật Bảo hiểm xã hội",
+      "document_number": "41/2024/QH15",
+      "document_type": "luat",
+      "issued_date": "2024-06-29",
+      "effective_date": "2025-07-01",
+      "scope": ["bảo hiểm xã hội bắt buộc", "bảo hiểm xã hội tự nguyện", "chế độ bảo hiểm"],
+      "official_source": "https://vanban.chinhphu.vn/?classid=1&docid=211199&orggroupid=1&pageid=27160",
+      "review_state": "needs_human_verification"
+    },
+    {
+      "document_id": "ND_145_2020",
+      "title": "Quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động về điều kiện lao động và quan hệ lao động",
+      "document_number": "145/2020/NĐ-CP",
+      "document_type": "nghi_dinh",
+      "issued_date": "2020-12-14",
+      "effective_date": "2021-02-01",
+      "scope": ["điều kiện lao động", "quan hệ lao động", "tiền lương", "thời giờ làm việc", "kỷ luật lao động"],
+      "official_source": "https://vanban.chinhphu.vn/default.aspx?docid=201967&pageid=27160",
+      "review_state": "needs_amendment_and_currentness_review"
+    },
+    {
+      "document_id": "ND_337_2025",
+      "title": "Quy định về hợp đồng lao động điện tử",
+      "document_number": "337/2025/NĐ-CP",
+      "document_type": "nghi_dinh",
+      "issued_date": "2025-12-24",
+      "effective_date": "2026-01-01",
+      "scope": ["hợp đồng lao động điện tử"],
+      "official_source": "https://vanban.chinhphu.vn/?classid=1&docid=216284&orggroupid=2&pageid=27160",
+      "review_state": "needs_human_verification"
+    },
+    {
+      "document_id": "TT_08_2026_TT_BNV",
+      "title": "Hướng dẫn một số điều của Nghị định về hợp đồng lao động điện tử",
+      "document_number": "08/2026/TT-BNV",
+      "document_type": "thong_tu",
+      "issued_date": "2026-05-15",
+      "effective_date": "2026-07-01",
+      "scope": ["hợp đồng lao động điện tử"],
+      "official_source": "https://vanban.chinhphu.vn/?classid=0&docid=218200&pageid=27160",
+      "review_state": "needs_human_verification"
+    }
+  ]
+}
