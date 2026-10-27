@@ -33,6 +33,7 @@ Không commit các giá trị secret vào GitHub. Nếu Kaggle hết hạn hoặ
 LLM_PROVIDER = "groq"
 GROQ_API_KEY = "..."
 GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_MAX_OUTPUT_TOKENS = "1200"
 ```
 
 ## Lưu ý dữ liệu

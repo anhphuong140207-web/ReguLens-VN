@@ -21,6 +21,10 @@ class GroqProvider(LLMProvider):
         self.api_key = api_key or os.getenv("GROQ_API_KEY", "").strip()
         self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip()
         self.timeout = timeout or float(os.getenv("GROQ_REQUEST_TIMEOUT_SECONDS", "60"))
+        try:
+            self.max_output_tokens = max(256, int(os.getenv("GROQ_MAX_OUTPUT_TOKENS", "1200")))
+        except ValueError:
+            self.max_output_tokens = 1200
 
     def generate(self, prompt: str) -> str:
         if not self.api_key:
@@ -34,10 +38,18 @@ class GroqProvider(LLMProvider):
                 timeout=self.timeout,
                 max_retries=0,
             )
+            request = {
+                "model": self.model,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0,
+                "max_tokens": self.max_output_tokens,
+            }
+            # gpt-oss reasoning responses can fail Groq's JSON-mode validator;
+            # the application validates/parses JSON after receiving text.
+            if not self.model.startswith("openai/gpt-oss"):
+                request["response_format"] = {"type": "json_object"}
             response = client.chat.completions.create(
-                model=self.model,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0,
+                **request,
             )
             content = response.choices[0].message.content
             if not content:
