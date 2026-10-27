@@ -246,7 +246,7 @@ If unsupported by evidence, say that no legal risk was found from the supplied s
 List numbers, conditions, or requirements not found in evidence.
 ### 5. Hành động đề xuất
 Identify text to change or facts the user must provide.
-Do not use a code fence. Do not reveal chain-of-thought or internal reasoning. Keep `detailed_analysis` to at most 60 words per claim and `assessment` to at most 220 words. Use only the minimum evidence needed for each conclusion."""
+Do not use a code fence. Do not reveal chain-of-thought or internal reasoning. Keep `detailed_analysis` to at most 45 words per claim and `assessment` to at most 150 words. Use only the minimum evidence needed for each conclusion."""
 
 def citation_quote(text: str, limit: int = 240) -> str:
     if len(text) <= limit:
