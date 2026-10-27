@@ -815,19 +815,23 @@ if st.button(
             sort_keys=True,
         ).encode("utf-8")
     ).hexdigest()
-    review = (
-        generate_review(
-            selected_text,
-            known_facts,
-            evidence,
-            document_id=review_document_id,
-            trace_id=trace_id,
-            request_id=request_id,
-            idempotency_key=idempotency_key,
-        )
-        if enable_generation
-        else retrieval_only_review(evidence)
-    )
+    if enable_generation:
+        with st.status("Đang sinh nhận xét bằng LLM...", expanded=False) as generation_status:
+            review = generate_review(
+                selected_text,
+                known_facts,
+                evidence,
+                document_id=review_document_id,
+                trace_id=trace_id,
+                request_id=request_id,
+                idempotency_key=idempotency_key,
+            )
+            generation_status.update(
+                label="Đã nhận phản hồi LLM" if review.get("analysis_status") == "success" else "LLM không hoàn tất",
+                state="complete" if review.get("analysis_status") == "success" else "error",
+            )
+    else:
+        review = retrieval_only_review(evidence)
     log_stage(
         "api_response",
         trace_id=trace_id,
