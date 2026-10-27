@@ -33,7 +33,7 @@ _GEMINI_COOLDOWN_SECONDS = 60.0
 _GEMINI_QUOTA_UNTIL = 0.0
 _DEFAULT_REPORT_MAX_OUTPUT_TOKENS = 8192
 _DEFAULT_REPORT_RETRY_MAX_OUTPUT_TOKENS = 12288
-_PROMPT_VERSION = "legal-review-json-v3"
+_PROMPT_VERSION = "legal-review-json-v4-vi"
 _ANALYSIS_CACHE_TTL_SECONDS = 900.0
 _ANALYSIS_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
 _ANALYSIS_IDEMPOTENCY: dict[str, tuple[float, str]] = {}
@@ -234,7 +234,7 @@ def _generate_cached(
         raise RuntimeError("No Gemini model is configured")
 
 
-REPORT_INSTRUCTION = """Return JSON with keys document_id, analysis_status, claims, assessment, citations, risks, recommendations, missing_information. `claims` MUST be a list with one object per Điều/mệnh đề and keys `claim_id`, `original_text`, `compliance_status`, `detailed_analysis`, `evidence_refs`, `risks`, `recommendations`. `claim_id` MUST be stable for the same claim and MUST NOT depend on array position. `detailed_analysis` MUST contain the complete detailed reasoning for that claim; never omit it or replace it with an ellipsis. Each compliance_status MUST be exactly one of: violation, no_violation_found, need_more_information, no_evidence. `evidence_refs` MUST contain only IDs from the supplied evidence.
+REPORT_INSTRUCTION = """Return JSON with keys document_id, analysis_status, claims, assessment, citations, risks, recommendations, missing_information. ALL USER-FACING CONTENT MUST BE IN VIETNAMESE ONLY (TIẾNG VIỆT): assessment, detailed_analysis, risks, recommendations, missing_information, and citation explanations. Preserve legal names and quoted evidence, but never write the explanation in English. `claims` MUST be a list with one object per Điều/mệnh đề and keys `claim_id`, `original_text`, `compliance_status`, `detailed_analysis`, `evidence_refs`, `risks`, `recommendations`. `claim_id` MUST be stable for the same claim and MUST NOT depend on array position. `detailed_analysis` MUST contain the complete detailed reasoning for that claim; never omit it or replace it with an ellipsis. Each compliance_status MUST be exactly one of: violation, no_violation_found, need_more_information, no_evidence. `evidence_refs` MUST contain only IDs from the supplied evidence.
 
 assessment MUST be a Vietnamese Markdown report with exactly these five sections:
 ### 1. Kết luận tuân thủ
