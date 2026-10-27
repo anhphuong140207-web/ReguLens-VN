@@ -95,7 +95,10 @@ with st.sidebar:
 
 LEGAL_CORPUS_PATH = ROOT / "data" / "legal_corpus.jsonl"
 chunks, retriever, using_legal_corpus = resources(method in {"dense", "hybrid"}, file_fingerprint(LEGAL_CORPUS_PATH))
-if using_legal_corpus:
+include_survey_drafts = os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}
+if include_survey_drafts and using_legal_corpus:
+    st.warning("Dang dung corpus approved kem survey draft chua kiem duyet — chi dung de test retrieval, khong dung lam ket luan phap ly.")
+if using_legal_corpus and not include_survey_drafts:
     st.success("Đang dùng corpus pháp lý đã approved.")
 else:
     st.warning("Chưa có chunk pháp lý approved; hệ thống đang dùng corpus DEMO.")
