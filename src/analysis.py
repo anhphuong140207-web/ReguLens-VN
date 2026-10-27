@@ -91,7 +91,7 @@ def _model_candidates() -> list[str]:
     return list(dict.fromkeys([primary, *configured]))[: 1 + max_fallbacks]
 
 
-def _stable_analysis_key(selected_text: str, evidence: list[dict[str, Any]], model: str, document_id: str = "") -> str:
+def _stable_analysis_key(selected_text: str, evidence: list[dict[str, Any]], model: str, document_id: str = "", known_facts: dict[str, Any] | None = None) -> str:
     evidence_payload = []
     for item in sorted(evidence, key=lambda value: _evidence_id(value)):
         evidence_payload.append({
@@ -105,6 +105,7 @@ def _stable_analysis_key(selected_text: str, evidence: list[dict[str, Any]], mod
         "evidence": evidence_payload,
         "model": model,
         "document_id": document_id,
+        "known_facts": known_facts or {},
         "prompt_version": _PROMPT_VERSION,
     }, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -936,10 +937,31 @@ def generate_review(
     if not evidence:
         return empty_analysis("Không tìm thấy evidence trong corpus hiện tại.", evidence)
     provider_name = os.getenv("LLM_PROVIDER", "kaggle").lower()
+    cache_model = (
+        f"{provider_name}:{os.getenv('GROQ_MODEL' if provider_name == 'groq' else 'KAGGLE_MODEL', '')}"
+    )
+    provider_cache_key = _stable_analysis_key(
+        selected_text, evidence, cache_model, document_id, known_facts
+    )
+    cached_result = _cache_get(provider_cache_key)
+    if cached_result is not None:
+        cached_result["cache_hit"] = True
+        log_stage(
+            "llm_cache_hit",
+            trace_id=trace_id,
+            request_id=request_id,
+            provider=provider_name,
+            model=cache_model,
+            cache_key=provider_cache_key[:12],
+        )
+        return cached_result
     if provider_name == "kaggle":
         try:
             generated = _generate_with_kaggle(selected_text, known_facts, evidence, document_id=document_id)
-            return _with_response_schema(generated, evidence, analysis_status="success")
+            result = _with_response_schema(generated, evidence, analysis_status="success")
+            result["cache_hit"] = False
+            _cache_put(provider_cache_key, result)
+            return result
         except Exception as kaggle_error:
             # Groq is an explicit secondary provider only when configured.
             if os.getenv("GROQ_API_KEY", "").strip():
@@ -947,6 +969,8 @@ def generate_review(
                     generated = _generate_with_groq(selected_text, known_facts, evidence, document_id=document_id)
                     result = _with_response_schema(generated, evidence, analysis_status="success")
                     result["fallback_reason"] = "kaggle_failed"
+                    result["cache_hit"] = False
+                    _cache_put(provider_cache_key, result)
                     return result
                 except Exception as groq_error:
                     kaggle_error = RuntimeError(f"Kaggle: {kaggle_error}; Groq fallback: {groq_error}")
@@ -971,7 +995,10 @@ def generate_review(
     if provider_name == "groq":
         try:
             generated = _generate_with_groq(selected_text, known_facts, evidence, document_id=document_id)
-            return _with_response_schema(generated, evidence, analysis_status="success")
+            result = _with_response_schema(generated, evidence, analysis_status="success")
+            result["cache_hit"] = False
+            _cache_put(provider_cache_key, result)
+            return result
         except Exception as exc:
             return _with_response_schema(
                 {
