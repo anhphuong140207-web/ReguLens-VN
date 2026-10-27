@@ -81,6 +81,8 @@ def resources(enable_dense: bool, corpus_fingerprint: str):
         draft_path = ROOT / "data" / "survey" / "survey_draft_corpus.jsonl"
         if draft_path.exists():
             legal_chunks.extend(load_legal_corpus(draft_path, include_unapproved=True, include_unknown_status=True))
+        for ocr_path in sorted((ROOT / "data" / "survey").glob("ocr_draft_corpus*.jsonl")):
+            legal_chunks.extend(load_legal_corpus(ocr_path, include_unapproved=True, include_unknown_status=True))
     if legal_chunks:
         return legal_chunks, Retriever(legal_chunks, dense_model=DENSE_MODEL if enable_dense else None), True
     demo_chunks = load_corpus(ROOT / "data" / "corpus")
@@ -94,7 +96,11 @@ with st.sidebar:
     known_facts_raw = st.text_area("Known facts (JSON tùy chọn)", '{"job_category": null}')
 
 LEGAL_CORPUS_PATH = ROOT / "data" / "legal_corpus.jsonl"
-chunks, retriever, using_legal_corpus = resources(method in {"dense", "hybrid"}, file_fingerprint(LEGAL_CORPUS_PATH))
+_corpus_files = [LEGAL_CORPUS_PATH]
+if os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}:
+    _corpus_files.extend((ROOT / "data" / "survey").glob("*draft_corpus*.jsonl"))
+_corpus_fingerprint = "|".join(file_fingerprint(path) for path in sorted(_corpus_files) if path.exists())
+chunks, retriever, using_legal_corpus = resources(method in {"dense", "hybrid"}, _corpus_fingerprint)
 include_survey_drafts = os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}
 if include_survey_drafts and using_legal_corpus:
     st.warning("Dang dung corpus approved kem survey draft chua kiem duyet — chi dung de test retrieval, khong dung lam ket luan phap ly.")
