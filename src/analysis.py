@@ -805,6 +805,10 @@ evidence:
     value["provider"] = provider_name
     value["model"] = os.getenv("GROQ_MODEL" if provider_name == "groq" else "KAGGLE_MODEL", "")
     value["assessment"] = _repair_kaggle_report(value["assessment"], propositions)
+    # Some providers use an ellipsis as a formatting placeholder even when
+    # all required sections are present. Remove only that marker before the
+    # strict report validator; incomplete sections still fail validation.
+    value["assessment"] = re.sub(r"(?:\.\.\.|…)", "", value["assessment"])
     report_errors = validate_report(value["assessment"], evidence, proposition_results=propositions, mode="production")
     if report_errors:
         raise IncompleteReportError(f"{provider_name} report validation failed: " + " | ".join(report_errors))

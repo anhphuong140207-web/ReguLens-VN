@@ -22,9 +22,9 @@ class GroqProvider(LLMProvider):
         self.model = model or os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip()
         self.timeout = timeout or float(os.getenv("GROQ_REQUEST_TIMEOUT_SECONDS", "60"))
         try:
-            self.max_output_tokens = max(256, int(os.getenv("GROQ_MAX_OUTPUT_TOKENS", "800")))
+            self.max_output_tokens = max(256, int(os.getenv("GROQ_MAX_OUTPUT_TOKENS", "1400")))
         except ValueError:
-            self.max_output_tokens = 800
+            self.max_output_tokens = 1400
 
     def generate(self, prompt: str) -> str:
         if not self.api_key:
