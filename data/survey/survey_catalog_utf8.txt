@@ -1,0 +1,560 @@
+REGULENS VN
+DANH MỤC LUẬT, BỘ LUẬT, VĂN BẢN HỢP NHẤT VÀ TOÀN BỘ NGHỊ ĐỊNH
+LIÊN QUAN ĐẾN PHÁP LUẬT LAO ĐỘNG VIỆT NAM
+
+Nguồn: ReGuLens_Survey các luật và nghị định liên quan lao động.pdf
+Ngày tham chiếu trong tài liệu: 05/10/2026
+Phạm vi: Luật, Bộ luật, Văn bản hợp nhất và Nghị định cấp trung ương được liệt kê trong PDF survey.
+
+======================================================================
+I. LUẬT, BỘ LUẬT VÀ VĂN BẢN HỢP NHẤT
+======================================================================
+
+1. BỘ LUẬT LAO ĐỘNG SỐ 45/2019/QH14
+
+Tên văn bản:
+Bộ luật Lao động.
+
+Số ký hiệu:
+45/2019/QH14.
+
+Cơ quan ban hành:
+Quốc hội.
+
+Ngày ban hành:
+20/11/2019.
+
+Ngày có hiệu lực:
+01/01/2021.
+
+Vai trò:
+Đây là văn bản nền tảng của pháp luật lao động Việt Nam, điều chỉnh quan hệ giữa người lao động và người sử dụng lao động.
+
+Các nhóm nội dung chính:
+Bao gồm việc làm; tuyển dụng; hợp đồng lao động; thử việc; giáo dục nghề nghiệp; đối thoại tại nơi làm việc; thương lượng tập thể; thỏa ước lao động tập thể; tiền lương; thời giờ làm việc; thời giờ nghỉ ngơi; kỷ luật lao động; trách nhiệm vật chất; lao động nữ; lao động chưa thành niên; lao động cao tuổi; người lao động nước ngoài; giải quyết tranh chấp lao động; đình công và quản lý nhà nước về lao động.
+
+Vai trò đối với ReguLens:
+Nguồn pháp lý cấp cao nhất trong corpus lõi đối với các chính sách lao động nội bộ doanh nghiệp.
+
+Mức ưu tiên corpus:
+CORE – bắt buộc.
+
+Nguồn chính thức:
+https://vanban.chinhphu.vn/?docid=198540&pageid=27160
+
+
+2. VĂN BẢN HỢP NHẤT SỐ 18/VBHN-VPQH VỀ BỘ LUẬT LAO ĐỘNG
+
+Số ký hiệu:
+18/VBHN-VPQH.
+
+Ngày ban hành:
+12/02/2026.
+
+Cơ quan ban hành:
+Văn phòng Quốc hội.
+
+Loại văn bản:
+Văn bản hợp nhất.
+
+Vai trò:
+Hợp nhất nội dung của Bộ luật Lao động với các nội dung sửa đổi, bổ sung có liên quan tính đến thời điểm ban hành văn bản hợp nhất.
+
+Khuyến nghị:
+Nên sử dụng làm bản đọc tham chiếu khi tạo snapshot corpus năm 2026, đồng thời vẫn giữ provenance tới Luật gốc và các văn bản sửa đổi.
+
+Mức ưu tiên corpus:
+CORE-REFERENCE.
+
+Nguồn chính thức:
+https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160
+
+
+3. LUẬT VIỆC LÀM SỐ 74/2025/QH15
+
+Tên văn bản:
+Luật Việc làm.
+
+Số ký hiệu:
+74/2025/QH15.
+
+Cơ quan ban hành:
+Quốc hội.
+
+Ngày ban hành:
+16/06/2025.
+
+Ngày có hiệu lực:
+01/01/2026.
+
+Nội dung chính:
+Chính sách việc làm; hỗ trợ tạo việc làm; đăng ký lao động; hệ thống thông tin thị trường lao động; dịch vụ việc làm; phát triển kỹ năng nghề; và bảo hiểm thất nghiệp.
+
+Vai trò đối với ReguLens:
+Nên bổ sung khi hệ thống mở rộng từ chính sách lao động nội bộ sang việc làm, tuyển dụng, dịch vụ việc làm và bảo hiểm thất nghiệp.
+
+Mức ưu tiên corpus:
+EXTENDED-HIGH.
+
+Nguồn chính thức:
+https://vanban.chinhphu.vn/?classid=1&docid=214560&pageid=27160
+
+
+4. LUẬT AN TOÀN, VỆ SINH LAO ĐỘNG SỐ 84/2015/QH13
+
+Tên văn bản:
+Luật An toàn, vệ sinh lao động.
+
+Số ký hiệu:
+84/2015/QH13.
+
+Cơ quan ban hành:
+Quốc hội.
+
+Ngày ban hành:
+25/06/2015.
+
+Ngày có hiệu lực:
+01/07/2016.
+
+Nội dung chính:
+Quyền và nghĩa vụ về an toàn, vệ sinh lao động; kiểm soát yếu tố nguy hiểm và có hại; phòng ngừa tai nạn lao động và bệnh nghề nghiệp; khai báo, điều tra tai nạn lao động; huấn luyện ATVSLĐ; bảo hiểm tai nạn lao động và bệnh nghề nghiệp.
+
+Vai trò đối với ReguLens:
+Cần thiết nếu hệ thống rà soát nội quy hoặc chính sách an toàn lao động.
+
+Mức ưu tiên corpus:
+EXTENDED-HIGH.
+
+Nguồn chính thức:
+https://vanban.chinhphu.vn/?docid=180606&pageid=27160
+
+
+5. LUẬT BẢO HIỂM XÃ HỘI SỐ 41/2024/QH15
+
+Tên văn bản:
+Luật Bảo hiểm xã hội.
+
+Số ký hiệu:
+41/2024/QH15.
+
+Cơ quan ban hành:
+Quốc hội.
+
+Ngày ban hành:
+29/06/2024.
+
+Ngày có hiệu lực:
+01/07/2025.
+
+Nội dung chính:
+Bảo hiểm xã hội bắt buộc; bảo hiểm xã hội tự nguyện; trợ cấp hưu trí xã hội; chế độ ốm đau; thai sản; hưu trí; tử tuất; đóng và quản lý bảo hiểm xã hội.
+
+Vai trò đối với ReguLens:
+Quan trọng khi mở rộng sang chính sách phúc lợi, đóng BHXH, thai sản, hưu trí hoặc nghỉ hưởng chế độ BHXH.
+
+Mức ưu tiên corpus:
+EXTENDED-HIGH.
+
+Nguồn chính thức:
+https://vanban.chinhphu.vn/?classid=1&docid=211199&pageid=27160
+
+
+6. LUẬT CÔNG ĐOÀN SỐ 50/2024/QH15
+
+Tên văn bản:
+Luật Công đoàn.
+
+Số ký hiệu:
+50/2024/QH15.
+
+Cơ quan ban hành:
+Quốc hội.
+
+Ngày có hiệu lực:
+01/07/2025.
+
+Nội dung chính:
+Quyền thành lập và hoạt động công đoàn; quyền, trách nhiệm của tổ chức công đoàn; đại diện và bảo vệ quyền, lợi ích hợp pháp của người lao động; tài chính công đoàn; quan hệ giữa công đoàn, người sử dụng lao động và cơ quan nhà nước.
+
+Vai trò đối với ReguLens:
+Có giá trị đối với các chính sách về quan hệ lao động tập thể, đại diện người lao động và công đoàn.
+
+Mức ưu tiên corpus:
+EXTENDED.
+
+
+7. LUẬT NGƯỜI LAO ĐỘNG VIỆT NAM ĐI LÀM VIỆC Ở NƯỚC NGOÀI THEO HỢP ĐỒNG
+SỐ 69/2020/QH14
+
+Số ký hiệu:
+69/2020/QH14.
+
+Cơ quan ban hành:
+Quốc hội.
+
+Ngày ban hành:
+13/11/2020.
+
+Ngày có hiệu lực:
+01/01/2022.
+
+Nội dung chính:
+Hoạt động đưa người lao động Việt Nam đi làm việc ở nước ngoài; doanh nghiệp dịch vụ; hợp đồng; quyền và nghĩa vụ của người lao động; tiền dịch vụ; ký quỹ; quản lý và bảo vệ người lao động ở nước ngoài.
+
+Vai trò đối với ReguLens:
+Chỉ cần đưa vào corpus nếu hệ thống hỗ trợ chính sách lao động ngoài lãnh thổ Việt Nam hoặc doanh nghiệp xuất khẩu lao động.
+
+Mức ưu tiên corpus:
+SPECIALIZED.
+
+Nguồn chính thức:
+https://vanban.chinhphu.vn/?classid=1&docid=202610&pageid=27160
+
+
+======================================================================
+II. NGHỊ ĐỊNH TRỰC TIẾP VỀ QUAN HỆ LAO ĐỘNG
+======================================================================
+
+8. NGHỊ ĐỊNH SỐ 145/2020/NĐ-CP
+
+Tên đầy đủ:
+Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động về điều kiện lao động và quan hệ lao động.
+
+Số ký hiệu:
+145/2020/NĐ-CP.
+
+Cơ quan ban hành:
+Chính phủ.
+
+Ngày ban hành:
+14/12/2020.
+
+Ngày có hiệu lực:
+01/02/2021.
+
+Nội dung chính:
+Quản lý lao động; hợp đồng lao động; cho thuê lại lao động; tổ chức đối thoại; thương lượng tập thể; tiền lương; thời giờ làm việc; thời giờ nghỉ ngơi; làm thêm giờ; lao động nữ; quấy rối tình dục tại nơi làm việc; lao động giúp việc gia đình; giải quyết tranh chấp lao động.
+
+Vai trò đối với ReguLens:
+Đây là Nghị định quan trọng nhất đi cùng Bộ luật Lao động. Đặc biệt cần cho các module làm thêm giờ và nghỉ hằng năm.
+
+Mức ưu tiên corpus:
+CORE – bắt buộc.
+
+Nguồn chính thức:
+https://vanban.chinhphu.vn/?classid=1&docid=201967&pageid=27160
+
+
+9. NGHỊ ĐỊNH SỐ 135/2020/NĐ-CP
+
+Tên văn bản:
+Nghị định quy định về tuổi nghỉ hưu.
+
+Số ký hiệu:
+135/2020/NĐ-CP.
+
+Cơ quan ban hành:
+Chính phủ.
+
+Nội dung chính:
+Lộ trình điều chỉnh tuổi nghỉ hưu; trường hợp nghỉ hưu ở tuổi thấp hơn; trường hợp nghỉ hưu ở tuổi cao hơn; xác định thời điểm nghỉ hưu.
+
+Mức ưu tiên corpus:
+CORE-EXTENDED.
+
+
+10. NGHỊ ĐỊNH SỐ 293/2025/NĐ-CP
+
+Chủ đề:
+Mức lương tối thiểu đối với người lao động làm việc theo hợp đồng lao động.
+
+Số ký hiệu:
+293/2025/NĐ-CP.
+
+Ngày có hiệu lực:
+01/01/2026.
+
+Nội dung chính:
+Quy định mức lương tối thiểu theo vùng; mức lương tối thiểu giờ; đối tượng áp dụng; nguyên tắc áp dụng địa bàn; trách nhiệm của người sử dụng lao động.
+
+Vai trò đối với ReguLens:
+Cần thiết khi rà soát chính sách tiền lương hoặc mức lương tối thiểu.
+
+Mức ưu tiên corpus:
+CORE nếu ReguLens hỗ trợ tiền lương.
+
+
+11. NGHỊ ĐỊNH SỐ 219/2025/NĐ-CP
+
+Tên văn bản:
+Nghị định quy định về người lao động nước ngoài làm việc tại Việt Nam.
+
+Số ký hiệu:
+219/2025/NĐ-CP.
+
+Cơ quan ban hành:
+Chính phủ.
+
+Ngày ban hành:
+07/08/2025.
+
+Ngày có hiệu lực:
+07/08/2025.
+
+Nội dung chính:
+Điều kiện người lao động nước ngoài làm việc tại Việt Nam; giấy phép lao động; trường hợp không thuộc diện cấp giấy phép; thủ tục cấp, cấp lại, gia hạn và thu hồi; trách nhiệm của người sử dụng lao động.
+
+Mức ưu tiên corpus:
+EXTENDED-HIGH nếu doanh nghiệp sử dụng lao động nước ngoài.
+
+Nguồn chính thức:
+https://vanban.chinhphu.vn/?classid=1&docid=214840&pageid=27160
+
+
+12. NGHỊ ĐỊNH SỐ 283/2026/NĐ-CP
+
+Chủ đề:
+Xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội và người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng.
+
+Số ký hiệu:
+283/2026/NĐ-CP.
+
+Ngày có hiệu lực:
+10/09/2026.
+
+Nội dung chính:
+Hành vi vi phạm; hình thức xử phạt; mức phạt; biện pháp khắc phục hậu quả; thẩm quyền xử phạt trong lĩnh vực lao động và bảo hiểm xã hội.
+
+Vai trò đối với ReguLens:
+Không cần cho MVP nếu hệ thống không tính chế tài. Cần thiết nếu mở rộng sang cảnh báo mức xử phạt.
+
+Mức ưu tiên corpus:
+EXTENDED / PENALTY.
+
+
+======================================================================
+III. NGHỊ ĐỊNH VỀ VIỆC LÀM VÀ BẢO HIỂM THẤT NGHIỆP
+======================================================================
+
+13. NGHỊ ĐỊNH SỐ 318/2025/NĐ-CP
+
+Lĩnh vực:
+Đăng ký lao động và hệ thống thông tin thị trường lao động.
+
+Căn cứ chính:
+Luật Việc làm số 74/2025/QH15.
+
+Vai trò:
+Hướng dẫn thu thập, cập nhật và quản lý thông tin lao động, đăng ký lao động và cơ sở dữ liệu thị trường lao động.
+
+Mức ưu tiên corpus:
+EXTENDED.
+
+
+14. NGHỊ ĐỊNH SỐ 338/2025/NĐ-CP
+
+Lĩnh vực:
+Chính sách hỗ trợ tạo việc làm.
+
+Căn cứ chính:
+Luật Việc làm số 74/2025/QH15.
+
+Mức ưu tiên corpus:
+EXTENDED.
+
+
+15. NGHỊ ĐỊNH SỐ 352/2025/NĐ-CP
+
+Lĩnh vực:
+Dịch vụ việc làm.
+
+Nội dung:
+Điều kiện và hoạt động của tổ chức dịch vụ việc làm, trung tâm dịch vụ việc làm và các hoạt động liên quan.
+
+Mức ưu tiên corpus:
+SPECIALIZED.
+
+
+16. NGHỊ ĐỊNH SỐ 374/2025/NĐ-CP
+
+Lĩnh vực:
+Bảo hiểm thất nghiệp.
+
+Căn cứ chính:
+Luật Việc làm số 74/2025/QH15.
+
+Nội dung:
+Điều kiện, trình tự và các chế độ liên quan tới bảo hiểm thất nghiệp.
+
+Mức ưu tiên corpus:
+EXTENDED-HIGH.
+
+
+======================================================================
+IV. NGHỊ ĐỊNH HƯỚNG DẪN LUẬT BẢO HIỂM XÃ HỘI
+======================================================================
+
+17. NGHỊ ĐỊNH SỐ 158/2025/NĐ-CP
+
+Lĩnh vực:
+Bảo hiểm xã hội bắt buộc.
+
+Căn cứ:
+Luật Bảo hiểm xã hội số 41/2024/QH15.
+
+Nội dung:
+Đối tượng tham gia; đóng BHXH; chế độ BHXH bắt buộc; hồ sơ và tổ chức thực hiện.
+
+Mức ưu tiên corpus:
+EXTENDED-HIGH.
+
+
+18. NGHỊ ĐỊNH SỐ 159/2025/NĐ-CP
+
+Lĩnh vực:
+Bảo hiểm xã hội tự nguyện.
+
+Căn cứ:
+Luật Bảo hiểm xã hội số 41/2024/QH15.
+
+Mức ưu tiên corpus:
+EXTENDED.
+
+
+19. NGHỊ ĐỊNH SỐ 176/2025/NĐ-CP
+
+Lĩnh vực:
+Trợ cấp hưu trí xã hội.
+
+Mức ưu tiên corpus:
+SPECIALIZED.
+
+
+20. NGHỊ ĐỊNH SỐ 274/2025/NĐ-CP
+
+Lĩnh vực:
+Chậm đóng, trốn đóng bảo hiểm xã hội bắt buộc và bảo hiểm thất nghiệp; các vấn đề quản lý liên quan.
+
+Mức ưu tiên corpus:
+EXTENDED.
+
+
+======================================================================
+V. NGHỊ ĐỊNH VỀ AN TOÀN, VỆ SINH LAO ĐỘNG
+======================================================================
+
+21. NGHỊ ĐỊNH SỐ 39/2016/NĐ-CP
+
+Lĩnh vực:
+Quy định chi tiết thi hành một số điều của Luật An toàn, vệ sinh lao động.
+
+Nội dung chính:
+Kiểm soát yếu tố nguy hiểm và có hại; tổ chức công tác an toàn; khai báo và điều tra tai nạn lao động; trách nhiệm của doanh nghiệp.
+
+Mức ưu tiên corpus:
+EXTENDED-HIGH.
+
+
+22. NGHỊ ĐỊNH SỐ 44/2016/NĐ-CP
+
+Lĩnh vực:
+Kiểm định kỹ thuật an toàn lao động, huấn luyện an toàn vệ sinh lao động và quan trắc môi trường lao động.
+
+Mức ưu tiên corpus:
+EXTENDED.
+
+
+23. NGHỊ ĐỊNH SỐ 88/2020/NĐ-CP
+
+Lĩnh vực:
+Bảo hiểm tai nạn lao động và bệnh nghề nghiệp bắt buộc.
+
+Nội dung:
+Mức đóng; chế độ hỗ trợ; phòng ngừa và chia sẻ rủi ro về tai nạn lao động, bệnh nghề nghiệp.
+
+Mức ưu tiên corpus:
+EXTENDED.
+
+
+======================================================================
+VI. NGHỊ ĐỊNH LIÊN QUAN ĐẾN CÔNG ĐOÀN
+======================================================================
+
+24. NGHỊ ĐỊNH SỐ 105/2026/NĐ-CP
+
+Lĩnh vực:
+Tài chính công đoàn và các nội dung hướng dẫn Luật Công đoàn năm 2024.
+
+Ngày có hiệu lực:
+16/05/2026.
+
+Vai trò:
+Quan trọng khi hệ thống rà soát nghĩa vụ của doanh nghiệp liên quan đến tài chính và kinh phí công đoàn.
+
+Mức ưu tiên corpus:
+EXTENDED.
+
+
+======================================================================
+VII. NGƯỜI LAO ĐỘNG VIỆT NAM LÀM VIỆC Ở NƯỚC NGOÀI
+======================================================================
+
+25. NGHỊ ĐỊNH SỐ 112/2021/NĐ-CP
+
+Căn cứ:
+Luật Người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng số 69/2020/QH14.
+
+Nội dung:
+Điều kiện hoạt động dịch vụ đưa người lao động đi làm việc ở nước ngoài; ký quỹ; thủ tục; hồ sơ; quản lý doanh nghiệp dịch vụ.
+
+Lưu ý:
+Khi sử dụng trong corpus hiện hành phải kiểm tra đầy đủ các nội dung sửa đổi, bổ sung sau này.
+
+Mức ưu tiên corpus:
+SPECIALIZED.
+
+
+======================================================================
+BẢNG DANH MỤC TÓM TẮT
+======================================================================
+
+01. 45/2019/QH14        - Bộ luật Lao động
+02. 18/VBHN-VPQH        - Văn bản hợp nhất Bộ luật Lao động
+03. 74/2025/QH15        - Luật Việc làm
+04. 84/2015/QH13        - Luật An toàn, vệ sinh lao động
+05. 41/2024/QH15        - Luật Bảo hiểm xã hội
+06. 50/2024/QH15        - Luật Công đoàn
+07. 69/2020/QH14        - Luật NLĐ Việt Nam đi làm việc ở nước ngoài theo hợp đồng
+08. 145/2020/NĐ-CP      - Điều kiện lao động và quan hệ lao động
+09. 135/2020/NĐ-CP      - Tuổi nghỉ hưu
+10. 293/2025/NĐ-CP      - Mức lương tối thiểu
+11. 219/2025/NĐ-CP      - Người lao động nước ngoài làm việc tại Việt Nam
+12. 283/2026/NĐ-CP      - Xử phạt VPHC lĩnh vực lao động, BHXH, NLĐ đi nước ngoài
+13. 318/2025/NĐ-CP      - Đăng ký lao động, thông tin thị trường lao động
+14. 338/2025/NĐ-CP      - Hỗ trợ tạo việc làm
+15. 352/2025/NĐ-CP      - Dịch vụ việc làm
+16. 374/2025/NĐ-CP      - Bảo hiểm thất nghiệp
+17. 158/2025/NĐ-CP      - Bảo hiểm xã hội bắt buộc
+18. 159/2025/NĐ-CP      - Bảo hiểm xã hội tự nguyện
+19. 176/2025/NĐ-CP      - Trợ cấp hưu trí xã hội
+20. 274/2025/NĐ-CP      - Chậm đóng, trốn đóng BHXH bắt buộc và BHTN
+21. 39/2016/NĐ-CP       - Hướng dẫn Luật ATVSLĐ
+22. 44/2016/NĐ-CP       - Kiểm định, huấn luyện, quan trắc ATVSLĐ
+23. 88/2020/NĐ-CP       - Bảo hiểm TNLĐ, bệnh nghề nghiệp bắt buộc
+24. 105/2026/NĐ-CP      - Tài chính công đoàn
+25. 112/2021/NĐ-CP      - Hướng dẫn NLĐ Việt Nam đi làm việc ở nước ngoài
+
+
+======================================================================
+GHI CHÚ QUAN TRỌNG
+======================================================================
+
+File này chứa toàn bộ 25 văn bản được liệt kê trong PDF survey:
+- Luật/Bộ luật;
+- Văn bản hợp nhất;
+- toàn bộ Nghị định được nêu trong survey.
+
+Đây là nội dung metadata và mô tả có trong PDF survey, KHÔNG phải toàn văn từng văn bản pháp luật.
+
+Nếu dùng cho corpus RAG để trích dẫn Điều/Khoản/Điểm, cần tiếp tục tải và chuẩn hóa toàn văn chính thức của từng văn bản từ nguồn nhà nước.

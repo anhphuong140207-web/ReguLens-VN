@@ -11,6 +11,7 @@ data/raw/
 .streamlit/secrets.toml
 *.pdf
 !docs/*.pdf
+!data/survey/*.pdf
 
 # Local research/import artifacts and generated benchmark output.
 download/
