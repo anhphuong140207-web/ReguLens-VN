@@ -43,6 +43,7 @@ class Retriever:
         self.bm25_index = BM25Okapi([list(_tokenize_cached(c.text)) for c in self.chunks])
         self.encoder = None
         self.embeddings = None
+        self._dense_query_cache: dict[str, np.ndarray] = {}
         self.dense_error: str | None = None
         if dense_model:
             try:
@@ -108,10 +109,16 @@ class Retriever:
         started = perf_counter()
         if self.encoder is None or self.embeddings is None:
             return RetrievalResult("dense", [], (perf_counter() - started) * 1000)
-        vector = np.asarray(self.encoder.encode([normalize_text(query)], normalize_embeddings=True)[0], dtype=np.float32)
-        norm = float(np.linalg.norm(vector))
-        if norm > 0:
-            vector = vector / norm
+        normalized_query = normalize_text(query)
+        vector = self._dense_query_cache.get(normalized_query)
+        if vector is None:
+            vector = np.asarray(self.encoder.encode([normalized_query], normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)[0], dtype=np.float32)
+            norm = float(np.linalg.norm(vector))
+            if norm > 0:
+                vector = vector / norm
+            if len(self._dense_query_cache) >= 512:
+                self._dense_query_cache.pop(next(iter(self._dense_query_cache)))
+            self._dense_query_cache[normalized_query] = vector
         scores = np.asarray(self.embeddings @ vector, dtype=float)
         order = self._top_indices(scores, k)
         return self._pack(order, scores.tolist(), "dense", k, perf_counter() - started)

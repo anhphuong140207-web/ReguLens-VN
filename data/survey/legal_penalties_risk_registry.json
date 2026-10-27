@@ -1,0 +1,65 @@
+{
+  "snapshot_date": "2026-10-27",
+  "status": "research_candidates_only",
+  "warning": "Mức phạt phải được đối chiếu toàn văn điều khoản, chủ thể vi phạm, số người lao động, tình tiết và văn bản sửa đổi trước khi dùng làm kết luận.",
+  "sources": [
+    {
+      "document_id": "ND_12_2022",
+      "title": "Nghị định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội và người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+      "document_number": "12/2022/NĐ-CP",
+      "official_source": "https://vanban.chinhphu.vn/?classid=1&docid=205182&orggroupid=2&pageid=27160",
+      "official_pdf": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/01/12-2022-nd.signed.pdf",
+      "issued_date": "2022-01-17",
+      "effective_date": "2022-01-17",
+      "review_state": "needs_currentness_review"
+    }
+  ],
+  "risk_records": [
+    {
+      "risk_id": "probation_overlong_or_repeat",
+      "topic": "Thử việc",
+      "legal_basis": "Nghị định 12/2022/NĐ-CP, Điều 10 khoản 1 và khoản 2",
+      "trigger_examples": ["yêu cầu thử việc quá một lần cho một công việc", "thử việc quá thời gian luật định", "trả lương thử việc thấp hơn mức luật định"],
+      "sanction_summary": "Có thể bị phạt tiền; mức cụ thể phụ thuộc hành vi và chủ thể, cần đối chiếu đúng điểm/khoản của Điều 10.",
+      "remediation_examples": ["chấm dứt thử việc đúng hạn", "thông báo kết quả", "giao kết hợp đồng lao động khi thử việc đạt yêu cầu", "trả đủ phần tiền còn thiếu nếu có"],
+      "evidence_required": ["loại công việc", "thời gian thử việc", "hợp đồng thử việc", "mức lương", "kết quả thử việc"],
+      "review_state": "needs_human_verification"
+    },
+    {
+      "risk_id": "no_labor_contract_after_passed_probation",
+      "topic": "Không giao kết hợp đồng lao động sau thử việc đạt yêu cầu",
+      "legal_basis": "Nghị định 12/2022/NĐ-CP, Điều 10 khoản 2 điểm d",
+      "sanction_summary": "Phạt tiền 2.000.000–5.000.000 đồng đối với cá nhân; tổ chức thường áp dụng gấp đôi theo nguyên tắc tại Điều 6; kèm biện pháp buộc giao kết hợp đồng lao động.",
+      "official_source": "https://vanban.chinhphu.vn/?classid=1&docid=205182&orggroupid=2&pageid=27160",
+      "supporting_official_explanation": "https://xaydungchinhsach.chinhphu.vn/cham-dong-bao-hiem-xa-hoi-bao-hiem-that-nghiep-se-bi-phat-bao-nhieu-tien-119230526091639076.htm",
+      "evidence_required": ["có hợp đồng thử việc", "kết quả thử việc đạt yêu cầu", "chưa giao kết hợp đồng lao động"],
+      "review_state": "needs_human_verification"
+    },
+    {
+      "risk_id": "late_social_insurance_payment",
+      "topic": "Chậm đóng hoặc đóng thiếu BHXH/BHTN",
+      "legal_basis": "Nghị định 12/2022/NĐ-CP, Điều 39 khoản 5; Luật BHXH 41/2024/QH15 cần đối chiếu điều kiện hiện hành",
+      "sanction_summary": "Có thể bị phạt 12%–15% tổng số tiền phải đóng tại thời điểm lập biên bản, tối đa 75.000.000 đồng theo nội dung được công bố; còn có thể bị buộc nộp số tiền và lãi/biện pháp khắc phục theo quy định áp dụng.",
+      "official_source": "https://vanban.chinhphu.vn/?classid=1&docid=205182&orggroupid=2&pageid=27160",
+      "official_explanation": "https://xaydungchinhsach.chinhphu.vn/cham-dong-bao-hiem-xa-hoi-bao-hiem-that-nghiep-se-bi-phat-bao-nhieu-tien-119230526091639076.htm",
+      "evidence_required": ["danh sách người thuộc diện tham gia", "kỳ đóng", "số tiền phải đóng", "số tiền đã đóng", "tình trạng đôn đốc"],
+      "review_state": "needs_currentness_review"
+    },
+    {
+      "risk_id": "discipline_or_deduction_abuse",
+      "topic": "Xử lý kỷ luật lao động trái quy định",
+      "legal_basis": "Bộ luật Lao động hợp nhất 18/VBHN-VPQH; Nghị định 12/2022/NĐ-CP",
+      "trigger_examples": ["dùng phạt tiền hoặc cắt lương thay kỷ luật", "xâm phạm danh dự, nhân phẩm khi xử lý kỷ luật", "xử lý khi chưa đủ căn cứ hoặc sai trình tự"],
+      "sanction_summary": "Có thể phát sinh phạt hành chính, nghĩa vụ khôi phục quyền lợi và tranh chấp; không kết luận mức phạt nếu chưa xác định hành vi, chủ thể và điều khoản áp dụng.",
+      "official_source": "https://vanban.chinhphu.vn/?docid=217002&pageid=27160",
+      "review_state": "needs_human_verification"
+    },
+    {
+      "risk_id": "unsupported_legal_consequence",
+      "topic": "Kiểm soát suy diễn về hình phạt và rủi ro",
+      "rule": "Không được khẳng định phạt tiền, xử phạt hành chính, trách nhiệm hình sự, mất uy tín hoặc bồi thường nếu evidence không nêu căn cứ trực tiếp.",
+      "required_output": "Nêu rõ: chưa đủ căn cứ xác định hình phạt/hậu quả; cần xác minh hành vi, chủ thể, thời điểm, số người bị ảnh hưởng và điều khoản áp dụng.",
+      "review_state": "approved_as_generation_guardrail"
+    }
+  ]
+}
