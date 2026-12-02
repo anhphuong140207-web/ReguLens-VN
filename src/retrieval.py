@@ -1,12 +1,13 @@
 """Comparable BM25, dense, and reciprocal-rank-fusion retrieval."""
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
 from dataclasses import dataclass
 from functools import lru_cache
 from time import perf_counter
-from typing import Any
+from typing import Any, Sequence
 
 import numpy as np
 from rank_bm25 import BM25Okapi
@@ -38,23 +39,41 @@ class RetrievalResult:
 
 
 class Retriever:
-    def __init__(self, chunks: list[Chunk], dense_model: str | None = None):
+    def __init__(self, chunks: list[Chunk], dense_model: str | None = None, *, dense_device: str = "auto", dense_batch_size: int = 32):
         self.chunks = self._deduplicate_chunks(chunks)
         self.bm25_index = BM25Okapi([list(_tokenize_cached(c.text)) for c in self.chunks])
         self.encoder = None
         self.embeddings = None
         self._dense_query_cache: dict[str, np.ndarray] = {}
+        self._dense_query_cache_limit = max(0, int(os.getenv("REGULENS_DENSE_QUERY_CACHE_SIZE", "128")))
+        self._bm25_query_cache: dict[str, np.ndarray] = {}
+        self._bm25_query_cache_limit = max(0, int(os.getenv("REGULENS_BM25_QUERY_CACHE_SIZE", "256")))
         self.dense_error: str | None = None
         if dense_model:
             try:
                 from sentence_transformers import SentenceTransformer
-                self.encoder = SentenceTransformer(dense_model)
-                self.embeddings = np.asarray(self.encoder.encode([normalize_text(c.text) for c in self.chunks], normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False), dtype=np.float32)
-                norms = np.linalg.norm(self.embeddings, axis=1, keepdims=True)
-                self.embeddings = np.divide(self.embeddings, np.maximum(norms, 1e-12))
+                self.encoder = SentenceTransformer(dense_model, device=self._resolve_device(dense_device))
+                self.embeddings = np.asarray(self.encoder.encode([normalize_text(c.text) for c in self.chunks], batch_size=dense_batch_size, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False), dtype=np.float32)
+                # encode(normalize_embeddings=True) already returns unit vectors;
+                # avoid allocating a second norms/division array for large corpora.
             except Exception as exc:
                 self.encoder = None
                 self.dense_error = f"{type(exc).__name__}: {exc}"
+
+    @staticmethod
+    def _resolve_device(requested: str) -> str:
+        """Resolve auto without assuming CUDA exists on the deployment host."""
+        if requested and requested != "auto":
+            return requested
+        try:
+            import torch
+            if torch.cuda.is_available():
+                return "cuda"
+            if getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+                return "mps"
+        except Exception:
+            pass
+        return "cpu"
 
     @staticmethod
     def _deduplicate_chunks(chunks: list[Chunk]) -> list[Chunk]:
@@ -85,7 +104,7 @@ class Retriever:
             candidates = candidates[selected]
         return [int(i) for i in candidates[np.argsort(-scores[candidates], kind="stable")]]
 
-    def _pack(self, order: list[int], scores: list[float], method: str, k: int, elapsed: float) -> RetrievalResult:
+    def _pack(self, order: list[int], scores: Sequence[float], method: str, k: int, elapsed: float) -> RetrievalResult:
         items = []
         seen_provisions: set[str] = set()
         for idx in order:
@@ -101,9 +120,16 @@ class Retriever:
 
     def bm25(self, query: str, k: int = 5) -> RetrievalResult:
         started = perf_counter()
-        scores = np.asarray(self.bm25_index.get_scores(_tokenize_cached(query)), dtype=float)
+        normalized_query = normalize_text(query)
+        scores = self._bm25_query_cache.get(normalized_query)
+        if scores is None:
+            scores = np.asarray(self.bm25_index.get_scores(_tokenize_cached(normalized_query)), dtype=float)
+            if self._bm25_query_cache_limit:
+                if len(self._bm25_query_cache) >= self._bm25_query_cache_limit:
+                    self._bm25_query_cache.pop(next(iter(self._bm25_query_cache)))
+                self._bm25_query_cache[normalized_query] = scores
         order = self._top_indices(scores, k, positive_only=True)
-        return self._pack(order, scores.tolist(), "bm25", k, perf_counter() - started)
+        return self._pack(order, scores, "bm25", k, perf_counter() - started)
 
     def dense(self, query: str, k: int = 5) -> RetrievalResult:
         started = perf_counter()
@@ -116,12 +142,13 @@ class Retriever:
             norm = float(np.linalg.norm(vector))
             if norm > 0:
                 vector = vector / norm
-            if len(self._dense_query_cache) >= 512:
+            if self._dense_query_cache_limit and len(self._dense_query_cache) >= self._dense_query_cache_limit:
                 self._dense_query_cache.pop(next(iter(self._dense_query_cache)))
-            self._dense_query_cache[normalized_query] = vector
+            if self._dense_query_cache_limit:
+                self._dense_query_cache[normalized_query] = vector
         scores = np.asarray(self.embeddings @ vector, dtype=float)
         order = self._top_indices(scores, k)
-        return self._pack(order, scores.tolist(), "dense", k, perf_counter() - started)
+        return self._pack(order, scores, "dense", k, perf_counter() - started)
 
     def hybrid(self, query: str, k: int = 5) -> RetrievalResult:
         started = perf_counter()

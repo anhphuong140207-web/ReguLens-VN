@@ -1,0 +1,374 @@
+{
+  "generated_at": "2026-11-07T05:20:27.103809+00:00",
+  "entries": [
+    {
+      "file": "LUAT09_2026_QH16_THUE.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 2,
+      "extract_log": "data\\survey\\extracted\\LUAT09_2026_QH16_THUE.extract.log",
+      "ocr_text": "data\\survey\\extracted\\LUAT09_2026_QH16_THUE_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT09_2026_QH16_THUE.jsonl",
+      "chunks": 2
+    },
+    {
+      "file": "LUAT109_2025_TNCN.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 15,
+      "extract_log": "data\\survey\\extracted\\LUAT109_2025_TNCN.extract.log",
+      "ocr_text": "data\\survey\\extracted\\LUAT109_2025_TNCN_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT109_2025_TNCN.jsonl",
+      "chunks": 15
+    },
+    {
+      "file": "LUAT38_2019_QUAN_LY_THUE.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 87,
+      "extract_log": "data\\survey\\extracted\\LUAT38_2019_QUAN_LY_THUE.extract.log",
+      "ocr_text": "data\\survey\\extracted\\LUAT38_2019_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT38_2019_QUAN_LY_THUE.jsonl",
+      "chunks": 87
+    },
+    {
+      "file": "LUAT41_2024_BHXH.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted\\LUAT41_2024_BHXH_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT41_2024_BHXH.jsonl",
+      "chunks": 88
+    },
+    {
+      "file": "LUAT50_2024_CONG_DOAN.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted\\LUAT50_2024_CONG_DOAN_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT50_2024_CONG_DOAN.jsonl",
+      "chunks": 25
+    },
+    {
+      "file": "LUAT74_2025_VIEC_LAM.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 26,
+      "extract_log": "data\\survey\\extracted\\LUAT74_2025_VIEC_LAM.extract.log",
+      "ocr_text": "data\\survey\\extracted\\LUAT74_2025_VIEC_LAM_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT74_2025_VIEC_LAM.jsonl",
+      "chunks": 26
+    },
+    {
+      "file": "LUAT84_2015_ATVSLD.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 59,
+      "extract_log": "data\\survey\\extracted\\LUAT84_2015_ATVSLD.extract.log",
+      "ocr_text": "data\\survey\\extracted\\LUAT84_2015_ATVSLD_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT84_2015_ATVSLD.jsonl",
+      "chunks": 59
+    },
+    {
+      "file": "ND125_2020_XU_PHAT_THUE_HOA_DON.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 87,
+      "extract_log": "data\\survey\\extracted\\ND125_2020_XU_PHAT_THUE_HOA_DON.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND125_2020_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND125_2020_XU_PHAT_THUE_HOA_DON.jsonl",
+      "chunks": 87
+    },
+    {
+      "file": "ND126_2020_QUAN_LY_THUE.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 119,
+      "extract_log": "data\\survey\\extracted\\ND126_2020_QUAN_LY_THUE.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND126_2020_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND126_2020_QUAN_LY_THUE.jsonl",
+      "chunks": 119
+    },
+    {
+      "file": "ND12_2022_PHU_LUC_199_200.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted\\ND12_2022_PHU_LUC_199_200_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND12_2022_PHU_LUC_199_200.jsonl",
+      "chunks": 95
+    },
+    {
+      "file": "ND12_2022_XU_PHAT_LAO_DONG.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 83,
+      "extract_log": "data\\survey\\extracted\\ND12_2022_XU_PHAT_LAO_DONG.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND12_2022_XU_PHAT_LAO_DONG_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND12_2022_XU_PHAT_LAO_DONG.jsonl",
+      "chunks": 83
+    },
+    {
+      "file": "ND135_2020_TUOI_NGHI_HUU.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 15,
+      "extract_log": "data\\survey\\extracted\\ND135_2020_TUOI_NGHI_HUU.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND135_2020_TUOI_NGHI_HUU_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND135_2020_TUOI_NGHI_HUU.jsonl",
+      "chunks": 15
+    },
+    {
+      "file": "ND145_2020_LAO_DONG.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 122,
+      "extract_log": "data\\survey\\extracted\\ND145_2020_LAO_DONG.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND145_2020_LAO_DONG_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND145_2020_LAO_DONG.jsonl",
+      "chunks": 122
+    },
+    {
+      "file": "ND145_2020_PHU_LUC_1203_1204.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted\\ND145_2020_PHU_LUC_1203_1204_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND145_2020_PHU_LUC_1203_1204.jsonl",
+      "chunks": 95
+    },
+    {
+      "file": "ND145_2020_PHU_LUC_1205_1206.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted\\ND145_2020_PHU_LUC_1205_1206_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND145_2020_PHU_LUC_1205_1206.jsonl",
+      "chunks": 47
+    },
+    {
+      "file": "ND158_2025_BHXH_BAT_BUOC.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 52,
+      "extract_log": "data\\survey\\extracted\\ND158_2025_BHXH_BAT_BUOC.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND158_2025_BHXH_BAT_BUOC_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND158_2025_BHXH_BAT_BUOC.jsonl",
+      "chunks": 52
+    },
+    {
+      "file": "ND159_2025_BHXH_TU_NGUYEN.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 17,
+      "extract_log": "data\\survey\\extracted\\ND159_2025_BHXH_TU_NGUYEN.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND159_2025_BHXH_TU_NGUYEN_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND159_2025_BHXH_TU_NGUYEN.jsonl",
+      "chunks": 17
+    },
+    {
+      "file": "ND162_2026_DIEU_CHINH_LUONG_HUU.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 5,
+      "extract_log": "data\\survey\\extracted\\ND162_2026_DIEU_CHINH_LUONG_HUU.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND162_2026_DIEU_CHINH_LUONG_HUU_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND162_2026_DIEU_CHINH_LUONG_HUU.jsonl",
+      "chunks": 5
+    },
+    {
+      "file": "ND176_2025_TRO_CAP_HUU_TRI_XA_HOI.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 10,
+      "extract_log": "data\\survey\\extracted\\ND176_2025_TRO_CAP_HUU_TRI_XA_HOI.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND176_2025_TRO_CAP_HUU_TRI_XA_HOI_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND176_2025_TRO_CAP_HUU_TRI_XA_HOI.jsonl",
+      "chunks": 10
+    },
+    {
+      "file": "ND219_2025_LAO_DONG_NUOC_NGOAI.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 34,
+      "extract_log": "data\\survey\\extracted\\ND219_2025_LAO_DONG_NUOC_NGOAI.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND219_2025_LAO_DONG_NUOC_NGOAI_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND219_2025_LAO_DONG_NUOC_NGOAI.jsonl",
+      "chunks": 34
+    },
+    {
+      "file": "ND233_2025_TAI_CHINH_BHXH.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 55,
+      "extract_log": "data\\survey\\extracted\\ND233_2025_TAI_CHINH_BHXH.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND233_2025_TAI_CHINH_BHXH_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND233_2025_TAI_CHINH_BHXH.jsonl",
+      "chunks": 55
+    },
+    {
+      "file": "ND274_2025_CHAM_DONG_BHXH.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 14,
+      "extract_log": "data\\survey\\extracted\\ND274_2025_CHAM_DONG_BHXH.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND274_2025_CHAM_DONG_BHXH_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND274_2025_CHAM_DONG_BHXH.jsonl",
+      "chunks": 14
+    },
+    {
+      "file": "ND274_2025_PHU_LUC_1515_1516.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted\\ND274_2025_PHU_LUC_1515_1516_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND274_2025_PHU_LUC_1515_1516.jsonl",
+      "chunks": 14
+    },
+    {
+      "file": "ND283_2026_PHU_LUC_448.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted\\ND283_2026_PHU_LUC_448_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND283_2026_PHU_LUC_448.jsonl",
+      "chunks": 100
+    },
+    {
+      "file": "ND283_2026_XU_PHAT_LAO_DONG_BHXH.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 100,
+      "extract_log": "data\\survey\\extracted\\ND283_2026_XU_PHAT_LAO_DONG_BHXH.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND283_2026_XU_PHAT_LAO_DONG_BHXH_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND283_2026_XU_PHAT_LAO_DONG_BHXH.jsonl",
+      "chunks": 100
+    },
+    {
+      "file": "ND291_2026_XU_PHAT_THUE_HOA_DON.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 3,
+      "extract_log": "data\\survey\\extracted\\ND291_2026_XU_PHAT_THUE_HOA_DON.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND291_2026_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND291_2026_XU_PHAT_THUE_HOA_DON.jsonl",
+      "chunks": 3
+    },
+    {
+      "file": "ND293_2025_LUONG_TOI_THIEU.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 14,
+      "extract_log": "data\\survey\\extracted\\ND293_2025_LUONG_TOI_THIEU.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND293_2025_LUONG_TOI_THIEU_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND293_2025_LUONG_TOI_THIEU.jsonl",
+      "chunks": 14
+    },
+    {
+      "file": "ND310_2025_XU_PHAT_THUE_HOA_DON.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 16,
+      "extract_log": "data\\survey\\extracted\\ND310_2025_XU_PHAT_THUE_HOA_DON.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND310_2025_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND310_2025_XU_PHAT_THUE_HOA_DON.jsonl",
+      "chunks": 16
+    },
+    {
+      "file": "ND70_2025_HOA_DON_CHUNG_TU.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 74,
+      "extract_log": "data\\survey\\extracted\\ND70_2025_HOA_DON_CHUNG_TU.extract.log",
+      "ocr_text": "data\\survey\\extracted\\ND70_2025_HOA_DON_CHUNG_TU_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_ND70_2025_HOA_DON_CHUNG_TU.jsonl",
+      "chunks": 74
+    },
+    {
+      "file": "PHU_LUC_ND125_2020.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 1,
+      "extract_log": "data\\survey\\extracted\\PHU_LUC_ND125_2020.extract.log",
+      "ocr_text": "data\\survey\\extracted\\PHU_LUC_ND125_2020_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_PHU_LUC_ND125_2020.jsonl",
+      "chunks": 1
+    },
+    {
+      "file": "PHU_LUC_ND126_2020.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 147,
+      "extract_log": "data\\survey\\extracted\\PHU_LUC_ND126_2020.extract.log",
+      "ocr_text": "data\\survey\\extracted\\PHU_LUC_ND126_2020_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_PHU_LUC_ND126_2020.jsonl",
+      "chunks": 16
+    },
+    {
+      "file": "TT111_2013_TNCN.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 78,
+      "extract_log": "data\\survey\\extracted\\TT111_2013_TNCN.extract.log",
+      "ocr_text": "data\\survey\\extracted\\TT111_2013_TNCN_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_TT111_2013_TNCN.jsonl",
+      "chunks": 78
+    },
+    {
+      "file": "TT21_2026_BTC_QUAN_LY_THUE.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 8,
+      "extract_log": "data\\survey\\extracted\\TT21_2026_BTC_QUAN_LY_THUE.extract.log",
+      "ocr_text": "data\\survey\\extracted\\TT21_2026_BTC_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_TT21_2026_BTC_QUAN_LY_THUE.jsonl",
+      "chunks": 8
+    },
+    {
+      "file": "TT32_2025_HOA_DON_CHUNG_TU.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 49,
+      "extract_log": "data\\survey\\extracted\\TT32_2025_HOA_DON_CHUNG_TU.extract.log",
+      "ocr_text": "data\\survey\\extracted\\TT32_2025_HOA_DON_CHUNG_TU_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_TT32_2025_HOA_DON_CHUNG_TU.jsonl",
+      "chunks": 49
+    },
+    {
+      "file": "TT94_2025_BTC_QUAN_LY_THUE.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 3,
+      "extract_log": "data\\survey\\extracted\\TT94_2025_BTC_QUAN_LY_THUE.extract.log",
+      "ocr_text": "data\\survey\\extracted\\TT94_2025_BTC_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_TT94_2025_BTC_QUAN_LY_THUE.jsonl",
+      "chunks": 3
+    },
+    {
+      "file": "VBHN02_BTC_TNCN.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 80,
+      "extract_log": "data\\survey\\extracted\\VBHN02_BTC_TNCN.extract.log",
+      "ocr_text": "data\\survey\\extracted\\VBHN02_BTC_TNCN_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN02_BTC_TNCN.jsonl",
+      "chunks": 88
+    },
+    {
+      "file": "VBHN112_2026_TNCN.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 16,
+      "extract_log": "data\\survey\\extracted\\VBHN112_2026_TNCN.extract.log",
+      "ocr_text": "data\\survey\\extracted\\VBHN112_2026_TNCN_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN112_2026_TNCN.jsonl",
+      "chunks": 16
+    },
+    {
+      "file": "VBHN15_2026_TRO_CAP_HUU_TRI.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": null,
+      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN15_2026_TRO_CAP_HUU_TRI.jsonl",
+      "chunks": 9
+    },
+    {
+      "file": "VBHN15_2026_XU_PHAT_THUE_HOA_DON.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 59,
+      "extract_log": "data\\survey\\extracted\\VBHN15_2026_XU_PHAT_THUE_HOA_DON.extract.log",
+      "ocr_text": "data\\survey\\extracted\\VBHN15_2026_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN15_2026_XU_PHAT_THUE_HOA_DON.jsonl",
+      "chunks": 59
+    },
+    {
+      "file": "VBHN18_2026_BO_LUAT_LAO_DONG.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 86,
+      "extract_log": "data\\survey\\extracted\\VBHN18_2026_BO_LUAT_LAO_DONG.extract.log",
+      "ocr_text": "data\\survey\\extracted\\VBHN18_2026_BO_LUAT_LAO_DONG_OCR_DRAFT.txt",
+      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN18_2026_BO_LUAT_LAO_DONG.jsonl",
+      "chunks": 12
+    },
+    {
+      "file": "VBHN18_2026_PHU_LUC_131.pdf",
+      "status": "ALREADY_PROCESSED",
+      "pages": 88,
+      "extract_log": "data\\survey\\extracted\\VBHN18_2026_PHU_LUC_131.extract.log",
+      "ocr_text": null,
+      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN18_2026_PHU_LUC_131.jsonl",
+      "chunks": 56
+    }
+  ]
+}

@@ -1,147 +1,101 @@
 # ReguLens VN
 
-ReguLens VN is a small, evidence-grounded RAG demo for reviewing Vietnamese employment-policy text. It compares BM25, dense retrieval, and a reciprocal-rank-fusion hybrid on the same corpus, then produces a structured review with citations when an LLM provider is configured.
+ReguLens VN là ứng dụng RAG hỗ trợ tra cứu và rà soát chính sách lao động Việt Nam dựa trên bằng chứng. Hệ thống truy xuất các điều khoản đã được duyệt, mở rộng ngữ cảnh và có thể dùng LLM để tạo nhận định có trích dẫn.
 
-This repository is a research/demo project. It is not legal advice, does not certify compliance, and only reports against the versioned corpus included or supplied by the operator.
+> Đây là công cụ nghiên cứu/hỗ trợ tra cứu, không phải tư vấn pháp lý và không thay thế việc kiểm tra văn bản chính thức.
 
-## MVP scope
-
-- Vietnamese text or UTF-8 TXT input
-- Human-confirmed selected text and optional known facts
-- BM25, dense, or hybrid top-k retrieval
-- Parent/related context expansion from corpus metadata
-- Citation validation and explicit insufficient-evidence behavior
-- Streamlit demo and reproducible retrieval evaluation
-
-The starter corpus is synthetic and clearly marked as such. Replace it only with manually reviewed source excerpts and update the manifest before making legal or research claims.
-
-## Quick start
+## 1. Chạy nhanh
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+Copy-Item .env.example .env
 streamlit run app.py
 ```
 
-To expose the local app on the LAN, run:
+Mở `http://localhost:8501`.
 
-```powershell
-streamlit run app.py --server.address 0.0.0.0 --server.port 8502
-```
-
-Then open `http://<machine-ip>:8502`. This is LAN access only; public internet
-access requires a protected deployment or tunnel and should not expose API keys.
-
-## Production run
-
-The included container runs Streamlit as a non-root user with XSRF protection,
-restricted upload size, and a healthcheck for the runtime configuration and
-legal corpus:
-
-```powershell
-docker build -t regulens-vn .
-docker run --rm -p 8501:8501 --env-file .env regulens-vn
-```
-
-Check a deployed environment without calling Gemini:
+Kiểm tra trước khi commit:
 
 ```powershell
 python scripts/healthcheck.py --json
+python scripts/validate_legal_json.py data/legal_corpus.jsonl
+python -m pytest -q
 ```
 
-Kaggle Model Proxy or Groq generation is optional; retrieval-only mode remains
-available when no provider is configured. Set provider secrets only in `.env`
-or Streamlit secrets, never in Git. Approval is disabled by default and must
-be explicitly enabled for an authorized deployment with
-`REGULENS_CAN_APPROVE=true`.
-
-To run the retrieval benchmark:
-
-```powershell
-python -m eval.run
-```
-
-For a persistent public deployment, use the included `render.yaml` with a
-Render Docker Web Service and persistent disk. Configure Kaggle/Groq secrets
-in the provider dashboard, never in the repository. The disk is mounted via
-`REGULENS_DATA_DIR` so pending review data is not tied to the container layer.
-
-Dense retrieval is optional and downloads the configured Sentence Transformers model on first use. BM25 works without it. Install `requirements-optional.txt` only when dense retrieval/OCR is needed. Generation uses the Google Gen AI SDK: set `GEMINI_API_KEY` and optionally `GEMINI_MODEL`. Gemini requests use a bounded application retry policy, a configurable timeout, and fail fast for daily quota exhaustion. Configure `GEMINI_REQUEST_TIMEOUT_SECONDS`, `GEMINI_API_RETRY_ATTEMPTS`, `GEMINI_RETRY_MAX_DELAY_SECONDS`, and `GEMINI_QUOTA_COOLDOWN_SECONDS` as needed. Fallback models require explicit opt-in with `GEMINI_ALLOW_MODEL_FALLBACK=true` and `GEMINI_FALLBACK_MODELS`; no paid provider is selected automatically. The app falls back to retrieval-only mode when generation is disabled or no Gemini key is configured.
-
-
-## Legal corpus ingestion
-
-`data/legal_corpus.jsonl` is loaded only when records have `review_state: "approved"`
-and `validity_status` of `effective` or `partially_effective`. Until then, the app
-falls back to the clearly labelled synthetic demo corpus.
-
-To test a PDF source:
-
-```powershell
-python scripts/extract_legal_pdf.py data/raw/18-vbhn-vpqh.pdf
-```
-
-If the result is `OCR_REQUIRED`, provide a UTF-8 text/OCR export and verify it
-against the official PDF before creating article-level JSONL records. The extractor
-never creates legal evidence automatically from an image-only PDF.
-
-The current JSONL contains PDF-reviewed Nghị định 145/2020/NĐ-CP provisions
-(Articles 60, 61, and 66). They are included in retrieval with
-`review_state: "approved"`; any additional provisions must follow the same
-official-PDF review process before approval.
-
-For a local OCR draft used only for navigation:
-
-```powershell
-python scripts/ocr_legal_pdf.py data/raw/18-vbhn-vpqh.pdf data/raw/18-vbhn-vpqh_ocr_draft.txt
-```
-
-For review without accessing the local Streamlit app, export a portable bundle:
-
-```powershell
-python scripts/export_review_bundle.py
-```
-
-Upload `data/eval/review_bundle.md` to GPT and ask it to compare each `raw_text`
-with the linked official source. This is a review artifact, not a replacement for
-the official source.
-
-## Repository layout
+## 2. Kiến trúc và vai trò thư mục
 
 ```text
-data/corpus/       Reviewed Markdown source excerpts
-data/eval/         Queries and relevance labels
-src/prepare.py     Corpus loading and validation
-src/retrieval.py   BM25, dense, and hybrid retrievers
-src/analysis.py    Evidence assembly, generation adapter, validators
-eval/run.py        Hit@K, MRR@K, latency, and predictions
-app.py             Streamlit demo
-configs/           Versioned model and prompt settings
+ReguLens VN/
+├── app.py                 # Giao diện Streamlit và điều phối request
+├── src/                   # Mã nguồn nghiệp vụ có thể tái sử dụng
+│   ├── providers/         # Adapter cho các nhà cung cấp LLM
+│   └── sft/               # Pipeline fine-tuning tùy chọn
+├── scripts/               # CLI cho ingest, OCR, review, validation và rebuild
+├── data/                  # Corpus, nguồn, review bundle và tập đánh giá
+│   ├── legal_corpus.jsonl # Evidence chính đã được duyệt
+│   ├── legal_documents/   # Metadata theo văn bản pháp luật
+│   ├── review/            # Candidate/quarantine/chờ người duyệt
+│   ├── survey/            # Nguồn khảo sát, PDF và OCR draft
+│   ├── corpus/            # Ví dụ corpus nhỏ phục vụ test/demo
+│   └── eval/              # Query, annotation và benchmark
+├── eval/                  # Chương trình chạy đánh giá retrieval
+├── tests/                 # Unit, integration và end-to-end tests
+├── configs/               # Cấu hình mặc định, không chứa secret
+├── docs/                  # Thiết kế, hướng dẫn triển khai và tham chiếu
+├── report/                # Source LaTeX và báo cáo nghiên cứu
+└── tools/                 # Utility hỗ trợ một lần, không phải runtime core
 ```
 
-## Vietnamese SFT (Kaggle GPU)
+Chi tiết trách nhiệm và quy ước nằm trong README của từng thư mục.
 
-The SFT implementation is in `src/sft/dataset.py` and `src/sft/train_sft.py`.
-Install the pinned/compatible training dependencies from `requirements-sft.txt`,
-then run a data-only validation before using the GPU:
+## 3. Luồng dữ liệu
 
-```powershell
-pip install -r requirements-sft.txt
-python -m src.sft.train_sft --prepare-only
-python -m src.sft.train_sft --smoke-test --max-steps 1
-python -m src.sft.train_sft --max-steps 400
+```text
+PDF/text nguồn
+  → data/survey hoặc data/raw
+  → OCR/extract
+  → data/review (candidate)
+  → kiểm tra nguồn, điều khoản và hiệu lực
+  → data/legal_corpus.jsonl (approved evidence)
+  → validation/index
+  → retrieval
+  → analysis có citation
+  → app.py
 ```
 
-The default source is `5CD-AI/Vietnamese-Multi-turn-Chat-Alpaca` and the base
-model is `unsloth/Llama-3.2-1B-Instruct-bnb-4bit`. No Hugging Face token is
-stored in code; configure login through Kaggle secrets or `huggingface-cli login`.
-The preparation step writes `data/processed/{train,validation,test}.jsonl` and
-`manifest.json`, including rejected records, split counts, source revision, and
-tokenization/loss assumptions. Padding is excluded from loss (`-100`); all
-non-padding conversation tokens are trained, matching the current SFT design.
+Chỉ record có `review_state=approved` và `validity_status=effective` hoặc `partially_effective` mới được nạp mặc định làm evidence.
 
-## Privacy
+## 4. Cấu hình
 
-No secrets or user text are written to Git by default. Local indexes, run outputs, `.env`, and Streamlit secrets are ignored. Keep the GitHub repository private and do not use real employee records without documented authorization.
+Không commit `.env`, API key, token hoặc dữ liệu nhạy cảm. Bắt đầu từ `.env.example`.
 
+Ví dụ dùng Groq:
+
+```env
+LLM_PROVIDER=groq
+GROQ_API_KEY=your-key
+GROQ_MODEL=openai/gpt-oss-20b
+```
+
+Khi không có LLM, retrieval-only vẫn có thể chạy để kiểm tra evidence.
+
+## 5. Quy tắc đóng góp
+
+- Logic nghiệp vụ đặt trong `src/`; CLI đặt trong `scripts/`; `app.py` chỉ giữ UI và orchestration.
+- Candidate đặt trong `data/review/`; không đưa thẳng draft vào `data/legal_corpus.jsonl`.
+- Không sửa tay file index hoặc output sinh tự động; hãy chạy script rebuild tương ứng.
+- File tiếng Việt dùng UTF-8 và phải chỉ rõ encoding khi đọc/ghi.
+- Tạo backup hoặc snapshot trước khi thay đổi corpus.
+- Chạy healthcheck, validation và test trước khi push.
+
+## 6. Tài liệu liên quan
+
+- [Kiến trúc hệ thống](docs/ARCHITECTURE.md)
+- [Tài liệu dữ liệu](data/README.md)
+- [Tài liệu scripts](scripts/README.md)
+- [Tài liệu mã nguồn](src/README.md)
+- [Tài liệu kiểm thử](tests/README.md)
+- [Tài liệu triển khai](docs/STREAMLIT_DEPLOY.md)
+- [Báo cáo dự án](report/README.md)

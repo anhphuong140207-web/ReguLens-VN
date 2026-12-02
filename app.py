@@ -26,7 +26,7 @@ if "idempotency_key" not in inspect.signature(_analysis.generate_review).paramet
 expand_context = _analysis.expand_context
 generate_review = _analysis.generate_review
 retrieval_only_review = _analysis.retrieval_only_review
-from src.config import dense_model_name, default_top_k, file_fingerprint
+from src.config import dense_batch_size, dense_device, dense_model_name, default_top_k, file_fingerprint
 from src import ingest as _ingest
 
 # Streamlit can retain an older module object during hot reload. Resolve the
@@ -68,8 +68,132 @@ load_dotenv(ROOT / ".env.kaggle", override=False)
 load_dotenv(ROOT / ".env", override=True)
 os.environ.setdefault("REGULENS_PRE_EVAL_FAST", "true")
 DENSE_MODEL = dense_model_name()
+DENSE_DEVICE = dense_device()
+DENSE_BATCH_SIZE = dense_batch_size()
 
-st.set_page_config(page_title="ReguLens VN", page_icon="⚖️", layout="wide")
+st.set_page_config(page_title="ReguLens VN", page_icon="⚖️", layout="wide", initial_sidebar_state="expanded")
+st.markdown(
+    """
+    <style>
+    :root { color-scheme: light; }
+    [data-testid="stAppViewContainer"] { background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 48%, #f8fafc 100%); }
+    [data-testid="stHeader"] { background: rgba(248, 251, 255, 0.78); }
+    [data-testid="stSidebar"] { background: linear-gradient(180deg, #102a43 0%, #163b5c 100%); }
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] .stMarkdown { color: #f5f9ff !important; }
+    [data-testid="stSidebar"] .stCaption { color: #c7d8ea !important; }
+    [data-testid="stSidebar"] input,
+    [data-testid="stSidebar"] textarea,
+    [data-testid="stSidebar"] [data-baseweb="select"] *,
+    [data-testid="stSidebar"] [data-baseweb="input"] * { color: #102a43 !important; }
+    [data-testid="stSidebar"] [data-baseweb="select"] > div,
+    [data-testid="stSidebar"] [data-baseweb="input"] > div,
+    [data-testid="stSidebar"] textarea { background: #f8fbff !important; }
+    [data-testid="stSidebar"] input::placeholder,
+    [data-testid="stSidebar"] textarea::placeholder { color: #627d98 !important; opacity: 1; }
+    [data-testid="stAppViewContainer"] .main h1,
+    [data-testid="stAppViewContainer"] .main h2,
+    [data-testid="stAppViewContainer"] .main h3,
+    [data-testid="stAppViewContainer"] .main h4,
+    [data-testid="stAppViewContainer"] .main p,
+    [data-testid="stAppViewContainer"] .main label,
+    [data-testid="stAppViewContainer"] .main [data-testid="stMarkdownContainer"] { color: #102a43 !important; }
+    [data-testid="stAppViewContainer"] .main [data-testid="stAlert"] p,
+    [data-testid="stAppViewContainer"] .main [data-testid="stAlert"] span { color: #102a43 !important; }
+    /* Streamlit status boxes can inherit the page background color. */
+    [data-testid="stStatusWidget"],
+    [data-testid="stStatusWidget"] > div,
+    [data-testid="stStatusWidget"] summary { background: #ffffff !important; color: #102a43 !important; }
+    [data-testid="stStatusWidget"] [data-testid="stMarkdownContainer"],
+    [data-testid="stStatusWidget"] p,
+    [data-testid="stStatusWidget"] span,
+    [data-testid="stStatusWidget"] summary * { color: #102a43 !important; }
+    [data-testid="stStatusWidget"] svg { color: #2f80ed !important; fill: currentColor; }
+    /* Evidence text is rendered as a preformatted block by st.text. */
+    [data-testid="stText"],
+    [data-testid="stText"] pre,
+    [data-testid="stText"] code,
+    [data-testid="stExpander"] [data-testid="stText"] { background: #f7f9fc !important; color: #102a43 !important; }
+    [data-testid="stText"] *,
+    [data-testid="stText"] pre *,
+    [data-testid="stText"] code *,
+    [data-testid="stCodeBlock"],
+    [data-testid="stCodeBlock"] *,
+    pre, pre code { background: #f7f9fc !important; color: #102a43 !important; }
+    [data-testid="stText"] { border: 1px solid #d9e2ec; border-radius: 0.65rem; padding: 0.75rem 0.9rem; }
+    [data-testid="stText"] pre { white-space: pre-wrap !important; font-family: inherit !important; line-height: 1.6 !important; }
+    /* Keep the generated five-section assessment readable inside expanders. */
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] {
+        background: #ffffff !important;
+        color: #102a43 !important;
+        border-radius: 0.55rem;
+    }
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] h1,
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] h2,
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] h3,
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] h4,
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] li,
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] strong { color: #102a43 !important; }
+    [data-testid="stExpander"] [data-testid="stMarkdownContainer"] hr { border-color: #d9e2ec !important; }
+    [data-testid="stTextArea"] textarea,
+    [data-testid="stTextInput"] input,
+    [data-baseweb="textarea"] textarea,
+    [data-baseweb="input"] input { background: #ffffff !important; color: #102a43 !important; caret-color: #102a43 !important; }
+    [data-testid="stTextArea"] textarea::placeholder,
+    [data-testid="stTextInput"] input::placeholder,
+    [data-baseweb="textarea"] textarea::placeholder,
+    [data-baseweb="input"] input::placeholder { color: #627d98 !important; opacity: 1 !important; }
+    [data-testid="stTextArea"] textarea:focus,
+    [data-testid="stTextInput"] input:focus,
+    [data-baseweb="textarea"] textarea:focus,
+    [data-baseweb="input"] input:focus { border-color: #2f80ed !important; box-shadow: 0 0 0 1px #2f80ed !important; }
+    [data-baseweb="select"] > div { background: #ffffff !important; color: #102a43 !important; }
+    /* Keep one consistent light theme: dark text on light surfaces. */
+    :root { color-scheme: light; }
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    [data-testid="stMainBlockContainer"] { background: transparent !important; }
+    [data-testid="stAppViewContainer"] .main h1,
+    [data-testid="stAppViewContainer"] .main h2,
+    [data-testid="stAppViewContainer"] .main h3,
+    [data-testid="stAppViewContainer"] .main h4,
+    [data-testid="stAppViewContainer"] .main p,
+    [data-testid="stAppViewContainer"] .main label,
+    [data-testid="stAppViewContainer"] .main [data-testid="stMarkdownContainer"] { color: #102a43 !important; }
+    [data-testid="stAppViewContainer"] .main [data-testid="stAlert"] p,
+    [data-testid="stAppViewContainer"] .main [data-testid="stAlert"] span { color: #243b53 !important; }
+    [data-testid="stMetric"],
+    div[data-testid="stExpander"],
+    div[data-testid="stVerticalBlockBorderWrapper"] { background: rgba(255, 255, 255, 0.86) !important; border-color: #d9e2ec !important; box-shadow: 0 8px 24px rgba(16, 42, 67, 0.07) !important; }
+    [data-testid="stMetricLabel"] { color: #52606d !important; }
+    [data-testid="stMetricValue"] { color: #102a43 !important; }
+    [data-testid="stTextArea"] textarea,
+    [data-testid="stTextInput"] input,
+    [data-baseweb="textarea"] textarea,
+    [data-baseweb="input"] input,
+    [data-baseweb="select"] > div { background: #ffffff !important; color: #102a43 !important; border-color: #bcccdc !important; }
+    [data-testid="stTextArea"] textarea::placeholder,
+    [data-testid="stTextInput"] input::placeholder,
+    [data-baseweb="textarea"] textarea::placeholder,
+    [data-baseweb="input"] input::placeholder { color: #627d98 !important; }
+    .block-container { max-width: 1440px; padding-top: 2rem; padding-bottom: 3rem; }
+    div[data-testid="stVerticalBlockBorderWrapper"] { border-color: #d9e2ec; box-shadow: 0 8px 24px rgba(16, 42, 67, 0.07); }
+    [data-testid="stMetric"] { background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 0.75rem; padding: 0.85rem 1rem; }
+    [data-testid="stMetricLabel"] { color: #52606d; }
+    [data-testid="stMetricValue"] { color: #102a43; font-size: 1.45rem; }
+    div[data-testid="stExpander"] { background: rgba(255, 255, 255, 0.72); border-radius: 0.75rem; }
+    .stButton > button[kind="primary"] { min-height: 2.8rem; border-radius: 0.65rem; font-weight: 700; }
+    .stTextArea textarea { border-radius: 0.65rem; line-height: 1.55; }
+    .section-kicker { color: #486581; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 st.title("ReguLens VN")
 st.caption("Evidence-grounded review · corpus version: corpus_2026-10-06_core_v1")
 st.warning("Đây là công cụ nghiên cứu, không phải tư vấn pháp lý. Chỉ sử dụng kết quả kèm nguồn và trạng thái kiểm duyệt.")
@@ -84,16 +208,18 @@ def resources(enable_dense: bool, corpus_fingerprint: str):
         for ocr_path in sorted((ROOT / "data" / "survey").glob("ocr_draft_corpus*.jsonl")):
             legal_chunks.extend(load_legal_corpus(ocr_path, include_unapproved=True, include_unknown_status=True))
     if legal_chunks:
-        return legal_chunks, Retriever(legal_chunks, dense_model=DENSE_MODEL if enable_dense else None), True
+        return legal_chunks, Retriever(legal_chunks, dense_model=DENSE_MODEL if enable_dense else None, dense_device=DENSE_DEVICE, dense_batch_size=DENSE_BATCH_SIZE), True
     demo_chunks = load_corpus(ROOT / "data" / "corpus")
-    return demo_chunks, Retriever(demo_chunks, dense_model=DENSE_MODEL if enable_dense else None), False
+    return demo_chunks, Retriever(demo_chunks, dense_model=DENSE_MODEL if enable_dense else None, dense_device=DENSE_DEVICE, dense_batch_size=DENSE_BATCH_SIZE), False
 
 with st.sidebar:
+    st.markdown("### Điều khiển phiên làm việc")
     method = st.selectbox("Phương pháp truy xuất", ["bm25", "dense", "hybrid"])
     top_k = st.slider("Top-K", 1, 10, min(10, default_top_k()))
     include_parent = st.checkbox("Mở parent context", True)
     enable_generation = st.checkbox("Bật LLM generation (phân tích đúng/sai)", bool(os.getenv("KAGGLE_MODEL") or os.getenv("GROQ_API_KEY")))
     known_facts_raw = st.text_area("Known facts (JSON tùy chọn)", '{"job_category": null}')
+    st.caption(f"Dense device: {DENSE_DEVICE} · batch: {DENSE_BATCH_SIZE}")
 
 LEGAL_CORPUS_PATH = ROOT / "data" / "legal_corpus.jsonl"
 _corpus_files = [LEGAL_CORPUS_PATH]
@@ -102,6 +228,16 @@ if os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1",
 _corpus_fingerprint = "|".join(file_fingerprint(path) for path in sorted(_corpus_files) if path.exists())
 chunks, retriever, using_legal_corpus = resources(method in {"dense", "hybrid"}, _corpus_fingerprint)
 include_survey_drafts = os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}
+metric_a, metric_b, metric_c, metric_d = st.columns(4)
+with metric_a:
+    st.metric("Chunks đang index", len(chunks))
+with metric_b:
+    st.metric("Top-K", top_k)
+with metric_c:
+    st.metric("Retriever", method.upper())
+with metric_d:
+    st.metric("LLM", "Kaggle" if os.getenv("LLM_PROVIDER", "kaggle").lower() == "kaggle" else os.getenv("LLM_PROVIDER", "off").upper())
+st.divider()
 if include_survey_drafts and using_legal_corpus:
     st.warning("Dang dung corpus approved kem survey draft chua kiem duyet — chi dung de test retrieval, khong dung lam ket luan phap ly.")
 if using_legal_corpus and not include_survey_drafts:
@@ -789,6 +925,7 @@ if st.button(
     else:
         if using_legal_corpus and len(selected_text) > 400:
             blocks = [block.strip() for block in re.split(r"(?=Điều\s+\d+\b)", selected_text, flags=re.IGNORECASE) if block.strip()]
+            blocks = list(dict.fromkeys(blocks))
             blocks = blocks[:12] or [selected_text]
             merged = {}
             total_latency = 0.0

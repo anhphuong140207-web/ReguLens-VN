@@ -1,6 +1,6 @@
 # Survey-derived legal document metadata
 
-This directory contains one JSON metadata file for each of the 25 documents listed in `regulens_toan_bo_luat_va_nghi_dinh_from_survey.txt`.
+This directory contains one JSON metadata file for each of the 25 documents listed in `docs/reference/regulens_toan_bo_luat_va_nghi_dinh_from_survey.txt`.
 
 These files are not yet legal provision corpora. The source TXT contains summaries and metadata, not the full official text. Every file therefore uses:
 

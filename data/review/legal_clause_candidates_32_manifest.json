@@ -1,0 +1,197 @@
+{
+  "status": "candidate_only",
+  "records": 11061,
+  "files": [
+    {
+      "file": "LUAT09_2026_QH16_THUE_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 5,
+      "chunks": 8
+    },
+    {
+      "file": "LUAT109_2025_TNCN_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 25,
+      "chunks": 184
+    },
+    {
+      "file": "LUAT38_2019_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 133,
+      "chunks": 1084
+    },
+    {
+      "file": "LUAT74_2025_VIEC_LAM_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 52,
+      "chunks": 343
+    },
+    {
+      "file": "LUAT84_2015_ATVSLD_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 83,
+      "chunks": 567
+    },
+    {
+      "file": "ND125_2020_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 71,
+      "chunks": 550
+    },
+    {
+      "file": "ND126_2020_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 38,
+      "chunks": 834
+    },
+    {
+      "file": "ND12_2022_XU_PHAT_LAO_DONG_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 57,
+      "chunks": 849
+    },
+    {
+      "file": "ND135_2020_TUOI_NGHI_HUU_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 8,
+      "chunks": 51
+    },
+    {
+      "file": "ND145_2020_LAO_DONG_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 126,
+      "chunks": 866
+    },
+    {
+      "file": "ND158_2025_BHXH_BAT_BUOC_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 40,
+      "chunks": 323
+    },
+    {
+      "file": "ND159_2025_BHXH_TU_NGUYEN_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 18,
+      "chunks": 103
+    },
+    {
+      "file": "ND162_2026_DIEU_CHINH_LUONG_HUU_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 5,
+      "chunks": 15
+    },
+    {
+      "file": "ND176_2025_TRO_CAP_HUU_TRI_XA_HOI_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 6,
+      "chunks": 44
+    },
+    {
+      "file": "ND219_2025_LAO_DONG_NUOC_NGOAI_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 32,
+      "chunks": 269
+    },
+    {
+      "file": "ND233_2025_TAI_CHINH_BHXH_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 26,
+      "chunks": 250
+    },
+    {
+      "file": "ND274_2025_CHAM_DONG_BHXH_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 11,
+      "chunks": 63
+    },
+    {
+      "file": "ND283_2026_XU_PHAT_LAO_DONG_BHXH_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 65,
+      "chunks": 969
+    },
+    {
+      "file": "ND291_2026_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 4,
+      "chunks": 12
+    },
+    {
+      "file": "ND293_2025_LUONG_TOI_THIEU_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 4,
+      "chunks": 56
+    },
+    {
+      "file": "ND310_2025_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 3,
+      "chunks": 94
+    },
+    {
+      "file": "ND70_2025_HOA_DON_CHUNG_TU_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 3,
+      "chunks": 308
+    },
+    {
+      "file": "PHU_LUC_ND125_2020_OCR_DRAFT.txt",
+      "status": "PAGE_FALLBACK_NO_ARTICLE_MARKERS",
+      "chunks": 1
+    },
+    {
+      "file": "PHU_LUC_ND126_2020_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 48,
+      "chunks": 665
+    },
+    {
+      "file": "TT111_2013_TNCN_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 20,
+      "chunks": 409
+    },
+    {
+      "file": "TT21_2026_BTC_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 3,
+      "chunks": 41
+    },
+    {
+      "file": "TT32_2025_HOA_DON_CHUNG_TU_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 11,
+      "chunks": 104
+    },
+    {
+      "file": "TT94_2025_BTC_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 4,
+      "chunks": 10
+    },
+    {
+      "file": "VBHN02_BTC_TNCN_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 29,
+      "chunks": 423
+    },
+    {
+      "file": "VBHN112_2026_TNCN_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 26,
+      "chunks": 185
+    },
+    {
+      "file": "VBHN15_2026_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 44,
+      "chunks": 362
+    },
+    {
+      "file": "VBHN18_2026_BO_LUAT_LAO_DONG_OCR_DRAFT.txt",
+      "status": "STRUCTURED",
+      "articles": 187,
+      "chunks": 1019
+    }
+  ]
+}

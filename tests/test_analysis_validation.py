@@ -60,6 +60,9 @@ def test_truncated_response_retries_without_concatenating(monkeypatch, caplog):
 
 
 def test_invalid_report_fails_closed_after_retry(monkeypatch):
+    # Keep this Gemini-path test independent from a developer's local
+    # LLM_PROVIDER setting (for example, GROQ in .env).
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
     invalid = SimpleNamespace(
         text=json.dumps({"assessment": "### 1. incomplete"}),
         candidates=[SimpleNamespace(finish_reason="STOP")],

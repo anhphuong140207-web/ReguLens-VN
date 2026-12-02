@@ -22,15 +22,15 @@ def main() -> int:
     document = pymupdf.open(args.pdf)
     ocr = RapidOCR()
     matrix = pymupdf.Matrix(args.dpi / 72, args.dpi / 72)
-    pages: list[str] = []
-    for index, page in enumerate(document, 1):
-        pixmap = page.get_pixmap(matrix=matrix, alpha=False)
-        result, _ = ocr(pixmap.tobytes("png"))
-        lines = [item[1] for item in (result or [])]
-        pages.append(f"\n===== PAGE {index} =====\n" + "\n".join(lines))
-        print(f"page={index}/{len(document)} lines={len(lines)}", flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text("\n".join(pages) + "\n", encoding="utf-8")
+    with args.output.open("w", encoding="utf-8") as output:
+        for index, page in enumerate(document, 1):
+            pixmap = page.get_pixmap(matrix=matrix, alpha=False)
+            result, _ = ocr(pixmap.tobytes("png"))
+            lines = [item[1] for item in (result or [])]
+            output.write(f"\n===== PAGE {index} =====\n" + "\n".join(lines) + "\n")
+            output.flush()
+            print(f"page={index}/{len(document)} lines={len(lines)}", flush=True)
     print(f"wrote={args.output}")
     return 0
 

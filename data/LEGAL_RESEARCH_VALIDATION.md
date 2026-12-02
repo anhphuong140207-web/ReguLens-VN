@@ -2,7 +2,7 @@
 
 **Review date:** 2026-10-06  
 **Reference date for the next snapshot:** 2026-10-05  
-**Input reviewed:** `ReGuLens_Survey các luật và nghị định liên quan lao động.pdf`  
+**Input reviewed:** `docs/reference/ReGuLens_Survey_luat_va_nghi_dinh_lao_dong.pdf`  
 **Conclusion:** The survey is a strong scope and provenance plan, but it is not itself an approved legal corpus. It should become the registry and review checklist for article-level extraction.
 
 ## 1. Validation status

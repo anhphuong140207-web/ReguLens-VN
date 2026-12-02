@@ -9,22 +9,22 @@ from pathlib import Path
 
 
 def build(input_path: Path, output_path: Path, document: dict, max_chars: int = 3500) -> int:
-    text = unicodedata.normalize("NFC", input_path.read_text(encoding="utf-8"))
-    pages = re.split(r"(?=^===== PAGE \d+ =====$)", text, flags=re.MULTILINE)
-    records: list[dict] = []
-    for page_index, page in enumerate((p.strip() for p in pages), 1):
-        if not page:
-            continue
-        match = re.search(r"===== PAGE (\d+) =====", page)
-        page_number = int(match.group(1)) if match else page_index
-        body = re.sub(r"^===== PAGE \d+ =====\s*", "", page).strip()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    count = 0
+    current_page: int | None = None
+    page_lines: list[str] = []
+
+    def emit_page(page_number: int | None, lines: list[str]) -> None:
+        nonlocal count
+        if page_number is None:
+            return
+        body = unicodedata.normalize("NFC", "\n".join(lines)).strip()
         for part_index in range(0, len(body), max_chars):
             raw_text = body[part_index : part_index + max_chars].strip()
             if not raw_text:
                 continue
             suffix = f"P{page_number:03d}-{part_index // max_chars:02d}"
-            records.append(
-                {
+            record = {
                     "chunk_id": f"{document['document_id']}::OCR-{suffix}",
                     "provision_id": f"{document['document_id']}::OCR-{suffix}",
                     "document_id": document["document_id"],
@@ -41,10 +41,20 @@ def build(input_path: Path, output_path: Path, document: dict, max_chars: int = 
                     "ocr_source_file": input_path.name,
                     "locator": f"Trang {page_number}, đoạn OCR {part_index // max_chars + 1}",
                 }
-            )
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n", encoding="utf-8")
-    return len(records)
+            output.write(json.dumps(record, ensure_ascii=False) + "\n")
+            count += 1
+        lines.clear()
+
+    with output_path.open("w", encoding="utf-8") as output, input_path.open(encoding="utf-8") as source:
+        for line in source:
+            match = re.match(r"^===== PAGE (\d+) =====\s*$", line)
+            if match:
+                emit_page(current_page, page_lines)
+                current_page = int(match.group(1))
+            else:
+                page_lines.append(line.rstrip("\n"))
+        emit_page(current_page, page_lines)
+    return count
 
 
 def main() -> None:

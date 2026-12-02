@@ -73,9 +73,25 @@ def _parse_evaluation(raw: Any) -> dict[str, Any]:
     value = json.loads(cleaned)
     if not isinstance(value, dict) or any(key not in value for key in SCHEMA_KEYS):
         raise ValueError("Gemini response does not match the pre-evaluation schema")
+    if isinstance(value["claims"], str):
+        value["claims"] = [value["claims"]]
+    if isinstance(value["risk_flags"], str):
+        value["risk_flags"] = [value["risk_flags"]]
     if not isinstance(value["claims"], list) or not isinstance(value["risk_flags"], list):
         raise ValueError("claims and risk_flags must be arrays")
-    value["confidence"] = max(0.0, min(1.0, float(value["confidence"])))
+    confidence = value["confidence"]
+    if isinstance(confidence, str):
+        normalized_confidence = confidence.strip().lower()
+        if normalized_confidence.startswith("high"):
+            confidence = 0.85
+        elif normalized_confidence.startswith("medium"):
+            confidence = 0.60
+        elif normalized_confidence.startswith("low"):
+            confidence = 0.30
+        else:
+            match = re.search(r"(?:0(?:\.\d+)?|1(?:\.0+)?)", normalized_confidence)
+            confidence = float(match.group(0)) if match else 0.0
+    value["confidence"] = max(0.0, min(1.0, float(confidence)))
     return {key: value[key] for key in SCHEMA_KEYS}
 
 
@@ -99,6 +115,19 @@ def _evaluate_gemini(text: str) -> dict[str, Any]:
     return _parse_evaluation(response.text)
 
 
+def _evaluate_kaggle(text: str) -> dict[str, Any]:
+    from .providers.kaggle_provider import KaggleProvider
+
+    prompt = (
+        "Perform a preliminary triage of this Vietnamese employment-policy text. "
+        "Do not conclude that it is current law. Return ONLY valid JSON with keys: "
+        "classification, summary, claims, risk_flags, recommended_action, confidence. "
+        "Always require human review when an official source is missing.\n\nTEXT:\n"
+        + text
+    )
+    return _parse_evaluation(KaggleProvider().generate(prompt))
+
+
 def _is_transient_gemini_error(exc: Exception) -> bool:
     message = f"{type(exc).__name__}: {exc}".lower()
     return any(
@@ -106,6 +135,18 @@ def _is_transient_gemini_error(exc: Exception) -> bool:
         for marker in (
             "429", "500", "502", "503", "504", "unavailable",
             "resource exhausted", "rate limit", "timeout", "timed out",
+        )
+    )
+
+
+def _is_non_retryable_kaggle_error(exc: Exception) -> bool:
+    """Authentication/configuration failures will not improve on retry."""
+    message = f"{type(exc).__name__}: {exc}".lower()
+    return any(
+        marker in message
+        for marker in (
+            "401", "authenticationerror", "authorization failed", "expired token",
+            "invalid api key", "unauthorized", "authentication failed",
         )
     )
 
@@ -123,13 +164,29 @@ def evaluate_chunk(
     trace_id: str = "unknown",
     request_id: str = "unknown",
 ) -> tuple[dict[str, Any], str, list[str]]:
+    load_dotenv(ROOT / ".env.kaggle", override=False)
     load_dotenv(ROOT / ".env", override=False)
-    provider = os.getenv("REGULENS_PRE_EVAL_PROVIDER", "gemini").lower()
+    provider = (os.getenv("REGULENS_PRE_EVAL_PROVIDER") or os.getenv("LLM_PROVIDER", "gemini")).lower()
     if os.getenv("REGULENS_PRE_EVAL_FAST", "false").strip().lower() in {"1", "true", "yes"}:
-        # Pre-evaluation is only an upload triage step. Keep it local and
-        # reserve the network model call for the full evidence-grounded review.
+        # Pre-evaluation is only an upload triage step. Keep it local for all
+        # providers and reserve the network model call for the full review.
         return _mock_evaluation(text), "local_precheck", []
-    if provider == "mock" or not os.getenv("GEMINI_API_KEY"):
+    if provider == "mock":
+        return _mock_evaluation(text), "mock", []
+    if provider in {"kaggle", "model_proxy"}:
+        errors: list[str] = []
+        for attempt in range(1, 3):
+            try:
+                log_stage("pre_eval_llm_request", trace_id=trace_id, request_id=request_id, provider="kaggle", attempt=attempt, text_chars=len(text))
+                evaluation = _evaluate_kaggle(text)
+                log_stage("pre_eval_parser", trace_id=trace_id, request_id=request_id, provider="kaggle", fields=sorted(evaluation), has_summary=bool(evaluation.get("summary")))
+                return evaluation, "kaggle", []
+            except Exception as exc:
+                errors.append(f"kaggle attempt {attempt}/2: {type(exc).__name__}: {exc}")
+                if _is_non_retryable_kaggle_error(exc):
+                    break
+        return _unavailable_evaluation(), "kaggle", errors
+    if not os.getenv("GEMINI_API_KEY"):
         return _mock_evaluation(text), "mock", []
     max_attempts = _retry_setting("GEMINI_PRE_EVAL_RETRY_ATTEMPTS", 3, 1, 4)
     try:

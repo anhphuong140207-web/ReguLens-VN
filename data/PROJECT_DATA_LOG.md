@@ -70,6 +70,7 @@ Record every material data change. Never overwrite a prior entry; append a new r
 | 2026-10-06 | `DATA-002` | Legal research validation | Survey catalogue only | Added official-source validation and expanded 14-domain map | `LEGAL_RESEARCH_VALIDATION.md` | Validate the survey and prevent a flat, incomplete labour corpus | Codex |
 | 2026-10-06 | `DATA-003` | Machine-readable preparation | Markdown-only notes | Added `source_registry.json`, `corpus_manifest.json`, and core extraction plan | `data/source_registry.json`; `data/corpus_manifest.json`; `data/corpus/CORE_EXTRACTION_PLAN.md` | Make corpus preparation reproducible before exact-text extraction | Codex |
 | 2026-10-06 | `DATA-004` | Survey document inventory | 14-source registry | Generated separate metadata JSON files for all 25 survey-listed documents | `data/legal_documents/*.json` | Ensure no law/decree listed in the survey is omitted from the data plan | Codex |
+| 2026-11-07 | `DATA-005` | OCR inventory and evidence hygiene | Stale OCR/queue manifests and one unproven approved test record | Rebuilt manifests from 41 source PDFs, quarantined the test record, and kept only 7 provenance-valid approved records in `data/legal_corpus.jsonl` | `scripts/sync_survey_manifests.py`; `scripts/quarantine_unproven_legal_records.py`; `data/review/quarantined_legal_records.jsonl` | Prevent draft OCR and test content from being treated as current legal evidence | Codex |
 
 ## 6. Extraction and review log
 

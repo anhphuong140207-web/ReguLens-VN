@@ -1,6 +1,8 @@
 .venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.spellcheck_backups/
 .env
 .env.*
 !.env.example
@@ -18,7 +20,26 @@ download/
 external/
 .tmp-*/
 .tools/
-retrieval_benchmark.json
+data/eval/retrieval_benchmark.json
 data/eval/review_bundle.md
 data/eval/REVIEW_QUEUE.md
 data/document_id_mapping.json
+
+# Local IDE and operating-system files.
+.vscode/*.local.json
+.DS_Store
+Thumbs.db
+
+# LaTeX intermediate files; keep the source and final PDF only.
+report/*.aux
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
+
+# Local OCR/cache outputs and temporary exports.
+*.bak
+*.tmp
+data/survey/extracted_32/

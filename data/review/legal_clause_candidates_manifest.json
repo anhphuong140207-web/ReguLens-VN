@@ -1,0 +1,60 @@
+{
+  "status": "candidate_only",
+  "records": 5713,
+  "files": [
+    {
+      "file": "LUAT41_2024_BHXH.txt",
+      "status": "STRUCTURED",
+      "articles": 141,
+      "chunks": 1043
+    },
+    {
+      "file": "LUAT50_2024_CONG_DOAN.txt",
+      "status": "STRUCTURED",
+      "articles": 37,
+      "chunks": 278
+    },
+    {
+      "file": "ND12_2022_PHU_LUC_199_200.txt",
+      "status": "STRUCTURED",
+      "articles": 64,
+      "chunks": 968
+    },
+    {
+      "file": "ND145_2020_PHU_LUC_1203_1204.txt",
+      "status": "STRUCTURED",
+      "articles": 102,
+      "chunks": 778
+    },
+    {
+      "file": "ND145_2020_PHU_LUC_1205_1206.txt",
+      "status": "STRUCTURED",
+      "articles": 32,
+      "chunks": 188
+    },
+    {
+      "file": "ND274_2025_PHU_LUC_1515_1516.txt",
+      "status": "STRUCTURED",
+      "articles": 16,
+      "chunks": 94
+    },
+    {
+      "file": "ND283_2026_PHU_LUC_448.txt",
+      "status": "STRUCTURED",
+      "articles": 68,
+      "chunks": 1166
+    },
+    {
+      "file": "VBHN15_2026_TRO_CAP_HUU_TRI.txt",
+      "status": "STRUCTURED",
+      "articles": 8,
+      "chunks": 42
+    },
+    {
+      "file": "VBHN18_2026_PHU_LUC_131.txt",
+      "status": "STRUCTURED",
+      "articles": 220,
+      "chunks": 1156
+    }
+  ]
+}

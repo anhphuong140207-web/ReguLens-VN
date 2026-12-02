@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUT = ROOT / "regulens_toan_bo_luat_va_nghi_dinh_from_survey.txt"
+INPUT = ROOT / "docs" / "reference" / "regulens_toan_bo_luat_va_nghi_dinh_from_survey.txt"
 OUT = ROOT / "data" / "legal_documents"
 
 DOCS = [
@@ -92,7 +92,7 @@ def main() -> None:
             "corpus_layer": layer,
             "legal_status": "needs_amendment_and_effective_status_review",
             "review_state": "metadata_only",
-            "metadata_source": "regulens_toan_bo_luat_va_nghi_dinh_from_survey.txt",
+            "metadata_source": "docs/reference/regulens_toan_bo_luat_va_nghi_dinh_from_survey.txt",
             "metadata_summary_from_survey": summary_for(text, number),
             "raw_text": None,
             "raw_text_status": "not_present_in_survey_metadata_file",

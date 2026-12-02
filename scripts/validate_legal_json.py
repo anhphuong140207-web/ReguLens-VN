@@ -42,6 +42,13 @@ def main(path: str) -> int:
             errors.append(f"line {line_no}: raw_text is empty")
         if row.get("review_state") == "approved" and row.get("validity_status") == "effective_candidate":
             errors.append(f"line {line_no}: candidate validity cannot be approved")
+        if row.get("review_state") == "approved":
+            if not isinstance(row.get("source_url"), str) or not row.get("source_url", "").startswith("https://"):
+                errors.append(f"line {line_no}: approved record requires an official https source_url")
+            if row.get("source_type") == "user_uploaded_pending_verification":
+                errors.append(f"line {line_no}: user-uploaded pending-verification record cannot be approved")
+            if not row.get("article_number"):
+                errors.append(f"line {line_no}: approved record requires article_number")
         if row.get("text_hash_algorithm") == "md5":
             expected = hashlib.md5(row["raw_text"].encode("utf-8")).hexdigest()
             if row.get("text_hash") != expected:

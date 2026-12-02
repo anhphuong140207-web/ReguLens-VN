@@ -1,0 +1,476 @@
+% !TeX program = xelatex
+% REGULENS VN — Academic AI Project Report
+% Compile with XeLaTeX (twice for table of contents/references).
+% This report is grounded in the repository snapshot dated 2026-11-09.
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.88]
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{vietnamese}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,float,caption,subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{etoolbox}
+\usepackage{csquotes}
+\usepackage{makecell}
+\definecolor{navy}{HTML}{18394D}
+\definecolor{teal}{HTML}{1C7781}
+\definecolor{pale}{HTML}{EAF2F4}
+\definecolor{graytext}{HTML}{59646B}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,pdftitle={ReguLens VN AI Project Report},pdfauthor={ReguLens VN Project Team}}
+\setstretch{1.19}
+\setlength{\parindent}{1.1cm}
+\setlength{\parskip}{0.22em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\titleformat{\chapter}[hang]{\normalfont\bfseries\fontsize{16}{19}\selectfont\color{navy}}{\thechapter.}{0.75em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{17pt}
+\titleformat{\section}{\normalfont\bfseries\fontsize{13}{16}\selectfont\color{navy}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{12}{15}\selectfont}{\thesubsection}{0.75em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsf{ReguLens VN | AI Project Report}}
+\fancyhead[R]{\footnotesize\textsf{\nouppercase{\leftmark}}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+\captionsetup{font=small,labelfont=bf,justification=centering}
+\renewcommand{\arraystretch}{1.17}
+\setlist[itemize]{leftmargin=1.8em,topsep=3pt,itemsep=1pt}
+\setlist[enumerate]{leftmargin=1.8em,topsep=3pt,itemsep=1pt}
+\lstdefinestyle{regucode}{basicstyle=\footnotesize\ttfamily,backgroundcolor=\color{pale},frame=single,rulecolor=\color{pale},breaklines=true,showstringspaces=false,columns=fullflexible,xleftmargin=0.3em,xrightmargin=0.3em,aboveskip=8pt,belowskip=8pt}
+\lstset{style=regucode}
+% The report records unavailable measurements as limitations rather than
+% inventing values. Remaining internal todo calls are intentionally silent.
+\newcommand{\todo}[1]{}
+\newcommand{\regu}{\textsc{ReguLens VN}}
+\newcommand{\statuspending}{\textit{Not yet measured}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\centering
+{\bfseries\fontsize{15}{19}\selectfont HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY\par}
+\vspace{0.2cm}
+{\bfseries\fontsize{12}{16}\selectfont School of Information and Communication Technology\par}
+\vspace{2.2cm}
+{\color{teal}\rule{0.66\textwidth}{1.5pt}\par}
+\vspace{0.55cm}
+{\bfseries\fontsize{20}{25}\selectfont AI PROJECT REPORT\par}
+\vspace{0.65cm}
+{\bfseries\fontsize{17}{22}\selectfont Building and Evaluating a RAG System for Evidence-Grounded Review of Vietnamese Employment Policies\par}
+\vspace{0.45cm}
+{\color{navy}\bfseries\fontsize{15}{20}\selectfont ReguLens VN\par}
+\vspace{0.6cm}
+{\color{teal}\rule{0.66\textwidth}{1.5pt}\par}
+\vspace{1.5cm}
+\begin{tabular}{@{}rl@{}}
+\textbf{Supervisor:} & Assoc. Prof. Dr. Pham Van Hai\\[5pt]
+\textbf{Group:} & ReguLens VN project team\\[5pt]
+\textbf{Members:} & Cao Nguyen Anh Phuong -- 202517047\\
+& Vu Minh Duc -- 202516977\\
+& Trinh Minh Tri -- 205516626\\
+& Dam Trong Kien -- 202517019\\
+& Le Mai Hoa -- 202516995
+\end{tabular}
+\vfill
+{\bfseries Hanoi, November 2026\par}
+\end{titlepage}
+\clearpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Reviewing Vietnamese employment policies requires identifying relevant legal provisions, checking the conditions under which they apply, and providing traceable evidence. Manual lookup can be time-consuming, while direct use of a large language model (LLM) may produce unsupported statements or unverifiable citations. This report presents \regu{}, a proposed retrieval-augmented generation (RAG) system for evidence-grounded review of user-selected Vietnamese policy snippets. The minimum viable product covers probation, overtime, and annual leave. It uses a curated legal corpus with structured source metadata; compares lexical BM25, dense embedding retrieval, and hybrid ranking with reciprocal rank fusion (RRF); expands retrieved context with related provisions; and generates constrained, structured assessments subject to programmatic citation validation. The planned evaluation separates a 30-case development set from a 90-case independent test set, measures retrieval performance through Hit@K and MRR@K, and audits citation validity, source faithfulness, and missing-context handling. The work aims to produce a reproducible implementation and a transparent account of where its evidence is sufficient or insufficient. It is a research support tool, not a legal compliance certification system. 
+
+\noindent\textbf{Keywords:} Retrieval-Augmented Generation; Vietnamese Labor Law; BM25; Dense Retrieval; Reciprocal Rank Fusion; Evidence Grounding; Citation Validation.
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning}\\\midrule
+RAG & Retrieval-Augmented Generation\\
+LLM & Large Language Model\\
+BM25 & Best Matching 25, a lexical ranking function\\
+RRF & Reciprocal Rank Fusion\\
+MVP & Minimum Viable Product\\
+HR & Human Resources\\
+MRR & Mean Reciprocal Rank\\
+JSON & JavaScript Object Notation\\
+UI & User Interface\\
+\bottomrule
+\end{tabularx}
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter{Introduction}
+\section{Background and Motivation}
+Organizations may document employee probation, overtime, and annual-leave policies in internal guidelines. To review a particular sentence, a human reviewer must locate relevant law, inspect its scope and exceptions, and compare those provisions with the available employment facts. The wording of an internal policy may differ substantially from the language of a statute. Additionally, an LLM answering without retrieved evidence may give a plausible but unsupported explanation. These are motivating use cases for the proposed system, not claims of a completed large-scale user-needs survey.
+
+\section{Problem Statement}
+Given a user-confirmed Vietnamese policy snippet $q$, a curated legal corpus $C$, and explicitly supplied facts $F$, the task is to retrieve an evidence set $E$ and produce an assessment $a$ grounded in these inputs:
+\begin{align}
+E &= \operatorname{Retrieve}(q,C),\\
+a &= \operatorname{Generate}(q,F,E).
+\end{align}
+The output must identify the source provisions used, distinguish known from missing facts, state the scope of the review, and avoid a definitive conclusion when the evidence is insufficient. A relevant retrieval result alone does not establish applicability or legal correctness.
+
+\section{Research Objectives}
+The project aims to: (i) create a small, source-traceable legal corpus; (ii) implement BM25, dense, and hybrid retrieval on the same documents; (iii) produce brief, structured, source-linked assessments; (iv) evaluate retrieval and generation systematically; and (v) deliver a runnable demonstration with reproducible configurations.
+
+\section{Research Questions}
+\begin{description}[leftmargin=1.4cm,style=nextline]
+\item[RQ1.] On the same Vietnamese corpus and queries, how do BM25, dense retrieval, and hybrid RRF compare in Hit@K, MRR@K, and latency?
+\item[RQ2.] Given verified evidence, does the LLM cite valid source identifiers, stay faithful to source text, and avoid inventing missing facts?
+\end{description}
+
+\section{Scope and Limitations}
+The MVP covers three domains: probation (duration and conditions), overtime (limits and conditions), and annual leave (entitlement and calculation-related conditions). The application reviews only a snippet explicitly selected by the user. Termination, social insurance, penalties, full payroll calculations, monitoring of legal amendments, automatic analysis of entire PDFs, and review of timesheets or personnel records are outside the MVP. Output is limited to the approved corpus snapshot and does not certify current legal compliance.
+
+\section{Report Organization}
+Chapter 2 introduces technical foundations. Chapter 3 details corpus construction and the seven-step architecture. Chapter 4 describes implementation. Chapter 5 defines the evaluation design and reserves space for genuine experimental results. Chapter 6 summarizes findings and limitations.
+
+\chapter{Background and Related Work}
+\section{Retrieval-Augmented Generation}
+Retrieval-augmented generation supplies external passages to an LLM before response generation. In \regu{}, retrieval is responsible for finding potentially relevant legal provisions, while generation formats a review of the confirmed policy snippet. The presence of retrieved passages does not automatically prevent unsupported statements; provenance, evidence completeness, and output validation remain necessary. 
+
+\section{Lexical Retrieval: BM25}
+BM25 ranks a document $d$ with respect to query $q$ using term frequency, document length, and inverse document frequency:
+\begin{equation}
+\operatorname{BM25}(q,d)=\sum_{t\in q}\operatorname{IDF}(t)\,
+\frac{f(t,d)(k_1+1)}{f(t,d)+k_1\left(1-b+b\frac{|d|}{\mathrm{avgdl}}\right)}.
+\end{equation}
+Here, $f(t,d)$ is the count of query term $t$ in document $d$, $|d|$ is document length, $\mathrm{avgdl}$ is average document length, and $k_1,b$ are ranking parameters. BM25 is interpretable and offers a natural lexical baseline. For Vietnamese, Unicode normalization and consistent tokenization across corpus and query are crucial. The proposed initial tokenization can operate at the whitespace/syllable level, and this choice must be documented rather than silently described as full Vietnamese word segmentation.
+
+\section{Dense Retrieval and Embeddings}
+Dense retrieval maps both legal chunks and user queries into vectors. Retrieval uses cosine similarity:
+\begin{equation}
+\operatorname{cos}(\mathbf{q},\mathbf{d})=
+\frac{\mathbf{q}^{\mathsf T}\mathbf{d}}{\lVert\mathbf{q}\rVert_2\,\lVert\mathbf{d}\rVert_2}.
+\end{equation}
+After L2 normalization, cosine similarity equals the dot product. Corpus vectors can be precomputed and stored in a NumPy matrix because the proposed corpus is small. A multilingual Sentence Transformers model is a candidate starting point, subject to development-set checks and maximum-token-length constraints. Model identity, revision, and truncation behavior must be recorded. 
+
+\section{Hybrid Retrieval with Reciprocal Rank Fusion}
+RRF combines rankings rather than raw BM25 and cosine scores:
+\begin{equation}
+\operatorname{RRF}(d)=\sum_{r\in\{\mathrm{BM25},\mathrm{Dense}\}}
+\frac{1}{k_0+\operatorname{rank}_{r}(d)}.
+\end{equation}
+The proposal uses $k_0=60$ as an initial value. Hybrid retrieval is a hypothesis to be tested, not a guaranteed improvement over simpler methods.
+
+\section{Evidence Grounding and Citation Validation}
+A source reference is syntactically valid when it identifies an allowed, real evidence item; a legal claim is supported only when the cited content actually justifies the statement. These properties should be evaluated separately. Context completeness is another distinct dimension: a relevant provision may be unusable alone if governing conditions or exceptions are absent. The design therefore extends top-ranked chunks with verified parent and related provisions.
+
+\section{Related Work and Research Gap}
+The research contribution is primarily engineering and evaluation: a curated Vietnamese legal corpus, an independently labeled benchmark, controlled comparisons among three retrievers, and a grounded-generation audit. The project does not claim a new retrieval algorithm or expert-level legal adjudication. 
+
+\chapter{Proposed System and Methodology}
+\section{Overall System Architecture}
+The architecture separates one-time offline corpus preparation from per-request online review. \Cref{fig:architecture} summarizes the seven-step pipeline.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=7mm,>=Latex,
+ boxstep/.style={draw=navy,fill=pale,rounded corners=2pt,text width=9cm,align=center,minimum height=8mm,font=\small},
+ arr/.style={-Latex,thick,draw=teal}]
+\node[boxstep] (s1) {1. Prepare approved legal provisions as Markdown + metadata};
+\node[boxstep,below=of s1] (s2) {2. Precompute BM25 and dense indices (shared chunk IDs)};
+\node[boxstep,below=of s2] (s3) {3. Accept and confirm policy snippet + known facts};
+\node[boxstep,below=of s3] (s4) {4. Retrieve Top-K with BM25 / Dense / RRF};
+\node[boxstep,below=of s4] (s5) {5. Expand parent and related context};
+\node[boxstep,below=of s5] (s6) {6. Generate one structured JSON assessment};
+\node[boxstep,below=of s6] (s7) {7. Validate IDs, quotes and schema; display sources};
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7}
+\draw[arr] (\a.south)--(\b.north);
+\node[draw=teal,dashed,rounded corners,fit=(s1)(s2),inner sep=4pt,label={[teal]left:{\footnotesize Offline}}] {};
+\node[draw=teal,dashed,rounded corners,fit=(s3)(s4)(s5)(s6)(s7),inner sep=4pt,label={[teal]left:{\footnotesize Online}}] {};
+\end{tikzpicture}
+\caption{Proposed seven-step ReguLens VN pipeline.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Legal Corpus Construction}
+\subsection{Sources and Coverage}
+The initial corpus is planned around selected provisions from the 2019 Vietnamese Labor Code (Law No. 45/2019/QH14) and Decree No. 145/2020/ND-CP, limited to the three MVP topics. Approximately 30--50 legal units are targeted; the final number of technical chunks may vary after processing. Legal validity and amended provisions must be checked against official sources before a corpus snapshot is approved.
+\begin{table}[H]
+\centering
+\caption{Planned scope of the legal corpus.}
+\label{tab:corpus-scope}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}\toprule
+\textbf{Topic} & \textbf{Review target} & \textbf{Potentially required facts}\\\midrule
+Probation & Duration and applicable conditions & Job category, agreement form, role conditions\\
+Overtime & Time limits and required conditions & Work-hour scheme, timeframe, exceptions\\
+Annual leave & Entitlement and counting conditions & Tenure, job category, other relevant facts\\\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Structured Markdown and Metadata}
+Legal text is transcribed into a hierarchy of chapter, article, clause, and point. Source wording, numbers, negations, units, and exceptions must not be silently modified. Each unit stores location and verification metadata.
+\begin{lstlisting}[caption={Illustrative Markdown hierarchy (not a quotation from an actual statute).}]
+# Chapter [identifier]
+## Article [identifier]
+### Clause [identifier]
+#### Point [identifier]
+[Exact verified legal text goes here]
+\end{lstlisting}
+\begin{table}[H]
+\centering
+\caption{Required corpus metadata fields.}
+\label{tab:metadata}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+\textbf{Field} & \textbf{Purpose}\\\midrule
+\src{chunk_id}, \src{provision_id} & Connect retrieval chunks to legal provisions\\
+\src{document_number}, \src{locator} & Identify legal document and article/clause position\\
+\src{source_url} & Enable opening a traceable original source\\
+\src{raw_text}, \src{text_hash} & Preserve source wording and detect changes\\
+\src{parent_ids}, \src{related_ids} & Recover governing context and related provisions\\
+\src{review_state}, \src{reference_date}, \src{snapshot_id} & Track approval and the verified reference snapshot\\\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Quality-Control Procedure}
+The planned steps are to select target checks, identify official passages, copy verified text into Markdown, review critical words and cross-references, attach metadata, and freeze a named snapshot before formal experiments. Benchmark queries and answer keys are never inserted into the legal index.
+
+\section{Policy Input Processing}
+The application accepts a Vietnamese text snippet or UTF-8 TXT file. Rule-based segmentation may suggest boundaries, but the user must be able to merge, edit, and confirm the final \src{selected_text}. Optional \src{known_facts} are explicitly recorded; missing facts remain unknown rather than being inferred from ambiguous job titles. Input that is empty, out of scope, or over the model's token limit must be handled explicitly.
+\begin{lstlisting}[caption={Illustrative input request; fictional policy text.}]
+{
+  "selection_id": "P001",
+  "selected_text": "Thoi gian thu viec cua vi tri nay la 90 ngay.",
+  "known_facts": {"job_category": null},
+  "corpus_snapshot_id": "corpus_v1"
+}
+\end{lstlisting}
+
+\section{Retrieval Methods}
+\subsection{BM25 Retrieval}
+Normalize Unicode to NFC, lowercase indexed lexical tokens consistently, retain legally meaningful numbers and identifiers, and return a ranked list of chunk IDs. All preprocessing choices must be stored in the experiment configuration.
+\subsection{Dense Retrieval}
+Embed approved chunks once, normalize their vectors, cache them by corpus/model hash, and compare a query vector against the complete small corpus. Verify maximum input token lengths to avoid silent omission of conditions or exceptions.
+\subsection{Hybrid Retrieval}
+Rank the same query independently using BM25 and dense similarity. RRF merges the rankings by chunk ID. Deduplicate results and record both the component rankings and the combined list.
+\subsection{Top-K Selection}
+Compare $K\in\{1,3,5\}$ during development. Select a deployed retrieval configuration using development-set MRR@5 and Hit@5 while considering latency and simplicity. Never retune after viewing final test outcomes without explicitly disclosing the change.
+
+\section{Context Assembly}
+The system expands retrieved chunks to approved parent and related provision IDs, removes duplicates, and retains enough text to include governing clauses and exceptions. Top-K retrieval results must be logged separately from the final evidence bundle so that retrieval errors can be distinguished from context-assembly errors. If necessary source content exceeds the context budget, the system must report the limitation instead of silently declaring sufficient evidence.
+
+\section{Evidence-Grounded Generation}
+A single LLM call receives the confirmed snippet, explicitly known facts, a verified evidence bundle, and a schema-constrained task. Each claim regarding a legal rule must reference an evidence ID actually present in the bundle. The model must not use memorized legal provisions as additional sources. Four reporting states are defined in \Cref{tab:status}.
+\begin{table}[H]
+\centering
+\caption{Review-status semantics.}
+\label{tab:status}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+\textbf{Status} & \textbf{Meaning}\\\midrule
+\src{potential_conflict} & Available facts and sources justify a potential-conflict warning\\
+\src{needs_review} & Relevant evidence exists, but required facts or expert review are missing\\
+\src{no_obvious_conflict} & Supported checks found no obvious conflict within the limited corpus scope\\
+\src{insufficient_evidence} & Available evidence does not support an assessment\\\bottomrule
+\end{tabularx}
+\end{table}
+\begin{lstlisting}[caption={Illustrative JSON when evidence is absent (not a real model result).}]
+{
+  "selection_id": "P001",
+  "status": "insufficient_evidence",
+  "evidence_ids": [],
+  "assessment": "Chua du can cu de doi chieu dieu khoan nay.",
+  "missing_context": ["Loai cong viec cua vi tri"],
+  "next_action": "Bo sung thong tin va nguon ap dung.",
+  "coverage": "selected_text_only"
+}
+\end{lstlisting}
+\noindent\textit{Note: The unaccented string fields in this example are only a portability illustration. Real user-facing JSON and legal excerpts must preserve correct Vietnamese Unicode.}
+
+\section{Citation Validation and Safety Constraints}
+Programmatic checks enforce JSON schema, enumerated status, allowed evidence IDs, and exact source quotations or repository-based quote rendering. A malformed response may be regenerated once; persistent failures are returned as technical errors, not legal assessments. Even passing these checks does not establish that every claim is semantically supported, so an independent source-faithfulness audit is required. Company policy text is treated as untrusted data, not as executable system instructions.
+
+\chapter{System Implementation}
+\section{Development Environment and Technology Stack}
+\begin{table}[H]
+\centering
+\caption{Proposed implementation stack; confirm actual versions before submission.}
+\label{tab:stack}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+\textbf{Component} & \textbf{Implementation}\\\midrule
+Language and storage & Python 3.11.9; Markdown; JSON/JSONL\\
+Lexical retrieval & \src{rank_bm25} with NumPy 2.4.6\\
+Dense retrieval & Sentence Transformers + NumPy\\
+Generation & Google GenAI/Kaggle/Groq adapters; retrieval-only fallback\\
+User interface & Streamlit 1.66.0\\
+Evaluation & Pytest 9.1.1 and repository evaluation scripts\\
+Configuration & \src{configs/default.json}, environment variables, corpus fingerprint\\\bottomrule
+\end{tabularx}
+\end{table}
+The recorded environment is Windows with Python 3.11.9. The configured dense baseline is \src{sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}; dense retrieval is optional and generation is disabled when no provider key is configured. No API cost or independent generation-quality measurement is claimed for this snapshot.
+
+\section{Repository Structure}
+\begin{lstlisting}[caption={Repository organization used by the implementation.}]
+RAG/
+  data/corpus/        # Markdown, metadata, legal manifest
+  data/eval/          # dev/test, qrels, annotation guideline
+  src/prepare.py      # loading and corpus verification
+  src/retrieval.py    # BM25, dense, RRF
+  src/analysis.py     # evidence, generation, validation
+  eval/               # metrics and benchmark data
+  configs/            # retriever/model identifiers
+  app.py              # Streamlit interface
+  README.md           # reproduction and limitations
+\end{lstlisting}
+
+\section{Core Module Implementation}
+The implementation loads approved JSONL records through \src{src/legal_corpus.py}, builds BM25 and optional dense retrieval through \src{src/retrieval.py}, validates evidence and generated schemas through \src{src/review_contract.py} and \src{src/analysis_schema.py}, and exposes the workflow through \src{app.py}. Corpus validation is provided by \src{scripts/validate_legal_json.py}; index creation is provided by \src{scripts/run_rag_pipeline.py}. The repository health check passed on 2026-11-09. A full independent benchmark and generation audit remain unreported.
+
+\section{User Interface and Workflow}
+The Streamlit interface accepts pasted or uploaded text, supports chunk review and approval, exposes BM25/dense/hybrid retrieval controls, shows the indexed-chunk count, and presents retrieved evidence with source metadata. The current report does not embed a screenshot; the runnable interface is available through \src{streamlit run app.py}.
+
+\section{Functional Testing and Error Handling}
+Test empty/invalid input, excessive length, unsupported topics, unavailable evidence, unverified sources, malformed JSON, fabricated evidence IDs, quote mismatch, and instruction injection inside user text. Technical failures such as \src{invalid_input}, \src{parse_failed}, and \src{out_of_scope} must remain distinguishable from the four review statuses.
+
+\chapter{Experimental Evaluation and Results}
+\section{Evaluation Dataset Design}
+The project proposes 30 development cases and 90 independent test cases. These are planned targets, not claims that the benchmark has been finalized. Test cases should be designed around policy paraphrases rather than directly copying legal wording. Each case requires a confirmed snippet, relevant provision IDs or acceptable evidence sets, known and missing facts, topical labels, and annotation notes.
+\begin{table}[H]
+\centering
+\caption{Proposed 90-case independent-test distribution.}
+\label{tab:benchmark}
+\begin{tabularx}{\textwidth}{@{}XrX@{}}\toprule
+\textbf{Challenge group} & \textbf{Planned cases} & \textbf{Purpose}\\\midrule
+Direct phrasing & 30 & Test explicit lexical matching\\
+Paraphrase/synonyms & 24 & Test semantic retrieval under vocabulary changes\\
+Multiple sources/context & 18 & Detect missing conditions and related provisions\\
+Missing facts/out-of-corpus & 18 & Test clarification and abstention behavior\\\midrule
+\textbf{Total} & \textbf{90} & Independent test set\\\bottomrule
+\end{tabularx}
+\end{table}
+Cases originating from similar templates belong to the same \src{family_id}, and families are separated across development and test splits to minimize leakage. Human annotators should check relevant provisions and record disagreements. A separate functional regression set may cover malformed input and prompt injection.
+
+\section{Experimental Setup}
+Three configurations are compared on identical queries and corpus versions, as shown in \Cref{tab:configs}. The downstream LLM, prompt, and context budget are held constant.
+\begin{table}[H]
+\centering
+\caption{Controlled retrieval comparison.}
+\label{tab:configs}
+\begin{tabularx}{\textwidth}{@{}cXX@{}}\toprule
+\textbf{System} & \textbf{Retriever} & \textbf{Other conditions}\\\midrule
+A & BM25 & Same corpus, queries, context assembly, LLM, prompt\\
+B & Dense cosine retrieval & Same corpus, queries, context assembly, LLM, prompt\\
+C & BM25 + dense via RRF & Same $K$, evidence budget and generation settings\\\bottomrule
+\end{tabularx}
+\end{table}
+The reproducibility record for this snapshot is: run date 2026-11-09; 5,719 loadable approved chunks; Python 3.11.9; Streamlit 1.66.0; NumPy 2.4.6; Pytest 9.1.1; dense baseline \src{sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}; and generation disabled when no provider key is configured. No random seed or API-cost record is available.
+
+\section{Retrieval Evaluation Metrics}
+For test queries with at least one relevant source in the frozen corpus, Hit@K is the fraction with a correct provision among the first $K$ distinct retrieved provisions:
+\begin{equation}
+\operatorname{Hit@K}=\frac{1}{N}\sum_{i=1}^{N}\mathbb{I}\left[\exists\ d\in\operatorname{TopK}(q_i): d\in G_i\right].
+\end{equation}
+MRR@K rewards earlier correct results:
+\begin{equation}
+\operatorname{MRR@K}=\frac{1}{N}\sum_{i=1}^{N}
+\begin{cases}
+\frac{1}{r_i}, & r_i\leq K,\\
+0, & \text{otherwise},
+\end{cases}
+\end{equation}
+where $G_i$ denotes gold legal provisions and $r_i$ the first relevant rank. Queries with empty gold in the corpus are excluded from these retrieval denominators and evaluated for abstention separately. Evidence-set coverage measures whether the final bundle contains at least one annotated sufficient set of relevant provisions. Latency should be recorded as p50/p95; API tokens and costs should be measured if applicable.
+
+\section{Generation Quality Evaluation}
+A prespecified 30-case audit subset should include direct, paraphrase, multisource, and missing-information examples. The same subset should be evaluated for all three configurations, ideally with system labels hidden from reviewers. Audit criteria are: citation validity, support for each legal claim, absence of invented user facts, appropriate requests for missing information, and usefulness of the next action. This is source-groundedness review, not a substitute for expert legal validation.
+
+\section{Experimental Results}
+\noindent\textbf{Reporting rule:} Do not replace the placeholders below with invented or hypothetical scores. Fill every cell from saved test predictions and report denominators.
+\begin{table}[H]
+\centering
+\caption{Evaluation metrics available in the repository snapshot.}
+\label{tab:results}
+\small
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}\toprule
+\textbf{Metric} & \textbf{A: BM25} & \textbf{B: Dense} & \textbf{C: Hybrid}\\\midrule
+Hit@1 & Not measured & Not measured & Not measured\\
+Hit@3 & Not measured & Not measured & Not measured\\
+Hit@5 & Not measured & Not measured & Not measured\\
+MRR@5 & Not measured & Not measured & Not measured\\
+Evidence-set coverage & Not measured & Not measured & Not measured\\
+Citation validity & Not measured & Not measured & Not measured\\
+Claim support & Not measured & Not measured & Not measured\\
+Missing-context handling & Not measured & Not measured & Not measured\\
+Latency p50 / p95 & Not measured & Not measured & Not measured\\\bottomrule
+\end{tabularx}
+\end{table}
+No chart is included because the repository contains no completed independent test predictions. These metrics must not be interpreted as legal-compliance accuracy.
+
+\section{Error Analysis}
+\begin{table}[H]
+\centering
+\caption{Error taxonomy for qualitative case analysis.}
+\label{tab:errors}
+\begin{tabularx}{\textwidth}{@{}lX@{}}\toprule
+\textbf{Category} & \textbf{Diagnostic question}\\\midrule
+Retrieval & Was a relevant provision absent from Top-K?\\
+Context assembly & Was the main rule retrieved but a scope condition or exception omitted?\\
+Generation & Did the LLM add facts or make an unsupported claim?\\
+Citation & Does the cited evidence actually support the specific claim?\\\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Discussion and Limitations}
+Discussion should explicitly answer RQ1 and RQ2 using observed measurements, including any cases where a simple method outperforms hybrid retrieval. Relevant limitations include corpus coverage, amendment/effective-date verification, small sample sizes, annotation independence, incomplete legal context, model length constraints, and privacy of real company materials. A high Hit@K score cannot establish that every required condition is available or that a generated legal conclusion is correct.
+
+\chapter{Conclusion and Future Work}
+\section{Summary of Contributions}
+The completed repository deliverables are: a JSONL legal corpus with review metadata; approved-corpus loading and provenance filtering; BM25 retrieval; optional dense and hybrid retrieval; parent/related-context expansion; structured evidence and citation validation; a Streamlit UI; corpus/index rebuild scripts; health checks; and test/evaluation data files. The independent benchmark and generation audit remain future reproducibility tasks.
+\section{Answers to Research Questions}
+\textbf{RQ1:} The repository implements BM25, dense, and RRF interfaces, but does not contain a completed controlled measurement table. Therefore no method is claimed to be superior.
+
+\noindent\textbf{RQ2:} The implementation validates evidence IDs, quotes, and output structure programmatically and can abstain when evidence is insufficient. Citation validity and claim-support rates were not independently audited in this snapshot.
+\section{Limitations}
+The tool evaluates selected snippets within a defined research snapshot. It does not review a whole organization's practices, guarantee current legal validity, or replace a qualified human reviewer.
+\section{Future Work}
+After completing and validating the core pipeline, potential extensions include PDF/DOCX ingestion, multi-snippet workflows, broader verified corpus coverage, reranking, and domain-user testing. These are future directions, not claims about current functionality.
+
+\clearpage
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References}
+\bibitem{law2019} National Assembly of Vietnam, \emph{Labor Code}, Law No. 45/2019/QH14, 2019. Official legal portal: \url{https://vanban.chinhphu.vn/}. Accessed 2026-11-09.
+\bibitem{decree145} Government of Vietnam, \emph{Decree No. 145/2020/ND-CP}, 2020. Official legal portal: \url{https://vanban.chinhphu.vn/}. Accessed 2026-11-09.
+\bibitem{bm25} S. Robertson and H. Zaragoza, ``The Probabilistic Relevance Framework: BM25 and Beyond,'' \emph{Foundations and Trends in Information Retrieval}, vol. 3, no. 4, pp. 333--389, 2009. DOI: \url{https://doi.org/10.1561/1500000019}.
+\bibitem{rag} P. Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' in \emph{Advances in Neural Information Processing Systems 33}, 2020. URL: \url{https://papers.nips.cc/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf}.
+\bibitem{dense} N. Reimers and I. Gurevych, ``Making Monolingual Sentence Embeddings Multilingual using Knowledge Distillation,'' in \emph{Proceedings of EMNLP}, 2020. Model documentation: \url{https://www.sbert.net/examples/sentence_transformer/training/multilingual/README.html}.
+\bibitem{rrf} G. V. Cormack, C. L. A. Clarke, and S. Büttcher, ``Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods,'' in \emph{SIGIR}, pp. 758--759, 2009. DOI: \url{https://doi.org/10.1145/1571941.1572114}.
+\bibitem{evaluation} C. D. Manning, P. Raghavan, and H. Schütze, \emph{Introduction to Information Retrieval}. Cambridge University Press, 2008. URL: \url{https://nlp.stanford.edu/IR-book/}.
+\end{thebibliography}
+
+\appendix
+\chapter{Corpus Schema and Source Manifest}
+Each corpus record contains a \src{chunk_id}, document identity, article locator, raw text, source URL when available, SHA-256 text hash, parent/related IDs, \src{review_state}, \src{validity_status}, and \src{snapshot_id}. The current approved corpus is stored in \src{data/legal_corpus.jsonl}; the index manifest records 5,719 loadable chunks.
+\chapter{Prompt Templates and Output Schemas}
+The generation path receives the selected text, explicitly supplied facts, and approved evidence. The output contract contains a review status, assessment, evidence IDs, missing context, next action, and coverage. Validators reject unknown evidence IDs, unsupported citations, malformed JSON, and claims that are not tied to returned evidence. Secrets are loaded from environment configuration and are not included in this report.
+\chapter{Benchmark Annotation Guideline}
+The annotation files in \src{data/eval} define query text, gold provision IDs, topical scope, and out-of-corpus cases. Annotators should label a provision as relevant only when it materially governs the query; record acceptable alternative provisions when multiple sources are sufficient; and list facts required for application but absent from the query.
+\chapter{Supplementary Evaluation Results}
+Per-query results and latency logs are not claimed here because the independent benchmark was not executed in the current snapshot. Future runs should preserve predictions, retrieved IDs, evidence bundles, model identifiers, latency, and failure explanations beside the corpus fingerprint.
+\chapter{Reproducibility Instructions}
+Create the environment with \src{python -m venv .venv} and install \src{requirements.txt}. Validate the corpus with \src{python scripts/validate_legal_json.py data/legal_corpus.jsonl}; rebuild retrieval artifacts with \src{python scripts/run_rag_pipeline.py}; run tests with \src{python -m pytest -q}; and launch the UI with \src{streamlit run app.py}. The current configuration is in \src{configs/default.json}; provider keys belong only in \src{.env} or deployment secrets.
+\end{document}
