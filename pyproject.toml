@@ -1,0 +1,168 @@
+# =============================================================================
+# ReguLens VN — Project Metadata & Runtime Dependencies (managed by uv)
+# CPU-only compatible (~4.2 GB RAM); heavy OCR and GPU SFT are optional extras.
+# =============================================================================
+[project]
+name = "regulens-vn"
+version = "0.2.0"
+description = "ReguLens VN — Vietnamese Labour-Law Compliance & Adaptive RAG Research System"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # LLM provider SDKs & HTTP client (Gemini, Groq/OpenAI-compatible, Kaggle)
+    "google-genai>=1.38",
+    "httpx>=0.27",
+    "kaggle-benchmarks>=0.6.2",
+    "openai>=1.0",
+    # Core retrieval, graph expansion & numerical stack (CPU-only PyTorch)
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "psutil>=5.9",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.5",
+    "sentence-transformers>=3.0",
+    "torch>=2.5",
+    # Document parsing, UI, configuration & reporting charts
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    "pymupdf>=1.24",
+    "pypdf>=5.0",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "streamlit>=1.38",
+]
+
+# Optional dependency groups (install on demand via `uv sync --extra ocr` / `--extra sft`)
+[project.optional-dependencies]
+ocr = [
+    "docling[easyocr]==2.156.0",
+    "rapidocr-onnxruntime>=1.4.0",
+]
+sft = [
+    "accelerate>=1.0",
+    "datasets>=3.0",
+    "transformers>=4.45",
+    "trl>=0.11",
+]
+
+# Development & quality toolchain (installed automatically by `uv sync`)
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.0",
+    "pytest>=8.0",
+    "ruff>=0.17.0",
+]
+
+# =============================================================================
+# uv Configuration — Pin PyTorch to CPU-only wheel index (prevents CUDA bloat)
+# =============================================================================
+[tool.uv]
+default-groups = ["dev"]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+# =============================================================================
+# Pytest Configuration
+# =============================================================================
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+# =============================================================================
+# Static Type Checking — basedpyright
+# =============================================================================
+[tool.basedpyright]
+pythonVersion = "3.11"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+include = [
+    "app.py",
+    "src",
+    "eval",
+    "experiments/audited_v2",
+    "tests",
+]
+exclude = [
+    ".venv",
+    "**/__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".tmp",
+    ".tmp-*",
+    ".tools",
+    ".runtime",
+    ".spellcheck_backups",
+    "data",
+    "Datasat_in_my_RAG",
+    "download",
+    "evidence",
+    "external",
+    "models",
+    "report",
+    "results",
+    "experiments/external_datasets",
+    "experiments/results",
+    "experiments/reports",
+]
+
+# =============================================================================
+# Linting & Formatting — Ruff
+# =============================================================================
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [
+    ".venv",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".tmp",
+    ".tmp-frontier-bench-smoke-2",
+    ".tools",
+    ".runtime",
+    ".spellcheck_backups",
+    "data",
+    "Datasat_in_my_RAG",
+    "download",
+    "evidence",
+    "external",
+    "models",
+    "report",
+    "results",
+    "experiments/external_datasets",
+    "experiments/results",
+    "experiments/reports",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    # Preserve long Vietnamese legal clauses, regex patterns, and grounded prompts without artificial wraps
+    "E501",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "eval", "experiments", "scripts"]
+
+[tool.ruff.lint.per-file-ignores]
+# Standalone CLI/Streamlit entrypoints adjust sys.path before importing first-party modules.
+"app.py" = ["E402"]
+"benchmark_paper.py" = ["E402"]
+"run_experiments.py" = ["E402"]
+"eval/**/*.py" = ["E402"]
+"experiments/**/*.py" = ["E402"]
+"scripts/**/*.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"

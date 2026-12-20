@@ -9,3 +9,5 @@ google-genai>=1.38
 openai>=1.0
 kaggle_benchmarks>=0.6.2
 
+docling[easyocr]==2.156.0
+

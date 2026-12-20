@@ -1,0 +1,46 @@
+name: ReguLens VN CI
+
+on:
+  push:
+    branches: ["main", "data"]
+  pull_request:
+    branches: ["main", "data"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    name: Lint, Type Check, Tests & Memory Gate (Python 3.11)
+    runs-on: ubuntu-latest
+    env:
+      REGULENS_LIVE_LLM: "0"
+      NODE_OPTIONS: "--max-old-space-size=2048"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.11 and sync dependencies (CPU-only)
+        run: uv sync --python 3.11
+
+      - name: Ruff lint check
+        run: uv run ruff check .
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: Static type checking (basedpyright)
+        run: uv run basedpyright
+
+      - name: Run unit, integration, dataset & adaptive RAG tests (offline)
+        run: uv run pytest -q
+
+      - name: Repository memory consistency gate
+        run: uv run python scripts/memory_check.py

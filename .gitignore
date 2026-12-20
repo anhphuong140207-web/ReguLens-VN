@@ -1,36 +1,75 @@
+# =============================================================================
+# Python, Virtual Environments & Toolchain Caches (uv, ruff, pytest, pyright)
+# =============================================================================
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.spellcheck_backups/
+.ruff_cache/
+.mypy_cache/
+
+# =============================================================================
+# Secrets & Local Environment Configuration (NEVER commit API keys or tokens)
+# =============================================================================
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
+
+# =============================================================================
+# Generated Indexes, Runtime Artifacts, Temp & Local Tooling Directories
+# =============================================================================
+.tmp/
+.tmp-*/
+.tools/
+.runtime/
+.codex/
+.spellcheck_backups/
+*.bak
+*.tmp
 data/index/
 data/runs/
-outputs/
 data/raw/
-.streamlit/secrets.toml
+outputs/
+
+# =============================================================================
+# Local Model Binaries & Downloaded Third-Party Datasets / Embedding Caches
+# =============================================================================
+models/
+download/
+external/
+experiments/external_datasets/
+experiments/results/_ckpt_*.json
+evidence/_benchmark_checkpoint.json
+
+# =============================================================================
+# Large Local PDFs, OCR Drafts, Backups & Reproducible Intermediate Audit Dumps
+# =============================================================================
 *.pdf
 !docs/*.pdf
 !data/survey/*.pdf
-
-# Local research/import artifacts and generated benchmark output.
-download/
-external/
-.tmp-*/
-.tools/
+data/survey/extracted_32/
+data/review/backups/
+data/review/recovered_candidates_*.jsonl
+data/review/*_queue.jsonl
+data/review/spelling_correction_candidates.jsonl
+data/reports/*.jsonl
+data/manifests/page_text_store.jsonl
 data/eval/retrieval_benchmark.json
 data/eval/review_bundle.md
 data/eval/REVIEW_QUEUE.md
 data/document_id_mapping.json
 
-# Local IDE and operating-system files.
+# =============================================================================
+# IDE & Operating System Files
+# =============================================================================
 .vscode/*.local.json
 .DS_Store
 Thumbs.db
 
-# LaTeX intermediate files; keep the source and final PDF only.
+# =============================================================================
+# LaTeX Intermediate Build Artifacts (keep .tex source and final PDF only)
+# =============================================================================
 report/*.aux
 report/*.fdb_latexmk
 report/*.fls
@@ -38,8 +77,3 @@ report/*.log
 report/*.out
 report/*.toc
 report/*.synctex.gz
-
-# Local OCR/cache outputs and temporary exports.
-*.bak
-*.tmp
-data/survey/extracted_32/
