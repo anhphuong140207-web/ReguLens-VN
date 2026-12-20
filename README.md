@@ -7,8 +7,11 @@
 [![uv](https://img.shields.io/badge/managed%20by-uv-purple.svg)](https://docs.astral.sh/uv/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://docs.astral.sh/ruff/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Product Demo](https://img.shields.io/badge/Demo-Product%20Video-red.svg?logo=googledrive)](https://drive.google.com/drive/folders/1OH0qJCIweYmdkgSzpDz5Npu1RCyHjn7K?usp=drive_link)
 
 > **Language:** **English** | [Tiếng Việt (README.vi.md)](README.vi.md)
+>
+> **Product Demo Video:** [Watch the ReguLens VN Demo Video (Google Drive)](https://drive.google.com/drive/folders/1OH0qJCIweYmdkgSzpDz5Npu1RCyHjn7K?usp=drive_link)
 >
 > **Research & Legal Disclaimer:** ReguLens VN is an open-source research and compliance-screening system. It is **not** formal legal advice and does not replace verification against official Vietnamese statutory gazettes.
 

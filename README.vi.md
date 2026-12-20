@@ -7,8 +7,11 @@
 [![uv](https://img.shields.io/badge/managed%20by-uv-purple.svg)](https://docs.astral.sh/uv/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://docs.astral.sh/ruff/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Video Demo](https://img.shields.io/badge/Demo-Video%20S%E1%BA%A3n%20Ph%E1%BA%A9m-red.svg?logo=googledrive)](https://drive.google.com/drive/folders/1OH0qJCIweYmdkgSzpDz5Npu1RCyHjn7K?usp=drive_link)
 
 > **Ngôn ngữ:** [English (README.md)](README.md) | **Tiếng Việt**
+>
+> **Video Demo Sản Phẩm:** [Xem Video Demo ReguLens VN (Google Drive)](https://drive.google.com/drive/folders/1OH0qJCIweYmdkgSzpDz5Npu1RCyHjn7K?usp=drive_link)
 >
 > **Lưu ý nghiên cứu & pháp lý:** ReguLens VN là hệ thống nghiên cứu mã nguồn mở hỗ trợ tra cứu/rà soát dựa trên bằng chứng, **không phải** tư vấn pháp lý chính thức và không thay thế việc kiểm tra văn bản quy phạm pháp luật gốc.
 
