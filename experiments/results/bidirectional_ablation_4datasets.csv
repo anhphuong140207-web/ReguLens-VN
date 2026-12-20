@@ -1,0 +1,25 @@
+dataset,variant,recall_at_5,mrr_at_5,ndcg_at_5,full_cov_pct,mh_cov_pct,oos_ret_abstain_pct,avg_ret_s
+LiHuaWorld,My_RAG_General,75.1,69.12,67.92,67.5,23.33,0.0,0.0054
+LiHuaWorld,My_RAG_General + Adaptive,75.1,68.9,67.68,67.5,23.33,0.0,0.0055
+LiHuaWorld,Abl: w/o Hybrid & Anchor,52.92,50.65,48.52,46.67,33.33,0.0,0.0045
+LiHuaWorld,Abl: w/o Graph Expansion,81.46,70.04,70.95,76.67,46.67,0.0,0.0036
+LiHuaWorld,Abl: w/o Abstention Gate,75.1,69.12,67.92,67.5,23.33,0.0,0.0046
+LiHuaWorld,My_RAG_Method (Original),0.0,0.0,0.0,0.0,0.0,100.0,0.0
+MultiHop-RAG,My_RAG_General,60.21,76.58,59.54,28.33,28.33,,0.0103
+MultiHop-RAG,My_RAG_General + Adaptive,61.32,76.54,60.09,29.17,29.17,,0.0113
+MultiHop-RAG,Abl: w/o Hybrid & Anchor,50.42,58.46,46.55,21.67,21.67,,0.0096
+MultiHop-RAG,Abl: w/o Graph Expansion,65.49,77.67,62.43,35.83,35.83,,0.0085
+MultiHop-RAG,Abl: w/o Abstention Gate,60.21,76.58,59.54,28.33,28.33,,0.009
+MultiHop-RAG,My_RAG_Method (Original),0.0,0.0,0.0,0.0,0.0,,0.0002
+2WikiMultiHopQA,My_RAG_General,84.79,100.0,86.7,62.5,62.5,,0.0029
+2WikiMultiHopQA,My_RAG_General + Adaptive,83.75,100.0,86.43,62.5,62.5,,0.0028
+2WikiMultiHopQA,Abl: w/o Hybrid & Anchor,67.71,90.28,69.3,44.17,44.17,,0.0036
+2WikiMultiHopQA,Abl: w/o Graph Expansion,78.75,100.0,83.26,55.83,55.83,,0.0025
+2WikiMultiHopQA,Abl: w/o Abstention Gate,84.79,100.0,86.7,62.5,62.5,,0.003
+2WikiMultiHopQA,My_RAG_Method (Original),0.0,0.0,0.0,0.0,0.0,,0.0001
+ReguLens-VN,My_RAG_General,98.15,87.04,89.1,97.53,95.83,66.67,0.0034
+ReguLens-VN,My_RAG_General + Adaptive,98.15,87.59,89.55,97.53,95.83,66.67,0.003
+ReguLens-VN,Abl: w/o Hybrid & Anchor,65.43,44.4,48.34,62.96,58.33,66.67,0.0027
+ReguLens-VN,Abl: w/o Graph Expansion,96.91,86.98,88.36,95.06,87.5,66.67,0.004
+ReguLens-VN,Abl: w/o Abstention Gate,98.15,87.04,89.1,97.53,95.83,0.0,0.003
+ReguLens-VN,My_RAG_Method (Original),94.44,83.95,86.0,93.83,87.5,66.67,0.0206

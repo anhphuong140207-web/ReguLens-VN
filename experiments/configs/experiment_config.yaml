@@ -1,0 +1,103 @@
+# ReguLens VN — Research Benchmark Configuration (DRAFT — GATE 1)
+# Status MUST be changed to FROZEN_APPROVED only at Gate 2 after user approves Golden QA & API policy.
+
+experiment:
+  name: regulens_vn_paper_benchmark
+  gate_status: GATE_1_COMPLETED_PENDING_GATE_2_APPROVAL
+  random_seed: 42
+  git_branch: data
+  git_commit: a6f34dda509ddbf18e90e81910aa0441b54f6488
+
+hardware_policy:
+  ram_limit_gb: 3.91
+  device: cpu
+  batch_size: 1
+  concurrency: 1
+  allow_finetuning: false
+  single_model_in_ram: true          # Unload embedding model before loading any local LLM
+  checkpoint_and_resume: true
+  cache_drive: "D:/RAG/.tmp"
+
+api_governance:
+  allow_paid_api: false              # MUST remain false until explicit user authorization at Gate 2
+  allow_external_api_groq: false     # Requires explicit user confirmation at Gate 2
+
+dataset:
+  name: ReguLens-VN-120
+  source_dir: Datasat_in_my_RAG
+  golden_qa_path: experiments/dataset/golden_qa.json
+  dev_set_path: experiments/dataset/dev_set.json
+  test_set_path: experiments/dataset/test_set.json
+  golden_qa_approval_status: PENDING_USER_APPROVAL
+  index_golden_qa_forbidden: true
+  source_sha256:
+    all_120: 514715ee0402bf06ebd0af42b0fdbf8ef1f3a5f27e86622a77ca8b72fe7dde8f
+    dev_30: 87d7771b9366931db8fb3c02bf01c2be8b6dc5ab12813bfc7d15e69c0a28b441
+    test_90: 6b03242a67000bebde902cf6b338d8900c00668b12cd2c7c59a4ead745360cca
+    expected_evidence: b44b4009a9a47297f67000886d807d3c59aa4b35be2fcee97e459991831d1201
+  generated_sha256:
+    golden_qa_json: 8e753d4935691e67fbe28b6e4dcfe6270e3ea4cd9b4d5a07b55616af9c345a28
+    dev_set_json: b7309acff253cba4412cbb3232b4a5f52bb08abfa38be098ea60d8fa5935debc
+    test_set_json: ad3f813b0700d76c3f0e5845b1f248f2817bb3690d10260637aa548c1744867f
+
+corpus:
+  canonical_path: data/legal_corpus.jsonl
+  canonical_sha256: c05eddf7dfda6dace75e2f6f4ccd52fb328e8f899f12f962031d678558359a4c
+  candidates_main_path: data/review/legal_clause_candidates.jsonl
+  candidates_main_sha256: 8764a9d3cb69cd7301e52ca184ae98d83f13bbbe88ac8c3c24d680a5c676dc88
+  candidates_32_path: data/review/legal_clause_candidates_32.jsonl
+  candidates_32_sha256: ca0ede17c48882b38c29e9ce45ff7523e58d3136be0f57577d75d07eddb4b93f
+  selected_benchmark_scope: PENDING_USER_CHOICE   # canonical_6_articles | research_candidate_15_articles
+
+models:
+  embedding:
+    name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    local_files_only: true
+    dim: 384
+    batch_size: 1
+  generator:
+    provider: PENDING_USER_APPROVAL               # groq | local_gguf_q4
+    model: PENDING_USER_APPROVAL                  # e.g., openai/gpt-oss-20b or 0.5B-1.5B Q4
+    temperature: 0
+    max_context_tokens: 1500
+    max_output_tokens: 300
+    timeout_seconds: 35
+  judge:
+    provider: PENDING_USER_APPROVAL
+    model: PENDING_USER_APPROVAL                  # Must be independent/blind to method name
+    temperature: 0
+    blind_to_method_name: true
+    manual_audit_sample_size: 15
+
+retrieval_parity:
+  top_k: 5
+  identical_corpus: true
+  identical_context_budget: true
+  separate_timing_stages: [indexing_s, retrieval_s, generation_s, evaluation_s]
+
+baselines:
+  # Official graphrag/lightrag/minirag/rap-rag are NOT installed in .venv (verified Gate 1).
+  # Partial reproductions MUST carry _Inspired or _Approximate suffix per Research Constraint #4.
+  - name: NaiveRAG
+    fidelity: full_local
+  - name: BM25RAG
+    fidelity: full_local
+  - name: HybridRAG
+    fidelity: full_local
+  - name: GraphRAG
+    fidelity: NOT_INSTALLED_PENDING_DECISION
+  - name: LightRAG_Inspired
+    fidelity: approximate_pending_official_install_decision
+  - name: MiniRAG_Inspired
+    fidelity: approximate_pending_official_install_decision
+  - name: RAP-RAG_Inspired
+    fidelity: approximate_pending_official_install_decision
+  - name: My_RAG_Method
+    fidelity: regulens_vn_codebase
+
+evaluation_metrics:
+  retrieval: [recall_at_5, mrr_at_5, full_evidence_set_coverage]
+  generation: [exact_match, token_f1, judge_accuracy, valid_response_rate]
+  legal: [legal_correctness, citation_accuracy, faithfulness, refusal_accuracy, hallucination_rate]
+  subgroups: [single_hop, multi_hop, unanswerable, conditional_c3, temporal_conflicting]
+  resources: [peak_ram_mb, indexing_time_s, retrieval_time_s, generation_time_s, storage_mb, api_cost_usd]

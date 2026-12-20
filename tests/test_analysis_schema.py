@@ -23,7 +23,9 @@ def valid_payload():
 
 
 def test_valid_analysis_schema_is_completed():
-    normalized, errors = normalize_analysis_payload(valid_payload(), document_id="DOC-1", allowed_evidence_ids={"LAW-1"})
+    normalized, errors = normalize_analysis_payload(
+        valid_payload(), document_id="DOC-1", allowed_evidence_ids={"LAW-1"}
+    )
 
     assert errors == []
     assert normalized["analysis_status"] == "completed"

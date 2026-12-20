@@ -1,0 +1,83 @@
+{
+  "step": "step5_vectordb_rbac",
+  "scale_n": 5000,
+  "dim": 384,
+  "peak_rss_mb": 204.9,
+  "not_installed_surveyed": [
+    "Qdrant",
+    "FAISS",
+    "ChromaDB",
+    "pgvector"
+  ],
+  "rbac_metadata_schema": {
+    "required_fields": [
+      "chunk_id",
+      "document_id",
+      "snapshot_id",
+      "access_tier",
+      "department",
+      "tenant_id",
+      "review_state",
+      "validity_status",
+      "source_page_start",
+      "source_page_end",
+      "source_pdf_sha256"
+    ],
+    "filter_mode": "MANDATORY_PRE_FILTER (never post-filter; fail-closed if access_tier/review_state/validity_status missing)"
+  },
+  "results": [
+    {
+      "backend": "NumPy Flat float32 + Pre-Filter",
+      "scale_n": 5000,
+      "disk_mb": 7.32,
+      "ram_vec_mb": 7.32,
+      "build_ms": 4.13,
+      "recall_at_10": 1.0,
+      "unfiltered_p50_ms": 1.198,
+      "unfiltered_p95_ms": 1.842,
+      "rbac_p50_ms": 1.746,
+      "rbac_p95_ms": 2.385,
+      "rbac_leakage_count": 0
+    },
+    {
+      "backend": "NumPy Scalar-Quantized int8 + Pre-Filter",
+      "scale_n": 5000,
+      "disk_mb": 1.85,
+      "ram_vec_mb": 1.85,
+      "build_ms": 32.96,
+      "recall_at_10": 1.0,
+      "unfiltered_p50_ms": 6.836,
+      "unfiltered_p95_ms": 8.203,
+      "rbac_p50_ms": 2.112,
+      "rbac_p95_ms": 4.419,
+      "rbac_leakage_count": 0
+    },
+    {
+      "backend": "SQLite ACID Metadata + float16 BLOB (Pre-Filter)",
+      "scale_n": 5000,
+      "disk_mb": 5.22,
+      "ram_vec_mb": 3.66,
+      "build_ms": 254.8,
+      "recall_at_10": 1.0,
+      "unfiltered_p50_ms": 32.723,
+      "unfiltered_p95_ms": 84.788,
+      "rbac_p50_ms": 15.038,
+      "rbac_p95_ms": 17.594,
+      "rbac_leakage_count": 0
+    },
+    {
+      "backend": "Sklearn BallTree (Post-Filter RBAC)",
+      "scale_n": 5000,
+      "disk_mb": null,
+      "ram_vec_mb": 7.32,
+      "build_ms": 586.53,
+      "recall_at_10": 0.71,
+      "unfiltered_p50_ms": 3.848,
+      "unfiltered_p95_ms": 10.491,
+      "rbac_p50_ms": 4.406,
+      "rbac_p95_ms": 5.326,
+      "rbac_leakage_count": 0,
+      "rbac_postfilter_starvation_queries": 18
+    }
+  ]
+}

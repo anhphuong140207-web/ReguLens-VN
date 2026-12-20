@@ -1,0 +1,1 @@
+Viết hàm JavaScript sắp xếp danh sách lương nhân viên tăng dần bằng QuickSort.

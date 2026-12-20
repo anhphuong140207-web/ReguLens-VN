@@ -18,7 +18,9 @@ def test_parser_excludes_title_and_preamble_and_finds_eight_articles():
     assert "Tài liệu giả lập" in parsed["preamble"]["raw_text"]
     assert len(parsed["articles"]) == 8
     assert [article["article_number"] for article in parsed["articles"]] == list(range(1, 9))
-    assert all(article["raw_text"].lstrip().startswith(f"Điều {index}.") for index, article in enumerate(parsed["articles"], 1))
+    assert all(
+        article["raw_text"].lstrip().startswith(f"Điều {index}.") for index, article in enumerate(parsed["articles"], 1)
+    )
     assert all(article["start"] < article["end"] for article in parsed["articles"])
     assert all(article["raw_text"] == text[article["start"] : article["end"]] for article in parsed["articles"])
     assert parsed["tail"]["type"] == "footer"
@@ -42,7 +44,12 @@ def test_parser_maps_clauses_without_using_article_order():
     parsed = parse_document(text)
 
     assert [article["article_number"] for article in parsed["articles"]] == [2, 1]
-    assert [clause["marker"] for clause in parsed["articles"][0]["clauses"]] == ["Khoản 2.", "Điểm b)", "Khoản 1.", "Điểm a)"]
+    assert [clause["marker"] for clause in parsed["articles"][0]["clauses"]] == [
+        "Khoản 2.",
+        "Điểm b)",
+        "Khoản 1.",
+        "Điểm a)",
+    ]
 
 
 def test_parser_excludes_source_note_and_page_footer_from_last_article():

@@ -1,0 +1,1 @@
+Thiết kế cơ sở dữ liệu quản lý nhân viên, gồm khóa chính và khóa ngoại.

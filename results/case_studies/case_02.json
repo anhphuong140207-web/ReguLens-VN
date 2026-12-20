@@ -1,0 +1,19 @@
+{
+  "run_id": "eval-audit-2026-12-06-v1",
+  "case_id": "case_02",
+  "input_query": "Tôi làm việc liên tục 6 năm tại cùng một công ty trong điều kiện bình thường. Mỗi năm tôi được nghỉ phép bao nhiêu ngày?",
+  "ground_truth_provision_ids": [
+    "BLLD_VBHN_2026_D113",
+    "BLLD_VBHN_2026_D114"
+  ],
+  "status": "BLOCKED",
+  "bm25_top_k": [],
+  "dense_top_k": [],
+  "hybrid_top_k": [],
+  "lightrag_evidence": [],
+  "actual_llm_output": null,
+  "citations": [],
+  "metrics": {},
+  "error_analysis": "No actual legal retrieval output is permitted while the production corpus gate is blocked.",
+  "reason": "IntegrityError: production corpus gate failed for D:\\RAG\\data\\legal_corpus.jsonl: total=7 eligible=0 candidates=0 duplicates=0; record 1: missing source_page traceability; record 2: missing source_page traceability; record 3: missing source_page traceability; record 4: missing source_page traceability; record 5: missing source_page traceability"
+}

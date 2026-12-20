@@ -1,0 +1,81 @@
+{
+  "step": "step3_chunking",
+  "docs": [
+    "LUAT41_2024_BHXH",
+    "LUAT50_2024_CONG_DOAN",
+    "VBHN15_2026_TRO_CAP_HUU_TRI",
+    "VBHN18_2026_BO_LUAT_LAO_DONG",
+    "ND145_2020_LAO_DONG"
+  ],
+  "total_pages": 335,
+  "results": [
+    {
+      "strategy": "C1_fixed_320w_ov48",
+      "chunk_count": 571,
+      "tok_min": 22,
+      "tok_p50": 463,
+      "tok_p90": 464,
+      "tok_p95": 464,
+      "tok_max": 464,
+      "pct_over_512_tok": 0.0,
+      "pct_under_40_tok": 0.0018,
+      "article_boundary_integrity": 0.0018,
+      "locator_completeness": 0.0053,
+      "page_traceability": 0.6515,
+      "canonical_probe_single_chunk_intact": "0/6",
+      "build_ms_total": 179.1,
+      "peak_rss_mb": 25.1
+    },
+    {
+      "strategy": "C2_recursive_1500c_ov200",
+      "chunk_count": 496,
+      "tok_min": 100,
+      "tok_p50": 450,
+      "tok_p90": 755,
+      "tok_p95": 805,
+      "tok_max": 989,
+      "pct_over_512_tok": 0.25,
+      "pct_under_40_tok": 0.0,
+      "article_boundary_integrity": 0.004,
+      "locator_completeness": 0.2077,
+      "page_traceability": 0.7339,
+      "canonical_probe_single_chunk_intact": "0/6",
+      "build_ms_total": 132.94,
+      "peak_rss_mb": 22.7
+    },
+    {
+      "strategy": "C3_legal_article_hybrid_480tok",
+      "chunk_count": 323,
+      "tok_min": 33,
+      "tok_p50": 286,
+      "tok_p90": 458,
+      "tok_p95": 476,
+      "tok_max": 1114,
+      "pct_over_512_tok": 0.0341,
+      "pct_under_40_tok": 0.0062,
+      "article_boundary_integrity": 1.0,
+      "locator_completeness": 1.0,
+      "page_traceability": 1.0,
+      "canonical_probe_single_chunk_intact": "0/6",
+      "build_ms_total": 187.67,
+      "peak_rss_mb": 22.4
+    },
+    {
+      "strategy": "C4_clause_micro_parent_child",
+      "chunk_count": 940,
+      "tok_min": 17,
+      "tok_p50": 87,
+      "tok_p90": 226,
+      "tok_p95": 306,
+      "tok_max": 1112,
+      "pct_over_512_tok": 0.0117,
+      "pct_under_40_tok": 0.1277,
+      "article_boundary_integrity": 1.0,
+      "locator_completeness": 1.0,
+      "page_traceability": 1.0,
+      "canonical_probe_single_chunk_intact": "0/6",
+      "build_ms_total": 38.32,
+      "peak_rss_mb": 22.0
+    }
+  ]
+}

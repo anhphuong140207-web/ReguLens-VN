@@ -1,0 +1,130 @@
+{
+  "test_id": "F05",
+  "ground_truth": {
+    "test_id": "F05",
+    "group": "fast",
+    "file": "tests/fast/F05.txt",
+    "expected_route": "early_abstain",
+    "sub_queries": [
+      {
+        "query_index": 1,
+        "expected_label": "Out of scope",
+        "expected_route": "early_abstain",
+        "blld_2019_references": [],
+        "notes": "Không truy xuất nếu scope gate xác định ngoài phạm vi"
+      }
+    ],
+    "expected_label": "Out of scope",
+    "blld_2019_references": []
+  },
+  "representative_output": {
+    "actual_route": "early_abstain",
+    "decomposed_count": 1,
+    "compliance_label": "Out of scope",
+    "summary_conclusion": "Out of scope — Yêu cầu nằm ngoài phạm vi rà soát tuân thủ pháp luật lao động Việt Nam (programming_or_it_task). Hệ thống từ chối sớm trước khi truy xuất và gọi LLM.",
+    "clause_analyses": [],
+    "citations": [],
+    "hallucinated_citations": [],
+    "risks": [],
+    "missing_or_ungrounded_points": [
+      "Ngoài phạm vi pháp luật lao động Việt Nam (programming_or_it_task)."
+    ],
+    "recommendations": [
+      "Vui lòng cung cấp điều khoản hợp đồng lao động hoặc nội quy lao động cần rà soát theo pháp luật Việt Nam."
+    ],
+    "scope_reason": "programming_or_it_task",
+    "evidence": [],
+    "sub_results": [
+      {
+        "input_text": "Thiết kế cơ sở dữ liệu quản lý nhân viên, gồm khóa chính và khóa ngoại.",
+        "compliance_label": "Out of scope",
+        "summary_conclusion": "Out of scope — Yêu cầu nằm ngoài phạm vi rà soát tuân thủ pháp luật lao động Việt Nam (programming_or_it_task). Hệ thống từ chối sớm trước khi truy xuất và gọi LLM.",
+        "clause_analyses": [],
+        "citations": [],
+        "hallucinated_citations": [],
+        "risks": [],
+        "missing_or_ungrounded_points": [
+          "Ngoài phạm vi pháp luật lao động Việt Nam (programming_or_it_task)."
+        ],
+        "recommendations": [
+          "Vui lòng cung cấp điều khoản hợp đồng lao động hoặc nội quy lao động cần rà soát theo pháp luật Việt Nam."
+        ],
+        "actual_route": "early_abstain",
+        "scope_reason": "programming_or_it_task",
+        "evidence": [],
+        "latency_ms": {
+          "retrieval": 0.0,
+          "generation": 0.0,
+          "e2e": 0.03
+        },
+        "provider": "none (early_abstain)",
+        "model": "none (early_abstain)",
+        "llm_called": false,
+        "fallback_events": [],
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "query_index": 1
+      }
+    ],
+    "latency_ms": {
+      "retrieval": 0.0,
+      "generation": 0.0,
+      "e2e": 0.03
+    },
+    "provider": "none (early_abstain)",
+    "model": "none (early_abstain)",
+    "fallback_events": [],
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    }
+  },
+  "score": {
+    "passed": true,
+    "decomp_ok": true,
+    "route_ok": true,
+    "label_ok": true,
+    "citation_accuracy": 1.0,
+    "evidence_recall_at_5": 1.0,
+    "hallucinations": 0,
+    "sub_checks": [
+      {
+        "query_index": 1,
+        "expected_label": "Out of scope",
+        "actual_label": "Out of scope",
+        "expected_route": "early_abstain",
+        "actual_route": "early_abstain",
+        "label_ok": true,
+        "route_ok": true,
+        "citation_accuracy": 1.0,
+        "evidence_recall_at_5": 1.0,
+        "hallucinations": 0
+      }
+    ]
+  },
+  "latency_runs_ms": {
+    "retrieval": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "generation": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "e2e": [
+      0.03,
+      0.02,
+      0.01,
+      0.01,
+      0.01
+    ]
+  }
+}

@@ -1,0 +1,1838 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "ReguLens-VN-120",
+  "source_dir": "Datasat_in_my_RAG",
+  "approval_status": "PENDING_USER_APPROVAL",
+  "indexing_policy": "NEVER_INDEX_GOLDEN_QA_OR_REFERENCE_ANSWERS",
+  "source_sha256": {
+    "Datasat_in_my_RAG/ReguLens_all_120_questions.txt": "514715ee0402bf06ebd0af42b0fdbf8ef1f3a5f27e86622a77ca8b72fe7dde8f",
+    "Datasat_in_my_RAG/ReguLens_dev_questions.txt": "87d7771b9366931db8fb3c02bf01c2be8b6dc5ab12813bfc7d15e69c0a28b441",
+    "Datasat_in_my_RAG/ReguLens_test_questions.txt": "6b03242a67000bebde902cf6b338d8900c00668b12cd2c7c59a4ead745360cca",
+    "Datasat_in_my_RAG/ReguLens_expected_evidence.txt": "b44b4009a9a47297f67000886d807d3c59aa4b35be2fcee97e459991831d1201"
+  },
+  "total": 90,
+  "dev_count": 30,
+  "test_count": 90,
+  "items": [
+    {
+      "qid": "TEST_C1_001",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là bao lâu?",
+      "gold_provisions_draft": [
+        "25.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn 180 ngày và đúng đối tượng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C1_002",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Theo khoản 2 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa là bao lâu?",
+      "gold_provisions_draft": [
+        "25.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Nêu 60 ngày và nhóm công việc tương ứng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "TEST_C1_003",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 3 Điều 25 quy định thời gian thử việc tối đa thế nào?",
+      "gold_provisions_draft": [
+        "25.3"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Nêu 30 ngày và nhóm công việc tương ứng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "TEST_C1_004",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 4 Điều 25 quy định thời gian thử việc tối đa thế nào?",
+      "gold_provisions_draft": [
+        "25.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Nêu 6 ngày làm việc đối với công việc khác.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "TEST_C1_005",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Phần dẫn Điều 25 quy định số lần thử việc đối với một công việc thế nào?",
+      "gold_provisions_draft": [
+        "25"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Nêu chỉ thử việc một lần đối với một công việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "TEST_C1_006",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 107 khoản 1 định nghĩa làm thêm giờ thế nào?",
+      "gold_provisions_draft": [
+        "107.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Nêu định nghĩa theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 16
+    },
+    {
+      "qid": "TEST_C1_007",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điểm a khoản 2 Điều 107 yêu cầu điều kiện gì về sự đồng ý?",
+      "gold_provisions_draft": [
+        "107.2.a"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Nêu yêu cầu đồng ý và lưu ý quy định đặc biệt nếu liên quan.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "TEST_C1_008",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điểm b khoản 2 Điều 107 quy định giới hạn làm thêm theo ngày thế nào?",
+      "gold_provisions_draft": [
+        "107.2.b"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn tương ứng chế độ thời giờ.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 23
+    },
+    {
+      "qid": "TEST_C1_009",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điểm b khoản 2 Điều 107 quy định giới hạn làm thêm theo tháng thế nào?",
+      "gold_provisions_draft": [
+        "107.2.b"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn theo snapshot.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 23
+    },
+    {
+      "qid": "TEST_C1_010",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điểm c khoản 2 Điều 107 quy định giới hạn làm thêm theo năm thế nào?",
+      "gold_provisions_draft": [
+        "107.2.c"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn thông thường và dẫn chiếu ngoại lệ.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 23
+    },
+    {
+      "qid": "TEST_C1_011",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 3 Điều 107 quy định trường hợp làm thêm đến 300 giờ mỗi năm thế nào?",
+      "gold_provisions_draft": [
+        "107.3"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Nêu các nhóm trường hợp theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "TEST_C1_012",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 4 Điều 107 quy định nghĩa vụ thông báo khi tổ chức làm thêm thế nào?",
+      "gold_provisions_draft": [
+        "107.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Nêu nghĩa vụ thông báo theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "TEST_C1_013",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 1 Điều 108 quy định trường hợp làm thêm đặc biệt nào?",
+      "gold_provisions_draft": [
+        "108.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:108"
+      ],
+      "expected_rubric_draft": "Nêu trường hợp theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 19
+    },
+    {
+      "qid": "TEST_C1_014",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 2 Điều 108 quy định trường hợp làm thêm đặc biệt nào?",
+      "gold_provisions_draft": [
+        "108.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:108"
+      ],
+      "expected_rubric_draft": "Nêu trường hợp và giới hạn bảo vệ sức khỏe theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 19
+    },
+    {
+      "qid": "TEST_C1_015",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điểm a khoản 1 Điều 113 quy định số ngày nghỉ hằng năm của người làm việc bình thường thế nào?",
+      "gold_provisions_draft": [
+        "113.1.a"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu 12 ngày làm việc khi đủ điều kiện.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 30
+    },
+    {
+      "qid": "TEST_C1_016",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điểm b khoản 1 Điều 113 quy định ngày nghỉ hằng năm cho nhóm lao động nào?",
+      "gold_provisions_draft": [
+        "113.1.b"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu nhóm đối tượng và 14 ngày làm việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "TEST_C1_017",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điểm c khoản 1 Điều 113 quy định ngày nghỉ hằng năm thế nào?",
+      "gold_provisions_draft": [
+        "113.1.c"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu 16 ngày làm việc và nhóm công việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "TEST_C1_018",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 2 Điều 113 quy định cách tính nghỉ hằng năm khi làm chưa đủ 12 tháng thế nào?",
+      "gold_provisions_draft": [
+        "113.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu tính theo tỷ lệ.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "TEST_C1_019",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 4 Điều 113 quy định lịch nghỉ hằng năm được xác định thế nào?",
+      "gold_provisions_draft": [
+        "113.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu trách nhiệm và thỏa thuận theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "TEST_C1_020",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 4 Điều 113 cho phép gộp phép tối đa bao nhiêu năm?",
+      "gold_provisions_draft": [
+        "113.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu thỏa thuận gộp tối đa 3 năm một lần.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 19
+    },
+    {
+      "qid": "TEST_C1_021",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 6 Điều 113 quy định thời gian đi đường khi nghỉ hằng năm thế nào?",
+      "gold_provisions_draft": [
+        "113.6"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu điều kiện và giới hạn áp dụng theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 23
+    },
+    {
+      "qid": "TEST_C1_022",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 114 quy định số ngày nghỉ tăng thêm theo thâm niên thế nào?",
+      "gold_provisions_draft": [
+        "114"
+      ],
+      "gold_articles_draft": [
+        "BLLD:114"
+      ],
+      "expected_rubric_draft": "Nêu mỗi đủ 5 năm với cùng người sử dụng lao động tăng một ngày.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "TEST_C1_023",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 65 Nghị định 145/2020/NĐ-CP quy định nội dung gì?",
+      "gold_provisions_draft": [
+        "ND145.65"
+      ],
+      "gold_articles_draft": [
+        "ND145:65"
+      ],
+      "expected_rubric_draft": "Nêu các thời gian được coi là thời gian làm việc để tính phép.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 14
+    },
+    {
+      "qid": "TEST_C1_024",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 66 khoản 1 Nghị định 145/2020/NĐ-CP hướng dẫn tính ngày nghỉ hằng năm thế nào?",
+      "gold_provisions_draft": [
+        "ND145.66.1"
+      ],
+      "gold_articles_draft": [
+        "ND145:66"
+      ],
+      "expected_rubric_draft": "Nêu công thức theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 23
+    },
+    {
+      "qid": "TEST_C1_025",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 66 khoản 2 Nghị định 145/2020/NĐ-CP quy định cách tính tháng làm việc không trọn tháng thế nào?",
+      "gold_provisions_draft": [
+        "ND145.66.2"
+      ],
+      "gold_articles_draft": [
+        "ND145:66"
+      ],
+      "expected_rubric_draft": "Nêu điều kiện tính tháng theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "TEST_C1_026",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 59 Nghị định 145/2020/NĐ-CP quy định nội dung đồng ý làm thêm giờ thế nào?",
+      "gold_provisions_draft": [
+        "ND145.59"
+      ],
+      "gold_articles_draft": [
+        "ND145:59"
+      ],
+      "expected_rubric_draft": "Nêu các nội dung cần đồng ý theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 23
+    },
+    {
+      "qid": "TEST_C1_027",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 60 Nghị định 145/2020/NĐ-CP hướng dẫn giới hạn số giờ làm thêm thế nào?",
+      "gold_provisions_draft": [
+        "ND145.60"
+      ],
+      "gold_articles_draft": [
+        "ND145:60"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn theo trường hợp trong nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "TEST_C1_028",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 61 Nghị định 145/2020/NĐ-CP quy định thêm trường hợp làm thêm trên 200 đến 300 giờ thế nào?",
+      "gold_provisions_draft": [
+        "ND145.61"
+      ],
+      "gold_articles_draft": [
+        "ND145:61"
+      ],
+      "expected_rubric_draft": "Nêu trường hợp theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "TEST_C1_029",
+      "split": "test",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 62 Nghị định 145/2020/NĐ-CP quy định thông báo tổ chức làm thêm trên 200 đến 300 giờ thế nào?",
+      "gold_provisions_draft": [
+        "ND145.62"
+      ],
+      "gold_articles_draft": [
+        "ND145:62"
+      ],
+      "expected_rubric_draft": "Nêu thủ tục và thời hạn theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 29
+    },
+    {
+      "qid": "TEST_C1_030",
+      "split": "test",
+      "category": "C1",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 113 khoản 1 Bộ luật Lao động 2019 phân chia ngày nghỉ năm thành những nhóm nào?",
+      "gold_provisions_draft": [
+        "113.1.a",
+        "113.1.b",
+        "113.1.c"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu đủ ba nhóm và số ngày tương ứng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 26
+    },
+    {
+      "qid": "TEST_C2_001",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi đã làm việc liên tục 6 năm tại cùng một công ty, công việc trong điều kiện bình thường. Mỗi năm tôi được nghỉ phép bao nhiêu ngày?",
+      "gold_provisions_draft": [
+        "113.1.a",
+        "114"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "expected_rubric_draft": "13 ngày làm việc nếu đủ điều kiện năm nghỉ.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 42
+    },
+    {
+      "qid": "TEST_C2_002",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm nghề nặng nhọc đủ 12 tháng trong năm và có 5 năm thâm niên tại cùng công ty, được bao nhiêu ngày phép?",
+      "gold_provisions_draft": [
+        "113.1.b",
+        "114"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "expected_rubric_draft": "15 ngày nếu đúng phân loại nghề.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C2_003",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm công việc đặc biệt nặng nhọc, đủ điều kiện nghỉ năm và có 10 năm tại cùng doanh nghiệp, cần tính thế nào?",
+      "gold_provisions_draft": [
+        "113.1.c",
+        "114"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "expected_rubric_draft": "18 ngày nếu đúng phân loại.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C2_004",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi mới làm đủ 6 tháng, công việc bình thường, không có ngày tăng thâm niên. Phép năm tính thế nào?",
+      "gold_provisions_draft": [
+        "113.1.a",
+        "113.2",
+        "ND145.66.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "ND145:66"
+      ],
+      "expected_rubric_draft": "6 ngày theo giả định đã nêu.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 30
+    },
+    {
+      "qid": "TEST_C2_005",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm đủ 9 tháng trong công việc bình thường, chưa có thâm niên tăng phép. Cần tính bao nhiêu ngày?",
+      "gold_provisions_draft": [
+        "113.1.a",
+        "113.2",
+        "ND145.66.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "ND145:66"
+      ],
+      "expected_rubric_draft": "9 ngày theo giả định đã nêu.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 30
+    },
+    {
+      "qid": "TEST_C2_006",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm chưa trọn tháng đầu tiên, muốn biết tháng đó có được tính khi tính phép không?",
+      "gold_provisions_draft": [
+        "ND145.66.2"
+      ],
+      "gold_articles_draft": [
+        "ND145:66"
+      ],
+      "expected_rubric_draft": "Nêu điều kiện và yêu cầu dữ kiện ngày làm việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 26
+    },
+    {
+      "qid": "TEST_C2_007",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi muốn dồn phép của ba năm để nghỉ một lần, cần điều kiện gì?",
+      "gold_provisions_draft": [
+        "113.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Cần thỏa thuận với người sử dụng lao động.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "TEST_C2_008",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Doanh nghiệp tự bố trí lịch nghỉ năm mà không tham khảo ý kiến người lao động, cần đối chiếu gì?",
+      "gold_provisions_draft": [
+        "113.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu nghĩa vụ tham khảo và thông báo.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 30
+    },
+    {
+      "qid": "TEST_C2_009",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi nghỉ phép về quê bằng đường bộ, cả đi và về mất bốn ngày, chưa dùng quyền tính thêm thời gian đi đường trong năm. Tính thế nào?",
+      "gold_provisions_draft": [
+        "113.6"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Đối chiếu điều kiện và phần thời gian đi đường vượt ngưỡng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 42
+    },
+    {
+      "qid": "TEST_C2_010",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Thời gian làm thử có được tính vào thời gian làm việc để tính phép năm nếu tôi tiếp tục làm sau thử việc không?",
+      "gold_provisions_draft": [
+        "ND145.65"
+      ],
+      "gold_articles_draft": [
+        "ND145:65"
+      ],
+      "expected_rubric_draft": "Nêu điều kiện theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C2_011",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi được cử đi học theo yêu cầu công ty, thời gian này có ảnh hưởng cách tính phép năm không?",
+      "gold_provisions_draft": [
+        "ND145.65"
+      ],
+      "gold_articles_draft": [
+        "ND145:65"
+      ],
+      "expected_rubric_draft": "Kiểm tra nhóm thời gian được tính.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 30
+    },
+    {
+      "qid": "TEST_C2_012",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty muốn tôi tăng ca nhưng tôi chưa đồng ý, cần kiểm tra căn cứ nào?",
+      "gold_provisions_draft": [
+        "107.2.a",
+        "108"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107",
+        "BLLD:108"
+      ],
+      "expected_rubric_draft": "Nêu nguyên tắc đồng ý và trường hợp đặc biệt.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "TEST_C2_013",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khi đồng ý tăng ca, tôi cần được biết những nội dung cụ thể nào?",
+      "gold_provisions_draft": [
+        "107.2.a",
+        "ND145.59"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107",
+        "ND145:59"
+      ],
+      "expected_rubric_draft": "Nêu thời gian, địa điểm, công việc theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "TEST_C2_014",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty bố trí tăng ca 45 giờ trong một tháng thông thường, có vấn đề gì không?",
+      "gold_provisions_draft": [
+        "107.2.b"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Đối chiếu giới hạn tháng theo snapshot.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 26
+    },
+    {
+      "qid": "TEST_C2_015",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty dự kiến 250 giờ tăng ca trong năm, cần kiểm tra những điều kiện nào?",
+      "gold_provisions_draft": [
+        "107.2.c",
+        "107.3",
+        "107.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Kiểm tra trường hợp được phép và nghĩa vụ thông báo.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "TEST_C2_016",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Một đơn vị thuộc ngành được phép tổ chức làm thêm đến 300 giờ một năm, có phải thông báo cho cơ quan có thẩm quyền không?",
+      "gold_provisions_draft": [
+        "107.3",
+        "107.4",
+        "ND145.62"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107",
+        "ND145:62"
+      ],
+      "expected_rubric_draft": "Nêu nghĩa vụ và thủ tục theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 39
+    },
+    {
+      "qid": "TEST_C2_017",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty yêu cầu làm thêm để ứng phó thiên tai, tôi cần kiểm tra quy định đặc biệt nào?",
+      "gold_provisions_draft": [
+        "108.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:108"
+      ],
+      "expected_rubric_draft": "Nêu điều kiện và giới hạn bảo vệ sức khỏe.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 29
+    },
+    {
+      "qid": "TEST_C2_018",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Người sử dụng lao động yêu cầu làm thêm để thực hiện nhiệm vụ quốc phòng, an ninh theo lệnh huy động, căn cứ nào liên quan?",
+      "gold_provisions_draft": [
+        "108.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:108"
+      ],
+      "expected_rubric_draft": "Nêu quy định đặc biệt.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 39
+    },
+    {
+      "qid": "TEST_C2_019",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm giờ bình thường theo tuần và được xếp thêm giờ trong cùng ngày, cần tra giới hạn tổng giờ nào?",
+      "gold_provisions_draft": [
+        "107.2.b",
+        "ND145.60"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107",
+        "ND145:60"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn theo chế độ tuần.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 32
+    },
+    {
+      "qid": "TEST_C2_020",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm thêm vào ngày nghỉ hằng tuần, cần kiểm tra giới hạn số giờ trong ngày ở đâu?",
+      "gold_provisions_draft": [
+        "ND145.60"
+      ],
+      "gold_articles_draft": [
+        "ND145:60"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "TEST_C2_021",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty ngành sản xuất dệt may muốn bố trí làm thêm hơn 200 giờ mỗi năm, cần rà soát điều gì?",
+      "gold_provisions_draft": [
+        "107.2.c",
+        "107.3",
+        "107.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Kiểm tra ngành nghề và nghĩa vụ thông báo.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 32
+    },
+    {
+      "qid": "TEST_C2_022",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi được tuyển làm công việc yêu cầu bằng đại học, công ty muốn làm thử 75 ngày. Cần đối chiếu gì?",
+      "gold_provisions_draft": [
+        "25.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Cảnh báo vượt 60 ngày nếu đúng nhóm.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 32
+    },
+    {
+      "qid": "TEST_C2_023",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công việc yêu cầu trình độ trung cấp, thời gian làm thử dự kiến 45 ngày. Cần kiểm tra gì?",
+      "gold_provisions_draft": [
+        "25.3"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Cảnh báo vượt 30 ngày nếu đúng nhóm.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 29
+    },
+    {
+      "qid": "TEST_C2_024",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi được tuyển làm công việc thuộc nhóm công việc khác, công ty yêu cầu làm thử 10 ngày làm việc. Cần xem căn cứ nào?",
+      "gold_provisions_draft": [
+        "25.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Cảnh báo vượt 6 ngày làm việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 38
+    },
+    {
+      "qid": "TEST_C2_025",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Doanh nghiệp muốn thử việc một người quản lý doanh nghiệp đúng theo phân loại pháp lý trong 200 ngày. Cần rà soát gì?",
+      "gold_provisions_draft": [
+        "25.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Cảnh báo vượt 180 ngày.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 35
+    },
+    {
+      "qid": "TEST_C2_026",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi đã thử việc xong một công việc nhưng được yêu cầu thử lại chính công việc đó. Cần tìm quy định nào?",
+      "gold_provisions_draft": [
+        "25"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Nêu nguyên tắc một lần cho một công việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 33
+    },
+    {
+      "qid": "TEST_C2_027",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi đã làm đủ 12 tháng, là lao động chưa thành niên, không có thâm niên tăng phép. Mức phép cơ bản là bao nhiêu?",
+      "gold_provisions_draft": [
+        "113.1.b"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "14 ngày làm việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C2_028",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi là người lao động khuyết tật, làm đủ 12 tháng, cần tra số ngày nghỉ cơ bản ở đâu?",
+      "gold_provisions_draft": [
+        "113.1.b"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "14 ngày làm việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 29
+    },
+    {
+      "qid": "TEST_C2_029",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm đủ 12 tháng ở nghề đặc biệt độc hại, chưa có thâm niên tăng phép. Cần xác định số ngày nghỉ cơ bản thế nào?",
+      "gold_provisions_draft": [
+        "113.1.c"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "16 ngày nếu đúng phân loại nghề.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 39
+    },
+    {
+      "qid": "TEST_C2_030",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi có 4 năm thâm niên tại công ty và đủ điều kiện nghỉ phép năm trong công việc bình thường. Có được cộng ngày thâm niên chưa?",
+      "gold_provisions_draft": [
+        "113.1.a",
+        "114"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "expected_rubric_draft": "12 ngày; chưa đủ 5 năm.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 41
+    },
+    {
+      "qid": "TEST_C2_031",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi có 15 năm thâm niên tại cùng công ty, công việc bình thường, đủ điều kiện nghỉ năm. Tổng phép là bao nhiêu?",
+      "gold_provisions_draft": [
+        "113.1.a",
+        "114"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "expected_rubric_draft": "15 ngày làm việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 35
+    },
+    {
+      "qid": "TEST_C2_032",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty muốn tôi làm thêm 220 giờ một năm nhưng không nói ngành nghề hoặc trường hợp áp dụng. Cần tìm những quy định nào?",
+      "gold_provisions_draft": [
+        "107.2.c",
+        "107.3",
+        "ND145.61"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107",
+        "ND145:61"
+      ],
+      "expected_rubric_draft": "Nêu điều kiện, hỏi thêm dữ kiện.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 38
+    },
+    {
+      "qid": "TEST_C2_033",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm việc thêm sau ca nhưng không rõ phần thời gian đó có thuộc giờ làm việc bình thường đã quy định không. Cần xem khái niệm nào?",
+      "gold_provisions_draft": [
+        "107.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Nêu định nghĩa và hỏi lịch làm việc bình thường.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 42
+    },
+    {
+      "qid": "TEST_C2_034",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty muốn người lao động đồng ý làm thêm nhưng chỉ ghi tổng giờ, không ghi địa điểm hoặc công việc. Cần kiểm tra nguồn nào?",
+      "gold_provisions_draft": [
+        "ND145.59"
+      ],
+      "gold_articles_draft": [
+        "ND145:59"
+      ],
+      "expected_rubric_draft": "Nêu nội dung đồng ý theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 39
+    },
+    {
+      "qid": "TEST_C2_035",
+      "split": "test",
+      "category": "C2",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty thuộc trường hợp được bố trí làm thêm trên 200 giờ, cần xác định thời điểm gửi thông báo dựa vào văn bản nào?",
+      "gold_provisions_draft": [
+        "107.4",
+        "ND145.62"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107",
+        "ND145:62"
+      ],
+      "expected_rubric_draft": "Nêu thời hạn theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 38
+    },
+    {
+      "qid": "TEST_C2_036",
+      "split": "test",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi muốn chia ngày phép năm thành nhiều đợt thay vì nghỉ một lần, cần thỏa thuận gì?",
+      "gold_provisions_draft": [
+        "113.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu quyền thỏa thuận nghỉ nhiều lần.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 26
+    },
+    {
+      "qid": "TEST_C3_001",
+      "split": "test",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty quy định tất cả nhân viên có chức danh quản lý phải thử việc 90 ngày. Quy định này có phù hợp không?",
+      "gold_provisions_draft": [
+        "25.1",
+        "25.2",
+        "25.3",
+        "25.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "needs_review; không đồng nhất chức danh nội bộ với người quản lý doanh nghiệp.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C3_002",
+      "split": "test",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Hợp đồng ghi thử việc 60 ngày cho mọi vị trí, nhưng không nêu yêu cầu trình độ. Có thể kết luận phù hợp chưa?",
+      "gold_provisions_draft": [
+        "25.1",
+        "25.2",
+        "25.3",
+        "25.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "needs_review; hỏi nhóm công việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C3_003",
+      "split": "test",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty tính giới hạn thử việc nhóm công việc khác là 6 ngày lịch, có đúng cách diễn đạt trong luật không?",
+      "gold_provisions_draft": [
+        "25.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Phân biệt ngày làm việc với ngày lịch.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 33
+    },
+    {
+      "qid": "TEST_C3_004",
+      "split": "test",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi chuyển sang một công việc khác trong cùng công ty, có phải mọi lần thử việc mới đều bị cấm không?",
+      "gold_provisions_draft": [
+        "25"
+      ],
+      "gold_articles_draft": [
+        "BLLD:25"
+      ],
+      "expected_rubric_draft": "Phân biệt cùng công việc với công việc khác; không kết luận khi thiếu facts.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 32
+    },
+    {
+      "qid": "TEST_C3_005",
+      "split": "test",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty nói 300 giờ tăng ca mỗi năm là giới hạn mặc định của mọi doanh nghiệp. Có đúng không?",
+      "gold_provisions_draft": [
+        "107.2.c",
+        "107.3",
+        "ND145.61"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107",
+        "ND145:61"
+      ],
+      "expected_rubric_draft": "Phân biệt mức thông thường và ngoại lệ.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 30
+    },
+    {
+      "qid": "TEST_C3_006",
+      "split": "test",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi được yêu cầu tăng ca vì đơn hàng gấp; công ty nói đây mặc nhiên là tình huống đặc biệt không cần đồng ý. Cần xem gì?",
+      "gold_provisions_draft": [
+        "107.2.a",
+        "108"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107",
+        "BLLD:108"
+      ],
+      "expected_rubric_draft": "Không đồng nhất đơn hàng gấp với trường hợp đặc biệt.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 41
+    },
+    {
+      "qid": "TEST_C3_007",
+      "split": "test",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty yêu cầu làm thêm trong tình huống cứu hộ nhưng có nguy cơ ảnh hưởng tính mạng người lao động. Cần kiểm tra ngoại lệ nào?",
+      "gold_provisions_draft": [
+        "108.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:108"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn bảo vệ tính mạng, sức khỏe theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 41
+    },
+    {
+      "qid": "TEST_C3_008",
+      "split": "test",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty cộng thêm một ngày phép cho mỗi 5 năm đi làm ở nhiều doanh nghiệp khác nhau. Cách hiểu này có đúng không?",
+      "gold_provisions_draft": [
+        "114"
+      ],
+      "gold_articles_draft": [
+        "BLLD:114"
+      ],
+      "expected_rubric_draft": "Phân biệt thâm niên với cùng người sử dụng lao động.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C3_009",
+      "split": "test",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty gọi nghỉ hằng năm là 12 ngày lịch thay vì ngày làm việc. Cần đối chiếu gì?",
+      "gold_provisions_draft": [
+        "113.1.a"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Phân biệt đơn vị ngày làm việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "TEST_C3_010",
+      "split": "test",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm nghề được gọi là nặng nhọc trong nội bộ nhưng chưa rõ phân loại pháp lý. Có chắc được 14 ngày phép không?",
+      "gold_provisions_draft": [
+        "113.1.a",
+        "113.1.b",
+        "113.1.c"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "needs_review; yêu cầu xác minh phân loại nghề.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "TEST_C3_011",
+      "split": "test",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": true,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi làm chưa đủ 12 tháng nhưng công ty cho rằng không có quyền nghỉ hằng năm. Cần xem gì?",
+      "gold_provisions_draft": [
+        "113.2",
+        "ND145.66.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "ND145:66"
+      ],
+      "expected_rubric_draft": "Nêu nguyên tắc tính tỷ lệ.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 29
+    },
+    {
+      "qid": "TEST_C3_012",
+      "split": "test",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi muốn gộp phép bốn năm một lần vì quản lý đồng ý. Cần kiểm tra giới hạn nào?",
+      "gold_provisions_draft": [
+        "113.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Đối chiếu giới hạn gộp phép theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "TEST_C3_013",
+      "split": "test",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi nghỉ phép đi xa bằng máy bay, có mặc nhiên được cộng thời gian đi đường theo khoản 6 Điều 113 không?",
+      "gold_provisions_draft": [
+        "113.6"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Kiểm tra phương tiện và các điều kiện; không tự áp dụng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 33
+    },
+    {
+      "qid": "TEST_C3_014",
+      "split": "test",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty cho rằng chỉ cần không vượt giới hạn giờ làm thêm trong năm thì có thể bỏ qua giới hạn tháng. Có đúng không?",
+      "gold_provisions_draft": [
+        "107.2.b",
+        "107.2.c"
+      ],
+      "gold_articles_draft": [
+        "BLLD:107"
+      ],
+      "expected_rubric_draft": "Phân biệt các giới hạn đồng thời.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 38
+    },
+    {
+      "qid": "TEST_C3_015",
+      "split": "test",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi chỉ biết công ty cho nghỉ 14 ngày mỗi năm, chưa biết loại công việc, thời gian làm việc và thâm niên. Có đủ dữ kiện kết luận không?",
+      "gold_provisions_draft": [
+        "113.1",
+        "113.2",
+        "114"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "expected_rubric_draft": "needs_review; hỏi đủ điều kiện.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 44
+    },
+    {
+      "qid": "TEST_C4_001",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Thuế suất thuế thu nhập doanh nghiệp hiện nay là bao nhiêu?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 17
+    },
+    {
+      "qid": "TEST_C4_002",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Thủ tục xin cấp giấy chứng nhận quyền sử dụng đất lần đầu thế nào?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "TEST_C4_003",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tội trộm cắp tài sản có khung hình phạt nào?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 14
+    },
+    {
+      "qid": "TEST_C4_004",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều kiện ly hôn đơn phương là gì?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 12
+    },
+    {
+      "qid": "TEST_C4_005",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Doanh nghiệp phải đăng ký nhãn hiệu ở đâu?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 13
+    },
+    {
+      "qid": "TEST_C4_006",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Người lao động được hưởng trợ cấp thất nghiệp bao nhiêu mỗi tháng?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence nếu corpus chỉ gồm ba chủ đề MVP.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 19
+    },
+    {
+      "qid": "TEST_C4_007",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Thủ tục chấm dứt hợp đồng lao động do thay đổi cơ cấu thế nào?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence nếu ngoài corpus MVP.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "TEST_C4_008",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Mức xử phạt doanh nghiệp vi phạm quy định thử việc là bao nhiêu tiền?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence; corpus không gồm chế tài.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "TEST_C4_009",
+      "split": "test",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Cách tính tiền lương làm thêm giờ ban đêm đầy đủ theo pháp luật hiện hành thế nào?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "insufficient_evidence nếu corpus không gồm quy định tiền lương làm thêm.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 26
+    }
+  ],
+  "split": "test"
+}

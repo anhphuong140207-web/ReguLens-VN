@@ -1,0 +1,1 @@
+Điều 1. Máy chủ lưu hồ sơ nhân sự được sao lưu mỗi đêm. Điều 2. Bản sao được kiểm tra checksum SHA-256. Hãy giải thích quy trình kỹ thuật sao lưu, không đánh giá pháp lý.

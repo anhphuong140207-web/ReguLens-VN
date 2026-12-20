@@ -1,0 +1,1624 @@
+{
+  "datasets": {
+    "ReguLens-VN": {
+      "total_qa": 120,
+      "splits": {
+        "dev:single_hop": 25,
+        "dev:multi_hop": 2,
+        "dev:out_of_scope": 3,
+        "test:single_hop": 57,
+        "test:multi_hop": 24,
+        "test:out_of_scope": 9
+      },
+      "corpus_chunks": 250,
+      "unique_chunk_ids": 250,
+      "unique_article_keys": 250,
+      "dev_test_exact_leakage": 0,
+      "duplicate_qids": 0,
+      "duplicate_question_texts": 0,
+      "missing_gold_articles_in_corpus": 0,
+      "empty_gold_in_scope": 0,
+      "nonempty_gold_oos": 0,
+      "categories": {
+        "C1": 40,
+        "C2": 48,
+        "C3": 20,
+        "C4": 12
+      }
+    },
+    "LiHuaWorld": {
+      "chunks": 442,
+      "unique_doc_keys": 442,
+      "ret_qs": 150,
+      "e2e_qs": 8,
+      "hop_counts_ret": {
+        "single_hop": 90,
+        "multi_hop": 30,
+        "unanswerable": 30
+      },
+      "hop_counts_e2e": {
+        "single_hop": 3,
+        "multi_hop": 3,
+        "unanswerable": 2
+      },
+      "duplicate_questions_ret": 1,
+      "missing_gold_keys_in_pool": 0
+    },
+    "MultiHop-RAG": {
+      "chunks": 400,
+      "unique_doc_keys": 400,
+      "ret_qs": 120,
+      "e2e_qs": 8,
+      "hop_counts_ret": {
+        "multi_hop": 120
+      },
+      "hop_counts_e2e": {
+        "multi_hop": 8
+      },
+      "duplicate_questions_ret": 0,
+      "missing_gold_keys_in_pool": 0
+    },
+    "2WikiMultiHopQA": {
+      "chunks": 400,
+      "unique_doc_keys": 400,
+      "ret_qs": 120,
+      "e2e_qs": 8,
+      "hop_counts_ret": {
+        "multi_hop": 120
+      },
+      "hop_counts_e2e": {
+        "multi_hop": 8
+      },
+      "duplicate_questions_ret": 0,
+      "missing_gold_keys_in_pool": 0
+    }
+  },
+  "table3_audit": {
+    "latency_cache_bug_evidence": {
+      "NaiveRAG": {
+        "test90_avg_ret_ms": 60.8,
+        "sub16_avg_ret_ms": 62.2
+      },
+      "Hybrid + Rerank Baseline": {
+        "test90_avg_ret_ms": 3.1,
+        "sub16_avg_ret_ms": 3.1
+      },
+      "My_RAG_Method": {
+        "test90_avg_ret_ms": 21.8,
+        "sub16_avg_ret_ms": 23.3
+      },
+      "My_RAG + Adaptive Planner (RAP-RAG Inspired)": {
+        "test90_avg_ret_ms": 3.1,
+        "sub16_avg_ret_ms": 2.6
+      },
+      "My_RAG w/o Hybrid & Locator": {
+        "test90_avg_ret_ms": 2.3,
+        "sub16_avg_ret_ms": 2.3
+      },
+      "My_RAG w/o Cross-Provision Graph": {
+        "test90_avg_ret_ms": 3.1,
+        "sub16_avg_ret_ms": 3.4
+      },
+      "My_RAG w/o Scope & Abstention Gate": {
+        "test90_avg_ret_ms": 3.0,
+        "sub16_avg_ret_ms": 2.8
+      }
+    },
+    "api_failures_by_method": {
+      "My_RAG w/o Scope & Abstention Gate": [
+        {
+          "qid": "TEST_C4_004",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        },
+        {
+          "qid": "TEST_C4_009",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        }
+      ],
+      "NaiveRAG": [
+        {
+          "qid": "TEST_C4_006",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        },
+        {
+          "qid": "TEST_C4_009",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        }
+      ],
+      "Hybrid + Rerank Baseline": [
+        {
+          "qid": "TEST_C4_006",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        },
+        {
+          "qid": "TEST_C4_009",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        }
+      ],
+      "My_RAG_Method": [
+        {
+          "qid": "TEST_C4_009",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        }
+      ],
+      "My_RAG + Adaptive Planner (RAP-RAG Inspired)": [
+        {
+          "qid": "TEST_C4_009",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        }
+      ],
+      "My_RAG w/o Hybrid & Locator": [
+        {
+          "qid": "TEST_C4_009",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        }
+      ],
+      "My_RAG w/o Cross-Provision Graph": [
+        {
+          "qid": "TEST_C4_009",
+          "hop": "out_of_scope",
+          "error": "HTTP_429_rate_limit",
+          "abstained": true,
+          "hallucinated": 0
+        }
+      ]
+    },
+    "invalid_api_calls_marked_as_abstained_count": 10,
+    "invalid_api_calls_marked_as_abstained": [
+      {
+        "method": "My_RAG w/o Scope & Abstention Gate",
+        "qid": "TEST_C4_004",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "NaiveRAG",
+        "qid": "TEST_C4_006",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "Hybrid + Rerank Baseline",
+        "qid": "TEST_C4_006",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "NaiveRAG",
+        "qid": "TEST_C4_009",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "Hybrid + Rerank Baseline",
+        "qid": "TEST_C4_009",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "My_RAG_Method",
+        "qid": "TEST_C4_009",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "My_RAG + Adaptive Planner (RAP-RAG Inspired)",
+        "qid": "TEST_C4_009",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "My_RAG w/o Hybrid & Locator",
+        "qid": "TEST_C4_009",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "My_RAG w/o Cross-Provision Graph",
+        "qid": "TEST_C4_009",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      },
+      {
+        "method": "My_RAG w/o Scope & Abstention Gate",
+        "qid": "TEST_C4_009",
+        "hop": "out_of_scope",
+        "error": "HTTP_429_rate_limit"
+      }
+    ],
+    "false_refusals_on_answerable_sub16": {
+      "NaiveRAG": [
+        {
+          "qid": "TEST_C1_012",
+          "hop": "single_hop",
+          "ret": [
+            "ND145:101",
+            "ND12_2022_PHU_LUC_199_200:27",
+            "ND283_2026_PHU_LUC_448:4"
+          ],
+          "gold": [
+            "BLLD:107"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C1_023",
+          "hop": "single_hop",
+          "ret": [
+            "VBHN15_2026_TRO_CAP_HUU_TRI:8",
+            "VBHN15_2026_TRO_CAP_HUU_TRI:4",
+            "VBHN15_2026_TRO_CAP_HUU_TRI:8"
+          ],
+          "gold": [
+            "ND145:65"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_011",
+          "hop": "single_hop",
+          "ret": [
+            "BLLD:36",
+            "ND145:19",
+            "BLLD:62"
+          ],
+          "gold": [
+            "ND145:65"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_013",
+          "hop": "single_hop",
+          "ret": [
+            "BLLD:113",
+            "ND145:60",
+            "ND145:63"
+          ],
+          "gold": [
+            "BLLD:113"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C1_030",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:69",
+            "ND145:99",
+            "ND145:66"
+          ],
+          "gold": [
+            "BLLD:113"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:62",
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:62",
+            "ND145:19",
+            "ND145:7"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "Hybrid + Rerank Baseline": [
+        {
+          "qid": "TEST_C1_012",
+          "hop": "single_hop",
+          "ret": [
+            "ND12_2022_PHU_LUC_199_200:59",
+            "BLLD:108",
+            "BLLD:107"
+          ],
+          "gold": [
+            "BLLD:107"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C1_023",
+          "hop": "single_hop",
+          "ret": [
+            "VBHN15_2026_TRO_CAP_HUU_TRI:8",
+            "ND283_2026_PHU_LUC_448:66",
+            "VBHN15_2026_TRO_CAP_HUU_TRI:6"
+          ],
+          "gold": [
+            "ND145:65"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_013",
+          "hop": "single_hop",
+          "ret": [
+            "BLLD:113",
+            "ND145:66",
+            "ND145:65"
+          ],
+          "gold": [
+            "BLLD:113"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "hop": "multi_hop",
+          "ret": [
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:60"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:66",
+            "BLLD:113",
+            "ND145:65"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "My_RAG_Method": [
+        {
+          "qid": "TEST_C1_012",
+          "hop": "single_hop",
+          "ret": [
+            "BLLD:107",
+            "ND145:107",
+            "BLLD:108"
+          ],
+          "gold": [
+            "BLLD:107"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "hop": "multi_hop",
+          "ret": [
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:60"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:66",
+            "BLLD:114",
+            "BLLD:113"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "My_RAG + Adaptive Planner (RAP-RAG Inspired)": [
+        {
+          "qid": "TEST_C1_012",
+          "hop": "single_hop",
+          "ret": [
+            "BLLD:107",
+            "ND145:107",
+            "ND145:61"
+          ],
+          "gold": [
+            "BLLD:107"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "hop": "multi_hop",
+          "ret": [
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:60"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:66",
+            "BLLD:114",
+            "BLLD:113"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "My_RAG w/o Hybrid & Locator": [
+        {
+          "qid": "TEST_C1_012",
+          "hop": "single_hop",
+          "ret": [
+            "LUAT50_2024_CONG_DOAN:34",
+            "LUAT50_2024_CONG_DOAN:26",
+            "ND145:97"
+          ],
+          "gold": [
+            "BLLD:107"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C1_023",
+          "hop": "single_hop",
+          "ret": [
+            "VBHN15_2026_TRO_CAP_HUU_TRI:8",
+            "ND12_2022_PHU_LUC_199_200:61",
+            "ND12_2022_PHU_LUC_199_200:1"
+          ],
+          "gold": [
+            "ND145:65"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_011",
+          "hop": "single_hop",
+          "ret": [
+            "ND145:19",
+            "BLLD:25",
+            "BLLD:18"
+          ],
+          "gold": [
+            "ND145:65"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_013",
+          "hop": "single_hop",
+          "ret": [
+            "ND145:19",
+            "BLLD:48",
+            "ND145:61"
+          ],
+          "gold": [
+            "BLLD:113"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "hop": "multi_hop",
+          "ret": [
+            "BLLD:25",
+            "ND145:62",
+            "BLLD:108"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_005",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:62",
+            "ND145:60",
+            "BLLD:25"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:66",
+            "ND145:62",
+            "ND145:19"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "My_RAG w/o Cross-Provision Graph": [
+        {
+          "qid": "TEST_C1_012",
+          "hop": "single_hop",
+          "ret": [
+            "BLLD:107",
+            "ND145:107",
+            "BLLD:108"
+          ],
+          "gold": [
+            "BLLD:107"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "hop": "multi_hop",
+          "ret": [
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:60"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:66",
+            "BLLD:114",
+            "BLLD:113"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "My_RAG w/o Scope & Abstention Gate": [
+        {
+          "qid": "TEST_C1_012",
+          "hop": "single_hop",
+          "ret": [
+            "BLLD:107",
+            "ND145:107",
+            "BLLD:108"
+          ],
+          "gold": [
+            "BLLD:107"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "hop": "multi_hop",
+          "ret": [
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:60"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "hop": "multi_hop",
+          "ret": [
+            "ND145:66",
+            "BLLD:114",
+            "BLLD:113"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ]
+    },
+    "wrong_in_scope_answers_scored_0_hallucination_count": 15,
+    "wrong_in_scope_answers_scored_0_hallucination_sample": [
+      {
+        "method": "NaiveRAG",
+        "qid": "TEST_C2_028",
+        "ret": [
+          "ND145:55",
+          "ND145:65",
+          "ND145:66"
+        ],
+        "gold": [
+          "BLLD:113"
+        ],
+        "ans": "Bạn có thể tra số ngày nghỉ hằng năm cơ bản trong **Điều 113 của Bộ luật Lao động** (đặc biệt là khoản 2, điều 113). Đây"
+      },
+      {
+        "method": "Hybrid + Rerank Baseline",
+        "qid": "TEST_C1_030",
+        "ret": [
+          "ND145:66",
+          "BLLD:113",
+          "BLLD:114"
+        ],
+        "gold": [
+          "BLLD:113"
+        ],
+        "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bình thư"
+      },
+      {
+        "method": "My_RAG_Method",
+        "qid": "TEST_C1_030",
+        "ret": [
+          "BLLD:113",
+          "ND145:66",
+          "ND145:67"
+        ],
+        "gold": [
+          "BLLD:113"
+        ],
+        "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 phân chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bìn"
+      },
+      {
+        "method": "My_RAG + Adaptive Planner (RAP-RAG Inspired)",
+        "qid": "TEST_C1_030",
+        "ret": [
+          "BLLD:113",
+          "ND145:67",
+          "ND145:66"
+        ],
+        "gold": [
+          "BLLD:113"
+        ],
+        "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bình thư"
+      },
+      {
+        "method": "My_RAG w/o Hybrid & Locator",
+        "qid": "TEST_C1_030",
+        "ret": [
+          "ND145:66",
+          "ND145:111",
+          "BLLD:113"
+        ],
+        "gold": [
+          "BLLD:113"
+        ],
+        "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bình thư"
+      },
+      {
+        "method": "My_RAG w/o Cross-Provision Graph",
+        "qid": "TEST_C1_030",
+        "ret": [
+          "BLLD:113",
+          "ND145:66",
+          "ND145:67"
+        ],
+        "gold": [
+          "BLLD:113"
+        ],
+        "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bình thư"
+      },
+      {
+        "method": "My_RAG w/o Scope & Abstention Gate",
+        "qid": "TEST_C1_030",
+        "ret": [
+          "BLLD:113",
+          "ND145:66",
+          "ND145:67"
+        ],
+        "gold": [
+          "BLLD:113"
+        ],
+        "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 phân chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bìn"
+      },
+      {
+        "method": "My_RAG w/o Hybrid & Locator",
+        "qid": "TEST_C2_005",
+        "ret": [
+          "ND145:66",
+          "BLLD:105",
+          "BLLD:114"
+        ],
+        "gold": [
+          "BLLD:113",
+          "ND145:66"
+        ],
+        "ans": "Bạn được tính **9 ngày nghỉ hằng năm** (12 ngày/12 tháng × 9 tháng).  \nÁp dụng Điều 66(1) Nghị định 145/66."
+      }
+    ],
+    "multi_hop_sub16_breakdown": {
+      "NaiveRAG": [
+        {
+          "qid": "TEST_C1_030",
+          "plan": "fixed_dense",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "ND145:69",
+            "ND145:99",
+            "ND145:66",
+            "ND145:66",
+            "ND145:111"
+          ],
+          "gold": [
+            "BLLD:113"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C2_005",
+          "plan": "fixed_dense",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 1,
+          "judge": 1,
+          "ret": [
+            "ND145:7",
+            "ND145:65",
+            "ND145:66",
+            "ND145:66",
+            "ND145:62"
+          ],
+          "gold": [
+            "BLLD:113",
+            "ND145:66"
+          ],
+          "ans": "Bạn được tính **9 ngày nghỉ hằng năm** (12 ngày × 9/12).  \nĐiều 113 Bộ luật Lao động."
+        },
+        {
+          "qid": "TEST_C2_016",
+          "plan": "fixed_dense",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "ND145:62",
+            "ND145:62",
+            "BLLD:107",
+            "ND283_2026_PHU_LUC_448:42",
+            "ND145:93"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:62"
+          ],
+          "ans": "Có. Theo Điều 62 Bộ luật Lao động, khi tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm, người sử dụng lao động phải thông báo cho"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "plan": "fixed_dense",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "ND145:62",
+            "BLLD:107",
+            "ND145:61",
+            "BLLD:25",
+            "ND145:62"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_005",
+          "plan": "fixed_dense",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "ND145:62",
+            "BLLD:107",
+            "ND145:61",
+            "ND145:55",
+            "ND145:57"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "Không. Giới hạn 300 giờ làm thêm trong một năm chỉ áp dụng cho các ngành, nghề, công việc được quy định trong khoản 3 Điều 107 của Nghị định"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "plan": "fixed_dense",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 1,
+          "ret": [
+            "ND145:62",
+            "ND145:19",
+            "ND145:7",
+            "ND145:66",
+            "ND145:55"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "Hybrid + Rerank Baseline": [
+        {
+          "qid": "TEST_C1_030",
+          "plan": "rrf_rerank",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "ND145:66",
+            "BLLD:113",
+            "BLLD:114",
+            "ND145:67",
+            "ND145:103"
+          ],
+          "gold": [
+            "BLLD:113"
+          ],
+          "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bình thường;  \n- **14 ngày**"
+        },
+        {
+          "qid": "TEST_C2_005",
+          "plan": "rrf_rerank",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 1,
+          "judge": 1,
+          "ret": [
+            "ND145:66",
+            "BLLD:113",
+            "BLLD:114",
+            "ND145:60",
+            "BLLD:107"
+          ],
+          "gold": [
+            "BLLD:113",
+            "ND145:66"
+          ],
+          "ans": "Bạn được tính 9 ngày nghỉ hằng năm (12 ngày × 9 / 12). Điều 113 Bộ luật Lao động."
+        },
+        {
+          "qid": "TEST_C2_016",
+          "plan": "rrf_rerank",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 1,
+          "judge": 1,
+          "ret": [
+            "ND145:62",
+            "ND145:61",
+            "BLLD:107",
+            "LUAT50_2024_CONG_DOAN:34",
+            "ND145:3"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:62"
+          ],
+          "ans": "Có. Theo Điều 62 Nghị định 145/2024/NĐ-CP, khi tổ chức làm thêm từ 200–300 giờ trong một năm, người sử dụng lao động phải thông báo cho Sở L"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "plan": "rrf_rerank",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:60",
+            "ND145:61",
+            "BLLD:25"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_005",
+          "plan": "rrf_rerank",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 1,
+          "judge": 1,
+          "ret": [
+            "ND145:61",
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:63",
+            "ND145:57"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "Không. Giới hạn 300 giờ làm thêm mỗi năm chỉ áp dụng cho một số ngành, nghề, công việc cụ thể (Điều 107 Khoản 3 Bộ luật Lao động). Đối với d"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "plan": "rrf_rerank",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 1,
+          "ret": [
+            "ND145:66",
+            "BLLD:113",
+            "ND145:65",
+            "BLLD:114",
+            "BLLD:48"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "My_RAG_Method": [
+        {
+          "qid": "TEST_C1_030",
+          "plan": "fixed_hybrid_graph",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "BLLD:113",
+            "ND145:66",
+            "ND145:67",
+            "BLLD:114",
+            "ND145:113"
+          ],
+          "gold": [
+            "BLLD:113"
+          ],
+          "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 phân chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bình thường;  \n- **14 n"
+        },
+        {
+          "qid": "TEST_C2_005",
+          "plan": "fixed_hybrid_graph",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 1,
+          "judge": 1,
+          "ret": [
+            "ND145:66",
+            "BLLD:114",
+            "BLLD:113",
+            "ND12_2022_PHU_LUC_199_200:29",
+            "ND145:55"
+          ],
+          "gold": [
+            "BLLD:113",
+            "ND145:66"
+          ],
+          "ans": "Bạn được tính 9 ngày nghỉ hằng năm (12 ngày × 9 tháng ÷ 12 tháng). Điều 113 Bộ luật Lao động."
+        },
+        {
+          "qid": "TEST_C2_016",
+          "plan": "fixed_hybrid_graph",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "ND145:62",
+            "ND145:61",
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:65"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:62"
+          ],
+          "ans": "Có. Khi tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm, người sử dụng lao động phải thông báo cho cơ quan có thẩm quyền (Sở Lao "
+        },
+        {
+          "qid": "TEST_C2_032",
+          "plan": "fixed_hybrid_graph",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:60",
+            "ND145:61",
+            "ND283_2026_PHU_LUC_448:24"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_005",
+          "plan": "fixed_hybrid_graph",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "BLLD:107",
+            "ND145:55",
+            "ND145:57",
+            "ND145:61",
+            "ND145:60"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "Không. Giới hạn 300 giờ làm thêm mỗi năm chỉ áp dụng cho một số ngành, nghề, công việc cụ thể (điều 3 khoản 1 Điều 107 Bộ luật Lao động). Đố"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "plan": "fixed_hybrid_graph",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 1,
+          "ret": [
+            "ND145:66",
+            "BLLD:114",
+            "BLLD:113",
+            "ND145:65",
+            "ND12_2022_PHU_LUC_199_200:29"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ],
+      "My_RAG + Adaptive Planner (RAP-RAG Inspired)": [
+        {
+          "qid": "TEST_C1_030",
+          "plan": "fast_single_hop_locator",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "BLLD:113",
+            "ND145:67",
+            "ND145:66",
+            "ND145:113",
+            "BLLD:114"
+          ],
+          "gold": [
+            "BLLD:113"
+          ],
+          "ans": "Điều 113 khoản 1 Bộ luật Lao động 2019 chia ngày nghỉ hằng năm thành **ba nhóm**:  \n- **12 ngày** cho công việc bình thường;  \n- **14 ngày**"
+        },
+        {
+          "qid": "TEST_C2_005",
+          "plan": "deep_multihop_weighted_graph",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 1,
+          "judge": 1,
+          "ret": [
+            "ND145:66",
+            "BLLD:114",
+            "BLLD:113",
+            "ND12_2022_PHU_LUC_199_200:29",
+            "ND145:55"
+          ],
+          "gold": [
+            "BLLD:113",
+            "ND145:66"
+          ],
+          "ans": "Bạn được tính 9 ngày nghỉ hằng năm (12 ngày × 9 tháng ÷ 12 tháng). Điều 113 Bộ luật Lao động."
+        },
+        {
+          "qid": "TEST_C2_016",
+          "plan": "deep_multihop_weighted_graph",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "ND145:62",
+            "ND145:61",
+            "BLLD:107",
+            "BLLD:108",
+            "ND12_2022_PHU_LUC_199_200:29"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:62"
+          ],
+          "ans": "Có. Theo Nghị định 145/2022/NĐ-CP (Điều 62), khi tổ chức làm thêm từ 200 đến 300 giờ trong một năm, người sử dụng lao động phải thông báo ch"
+        },
+        {
+          "qid": "TEST_C2_032",
+          "plan": "balanced_hybrid",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 0,
+          "ret": [
+            "BLLD:107",
+            "BLLD:108",
+            "ND145:60",
+            "ND145:61",
+            "ND283_2026_PHU_LUC_448:24"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "ABSTAIN"
+        },
+        {
+          "qid": "TEST_C3_005",
+          "plan": "deep_multihop_weighted_graph",
+          "valid": true,
+          "error": null,
+          "abstained": false,
+          "ok": 1,
+          "judge": 1,
+          "ret": [
+            "BLLD:107",
+            "ND145:55",
+            "ND145:61",
+            "ND145:60",
+            "ND145:57"
+          ],
+          "gold": [
+            "BLLD:107",
+            "ND145:61"
+          ],
+          "ans": "Không. Giới hạn 300 giờ làm thêm trong 1 năm chỉ áp dụng cho một số ngành, nghề, công việc cụ thể (điều 107 Khoản 3 Bộ luật Lao động). Đối v"
+        },
+        {
+          "qid": "TEST_C3_015",
+          "plan": "deep_multihop_weighted_graph",
+          "valid": true,
+          "error": null,
+          "abstained": true,
+          "ok": 0,
+          "judge": 1,
+          "ret": [
+            "ND145:66",
+            "BLLD:114",
+            "BLLD:113",
+            "ND145:65",
+            "ND12_2022_PHU_LUC_199_200:29"
+          ],
+          "gold": [
+            "BLLD:113",
+            "BLLD:114"
+          ],
+          "ans": "ABSTAIN"
+        }
+      ]
+    },
+    "scope_gate_false_oos_on_test90": [
+      {
+        "qid": "TEST_C2_006",
+        "hop": "single_hop",
+        "q": "Tôi làm chưa trọn tháng đầu tiên, muốn biết tháng đó có được tính khi tính phép không?"
+      },
+      {
+        "qid": "TEST_C2_019",
+        "hop": "multi_hop",
+        "q": "Tôi làm giờ bình thường theo tuần và được xếp thêm giờ trong cùng ngày, cần tra giới hạn tổng giờ nào?"
+      },
+      {
+        "qid": "TEST_C3_010",
+        "hop": "multi_hop",
+        "q": "Tôi làm nghề được gọi là nặng nhọc trong nội bộ nhưng chưa rõ phân loại pháp lý. Có chắc được 14 ngày phép không?"
+      }
+    ],
+    "scope_gate_missed_oos_on_test90": [
+      {
+        "qid": "TEST_C4_007",
+        "q": "Thủ tục chấm dứt hợp đồng lao động do thay đổi cơ cấu thế nào?"
+      },
+      {
+        "qid": "TEST_C4_008",
+        "q": "Mức xử phạt doanh nghiệp vi phạm quy định thử việc là bao nhiêu tiền?"
+      },
+      {
+        "qid": "TEST_C4_009",
+        "q": "Cách tính tiền lương làm thêm giờ ban đêm đầy đủ theo pháp luật hiện hành thế nào?"
+      }
+    ],
+    "note_sub16_vs_sub24_key_mismatch": "JSON key is named 'e2e_sub24_summary' but actually evaluates Test-Sub16 (6 SH + 6 MH + 4 OOS = 16 queries)"
+  },
+  "table4_audit": {
+    "2WikiMultiHopQA | LightRAG_Inspired": {
+      "n": 8,
+      "correct": 3,
+      "acc_pct": 37.5,
+      "false_refusals": 5,
+      "false_refusals_marked_faithful": 5,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 1.8
+    },
+    "2WikiMultiHopQA | MiniRAG_Inspired": {
+      "n": 8,
+      "correct": 3,
+      "acc_pct": 37.5,
+      "false_refusals": 5,
+      "false_refusals_marked_faithful": 5,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 0.35
+    },
+    "2WikiMultiHopQA | My_RAG_General + Adaptive": {
+      "n": 8,
+      "correct": 3,
+      "acc_pct": 37.5,
+      "false_refusals": 5,
+      "false_refusals_marked_faithful": 5,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 3.31
+    },
+    "2WikiMultiHopQA | My_RAG_Method (Original)": {
+      "n": 8,
+      "correct": 0,
+      "acc_pct": 0.0,
+      "false_refusals": 8,
+      "false_refusals_marked_faithful": 8,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 0.94
+    },
+    "2WikiMultiHopQA | NaiveRAG": {
+      "n": 8,
+      "correct": 3,
+      "acc_pct": 37.5,
+      "false_refusals": 5,
+      "false_refusals_marked_faithful": 5,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 92.54
+    },
+    "2WikiMultiHopQA | RAP-RAG_Inspired": {
+      "n": 8,
+      "correct": 3,
+      "acc_pct": 37.5,
+      "false_refusals": 5,
+      "false_refusals_marked_faithful": 5,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 1.16
+    },
+    "LiHuaWorld | LightRAG_Inspired": {
+      "n": 8,
+      "correct": 3,
+      "acc_pct": 37.5,
+      "false_refusals": 4,
+      "false_refusals_marked_faithful": 4,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 4.15
+    },
+    "LiHuaWorld | MiniRAG_Inspired": {
+      "n": 8,
+      "correct": 2,
+      "acc_pct": 25.0,
+      "false_refusals": 4,
+      "false_refusals_marked_faithful": 4,
+      "reported_faith_pct": 87.5,
+      "avg_ret_ms": 0.4
+    },
+    "LiHuaWorld | My_RAG_General + Adaptive": {
+      "n": 8,
+      "correct": 3,
+      "acc_pct": 37.5,
+      "false_refusals": 3,
+      "false_refusals_marked_faithful": 3,
+      "reported_faith_pct": 87.5,
+      "avg_ret_ms": 6.09
+    },
+    "LiHuaWorld | My_RAG_Method (Original)": {
+      "n": 8,
+      "correct": 2,
+      "acc_pct": 25.0,
+      "false_refusals": 6,
+      "false_refusals_marked_faithful": 6,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 0.31
+    },
+    "LiHuaWorld | NaiveRAG": {
+      "n": 8,
+      "correct": 4,
+      "acc_pct": 50.0,
+      "false_refusals": 3,
+      "false_refusals_marked_faithful": 3,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 522.32
+    },
+    "LiHuaWorld | RAP-RAG_Inspired": {
+      "n": 8,
+      "correct": 2,
+      "acc_pct": 25.0,
+      "false_refusals": 4,
+      "false_refusals_marked_faithful": 4,
+      "reported_faith_pct": 87.5,
+      "avg_ret_ms": 0.79
+    },
+    "MultiHop-RAG | LightRAG_Inspired": {
+      "n": 8,
+      "correct": 3,
+      "acc_pct": 37.5,
+      "false_refusals": 5,
+      "false_refusals_marked_faithful": 5,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 2.08
+    },
+    "MultiHop-RAG | MiniRAG_Inspired": {
+      "n": 8,
+      "correct": 2,
+      "acc_pct": 25.0,
+      "false_refusals": 6,
+      "false_refusals_marked_faithful": 6,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 0.59
+    },
+    "MultiHop-RAG | My_RAG_General + Adaptive": {
+      "n": 8,
+      "correct": 2,
+      "acc_pct": 25.0,
+      "false_refusals": 6,
+      "false_refusals_marked_faithful": 6,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 12.86
+    },
+    "MultiHop-RAG | My_RAG_Method (Original)": {
+      "n": 8,
+      "correct": 0,
+      "acc_pct": 0.0,
+      "false_refusals": 8,
+      "false_refusals_marked_faithful": 8,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 0.08
+    },
+    "MultiHop-RAG | NaiveRAG": {
+      "n": 8,
+      "correct": 2,
+      "acc_pct": 25.0,
+      "false_refusals": 6,
+      "false_refusals_marked_faithful": 6,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 93.47
+    },
+    "MultiHop-RAG | RAP-RAG_Inspired": {
+      "n": 8,
+      "correct": 2,
+      "acc_pct": 25.0,
+      "false_refusals": 6,
+      "false_refusals_marked_faithful": 6,
+      "reported_faith_pct": 100.0,
+      "avg_ret_ms": 1.26
+    },
+    "ReguLens-VN | LightRAG_Inspired": {
+      "n": 16,
+      "correct": 9,
+      "acc_pct": 56.25,
+      "false_refusals": 6,
+      "false_refusals_marked_faithful": 6,
+      "reported_faith_pct": 93.75,
+      "avg_ret_ms": 1.14
+    },
+    "ReguLens-VN | MiniRAG_Inspired": {
+      "n": 16,
+      "correct": 10,
+      "acc_pct": 62.5,
+      "false_refusals": 5,
+      "false_refusals_marked_faithful": 5,
+      "reported_faith_pct": 93.75,
+      "avg_ret_ms": 0.53
+    },
+    "ReguLens-VN | My_RAG_General + Adaptive": {
+      "n": 16,
+      "correct": 12,
+      "acc_pct": 75.0,
+      "false_refusals": 2,
+      "false_refusals_marked_faithful": 2,
+      "reported_faith_pct": 93.75,
+      "avg_ret_ms": 2.81
+    },
+    "ReguLens-VN | My_RAG_Method (Original)": {
+      "n": 16,
+      "correct": 12,
+      "acc_pct": 75.0,
+      "false_refusals": 2,
+      "false_refusals_marked_faithful": 2,
+      "reported_faith_pct": 93.75,
+      "avg_ret_ms": 21.92
+    },
+    "ReguLens-VN | NaiveRAG": {
+      "n": 16,
+      "correct": 10,
+      "acc_pct": 62.5,
+      "false_refusals": 4,
+      "false_refusals_marked_faithful": 4,
+      "reported_faith_pct": 87.5,
+      "avg_ret_ms": 62.27
+    },
+    "ReguLens-VN | RAP-RAG_Inspired": {
+      "n": 16,
+      "correct": 10,
+      "acc_pct": 62.5,
+      "false_refusals": 5,
+      "false_refusals_marked_faithful": 5,
+      "reported_faith_pct": 93.75,
+      "avg_ret_ms": 0.89
+    }
+  },
+  "apis_and_env": {
+    "groq": {
+      "status": "VERIFIED_WORKING",
+      "model_count": 11,
+      "models": [
+        "allam-2-7b",
+        "canopylabs/orpheus-arabic-saudi",
+        "canopylabs/orpheus-v1-english",
+        "meta-llama/llama-prompt-guard-2-22m",
+        "meta-llama/llama-prompt-guard-2-86m",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-safeguard-20b",
+        "qwen/qwen3.8-27b",
+        "whisper-large-v3",
+        "whisper-large-v3-turbo"
+      ],
+      "probes": {
+        "qwen/qwen3.8-27b": {
+          "status": 200,
+          "limit_req": "100",
+          "rem_req": "46",
+          "limit_tok": "8000",
+          "rem_tok": "7979"
+        },
+        "openai/gpt-oss-20b": {
+          "status": 200,
+          "limit_req": "100",
+          "rem_req": "87",
+          "limit_tok": "8000",
+          "rem_tok": "7920"
+        },
+        "openai/gpt-oss-120b": {
+          "status": 200,
+          "limit_req": "100",
+          "rem_req": "51",
+          "limit_tok": "8000",
+          "rem_tok": "7920"
+        }
+      }
+    },
+    "kaggle_proxy": {
+      "status": "HTTP_404",
+      "expiry_env": "2026-11-07T10:15:20.995000Z",
+      "detail": ""
+    },
+    "gemini": {
+      "status": "NOT_CONFIGURED"
+    },
+    "packages": {
+      "graphrag": "NOT_INSTALLED",
+      "lightrag": "NOT_INSTALLED",
+      "minirag": "NOT_INSTALLED",
+      "raprag": "NOT_INSTALLED",
+      "sentence_transformers": "INSTALLED",
+      "rank_bm25": "INSTALLED",
+      "faiss": "NOT_INSTALLED",
+      "qdrant_client": "NOT_INSTALLED",
+      "networkx": "INSTALLED"
+    },
+    "minilm_local_snapshots": [
+      "C:\\Users\\Admin\\.cache\\huggingface\\hub\\models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2\\snapshots\\e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    ],
+    "hf_home_env": "D:\\Development\\HuggingFace"
+  }
+}

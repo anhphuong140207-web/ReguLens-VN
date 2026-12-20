@@ -13,7 +13,12 @@ def test_truncated_response_retries_without_concatenating(monkeypatch, caplog):
         "status": "review",
         "assessment": report,
         "propositions": [
-            {"claim": "Chính sách thử việc", "comment": "Đã đối chiếu với evidence được cung cấp.", "status": "no_violation_found", "evidence_ids": ["LAW-1"]}
+            {
+                "claim": "Chính sách thử việc",
+                "comment": "Đã đối chiếu với evidence được cung cấp.",
+                "status": "no_violation_found",
+                "evidence_ids": ["LAW-1"],
+            }
         ],
         "citations": [{"chunk_id": "LAW-1", "quote": "Điều 25 quy định thời gian thử việc."}],
         "missing_context": [],
@@ -31,9 +36,9 @@ def test_truncated_response_retries_without_concatenating(monkeypatch, caplog):
             return responses.pop(0)
 
     fake_genai = types.ModuleType("google.genai")
-    fake_genai.Client = lambda api_key: SimpleNamespace(models=FakeModels())
+    monkeypatch.setattr(fake_genai, "Client", lambda api_key: SimpleNamespace(models=FakeModels()), raising=False)
     fake_google = types.ModuleType("google")
-    fake_google.genai = fake_genai
+    monkeypatch.setattr(fake_google, "genai", fake_genai, raising=False)
     monkeypatch.setitem(sys.modules, "google", fake_google)
     monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
     monkeypatch.setenv("GEMINI_MAX_OUTPUT_TOKENS", "2048")
@@ -73,9 +78,9 @@ def test_invalid_report_fails_closed_after_retry(monkeypatch):
             return invalid
 
     fake_genai = types.ModuleType("google.genai")
-    fake_genai.Client = lambda api_key: SimpleNamespace(models=FakeModels())
+    monkeypatch.setattr(fake_genai, "Client", lambda api_key: SimpleNamespace(models=FakeModels()), raising=False)
     fake_google = types.ModuleType("google")
-    fake_google.genai = fake_genai
+    monkeypatch.setattr(fake_google, "genai", fake_genai, raising=False)
     monkeypatch.setitem(sys.modules, "google", fake_google)
     monkeypatch.setitem(sys.modules, "google.genai", fake_genai)
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
@@ -95,7 +100,14 @@ def test_invalid_report_fails_closed_after_retry(monkeypatch):
 
 def test_pre_evaluation_retries_transient_503(monkeypatch):
     calls = {"count": 0}
-    expected = {"classification": "needs_review", "summary": "ok", "claims": [], "risk_flags": [], "recommended_action": "human_review", "confidence": 0.2}
+    expected = {
+        "classification": "needs_review",
+        "summary": "ok",
+        "claims": [],
+        "risk_flags": [],
+        "recommended_action": "human_review",
+        "confidence": 0.2,
+    }
 
     def fake_evaluate(_text):
         calls["count"] += 1
@@ -118,7 +130,9 @@ def test_pre_evaluation_retries_transient_503(monkeypatch):
 
 
 def test_pre_evaluation_does_not_hide_exhausted_503(monkeypatch):
-    monkeypatch.setattr(ingest, "_evaluate_gemini", lambda _text: (_ for _ in ()).throw(RuntimeError("503 UNAVAILABLE")))
+    monkeypatch.setattr(
+        ingest, "_evaluate_gemini", lambda _text: (_ for _ in ()).throw(RuntimeError("503 UNAVAILABLE"))
+    )
     monkeypatch.setattr(ingest.time, "sleep", lambda _seconds: None)
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("REGULENS_PRE_EVAL_PROVIDER", "gemini")
@@ -144,7 +158,14 @@ def test_llm_success_is_exposed_in_separate_schema(monkeypatch):
     payload = {
         "status": "review",
         "assessment": valid_report(),
-        "propositions": [{"claim": "Mệnh đề", "comment": "Đã đối chiếu đầy đủ.", "status": "no_violation_found", "evidence_ids": ["LAW-1"]}],
+        "propositions": [
+            {
+                "claim": "Mệnh đề",
+                "comment": "Đã đối chiếu đầy đủ.",
+                "status": "no_violation_found",
+                "evidence_ids": ["LAW-1"],
+            }
+        ],
         "citations": [{"chunk_id": "LAW-1", "quote": "Điều 25 quy định thời gian thử việc."}],
         "missing_context": [],
         "next_questions": [],
@@ -162,7 +183,11 @@ def test_llm_success_is_exposed_in_separate_schema(monkeypatch):
 def test_llm_failed_has_no_legal_analysis(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    monkeypatch.setattr(analysis, "_generate_with_gemini", lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("API unavailable")))
+    monkeypatch.setattr(
+        analysis,
+        "_generate_with_gemini",
+        lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("API unavailable")),
+    )
 
     result = analysis.generate_review("Điều 25.", {}, [item("LAW-1", "Điều 25 quy định thời gian thử việc.")])
 
@@ -174,7 +199,11 @@ def test_llm_failed_has_no_legal_analysis(monkeypatch):
 def test_partial_llm_result_is_not_presented_as_success(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    monkeypatch.setattr(analysis, "_generate_with_gemini", lambda *args, **kwargs: (_ for _ in ()).throw(analysis.IncompleteReportError("missing proposition comment")))
+    monkeypatch.setattr(
+        analysis,
+        "_generate_with_gemini",
+        lambda *args, **kwargs: (_ for _ in ()).throw(analysis.IncompleteReportError("missing proposition comment")),
+    )
 
     result = analysis.generate_review("Điều 25.", {}, [item("LAW-1", "Điều 25 quy định thời gian thử việc.")])
 

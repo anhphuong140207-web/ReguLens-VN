@@ -1,0 +1,1 @@
+Viết chương trình Python tính tiền lương thử việc từ số giờ và đơn giá do người dùng nhập.

@@ -1,0 +1,25 @@
+dataset,method,total,correct,over_abstain_with_ev,abstain_no_ev,wrong_synthesis_with_ev,retrieval_miss_wrong,oos_hallucination
+LiHuaWorld,NaiveRAG,8,4,1,2,1,0,0
+LiHuaWorld,LightRAG_Inspired,8,3,2,2,1,0,0
+LiHuaWorld,MiniRAG_Inspired,8,2,2,2,1,0,1
+LiHuaWorld,RAP-RAG_Inspired,8,2,2,2,1,0,1
+LiHuaWorld,My_RAG_Method (Original),8,2,0,6,0,0,0
+LiHuaWorld,My_RAG_General + Adaptive,8,3,3,0,1,0,1
+MultiHop-RAG,NaiveRAG,8,2,3,3,0,0,0
+MultiHop-RAG,LightRAG_Inspired,8,3,5,0,0,0,0
+MultiHop-RAG,MiniRAG_Inspired,8,2,4,2,0,0,0
+MultiHop-RAG,RAP-RAG_Inspired,8,2,6,0,0,0,0
+MultiHop-RAG,My_RAG_Method (Original),8,0,0,8,0,0,0
+MultiHop-RAG,My_RAG_General + Adaptive,8,2,6,0,0,0,0
+2WikiMultiHopQA,NaiveRAG,8,3,5,0,0,0,0
+2WikiMultiHopQA,LightRAG_Inspired,8,3,5,0,0,0,0
+2WikiMultiHopQA,MiniRAG_Inspired,8,3,5,0,0,0,0
+2WikiMultiHopQA,RAP-RAG_Inspired,8,3,5,0,0,0,0
+2WikiMultiHopQA,My_RAG_Method (Original),8,0,0,8,0,0,0
+2WikiMultiHopQA,My_RAG_General + Adaptive,8,3,5,0,0,0,0
+ReguLens-VN,NaiveRAG,16,10,0,4,0,1,1
+ReguLens-VN,LightRAG_Inspired,16,9,3,3,0,0,1
+ReguLens-VN,MiniRAG_Inspired,16,10,2,3,0,0,1
+ReguLens-VN,RAP-RAG_Inspired,16,10,2,3,0,0,1
+ReguLens-VN,My_RAG_Method (Original),16,12,2,0,1,0,1
+ReguLens-VN,My_RAG_General + Adaptive,16,12,2,0,1,0,1

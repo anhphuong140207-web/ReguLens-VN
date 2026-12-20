@@ -1,0 +1,238 @@
+{
+  "actual_dataset_dir": "Datasat_in_my_RAG",
+  "requested_dir_exists": false,
+  "files": {
+    "all_120_count": 120,
+    "dev_count": 30,
+    "test_count": 90,
+    "expected_evidence_parsed": 120,
+    "dev_plus_test_equals_all_120": true,
+    "dev_test_exact_overlap": 0,
+    "exact_duplicates_in_all_120": 0
+  },
+  "splits": {
+    "dev": {
+      "total": 30,
+      "single_hop": 25,
+      "multi_hop_prov": 2,
+      "multi_hop_multi_article": 1,
+      "multi_hop_cross_doc": 0,
+      "out_of_scope_none": 3,
+      "categories": {
+        "C1": 10,
+        "C2": 12,
+        "C3": 5,
+        "C4": 3
+      },
+      "avg_tokens": 24.3,
+      "min_tokens": 14,
+      "max_tokens": 38
+    },
+    "test": {
+      "total": 90,
+      "single_hop": 57,
+      "multi_hop_prov": 24,
+      "multi_hop_multi_article": 17,
+      "multi_hop_cross_doc": 9,
+      "out_of_scope_none": 9,
+      "categories": {
+        "C1": 30,
+        "C2": 36,
+        "C3": 15,
+        "C4": 9
+      },
+      "avg_tokens": 28.7,
+      "min_tokens": 12,
+      "max_tokens": 44
+    },
+    "all": {
+      "total": 120,
+      "single_hop": 82,
+      "multi_hop_prov": 26,
+      "multi_hop_multi_article": 18,
+      "multi_hop_cross_doc": 9,
+      "out_of_scope_none": 12,
+      "categories": {
+        "C1": 40,
+        "C2": 48,
+        "C3": 20,
+        "C4": 12
+      },
+      "avg_tokens": 27.6,
+      "min_tokens": 12,
+      "max_tokens": 44
+    }
+  },
+  "near_duplicates_jaccard_ge_070": [
+    {
+      "q1": "TEST_C1_003",
+      "q2": "TEST_C1_004",
+      "jaccard": 0.867,
+      "same_split": true
+    },
+    {
+      "q1": "TEST_C1_008",
+      "q2": "TEST_C1_009",
+      "jaccard": 0.882,
+      "same_split": true
+    },
+    {
+      "q1": "TEST_C1_008",
+      "q2": "TEST_C1_010",
+      "jaccard": 0.778,
+      "same_split": true
+    },
+    {
+      "q1": "TEST_C1_009",
+      "q2": "TEST_C1_010",
+      "jaccard": 0.778,
+      "same_split": true
+    },
+    {
+      "q1": "TEST_C1_013",
+      "q2": "TEST_C1_014",
+      "jaccard": 0.857,
+      "same_split": true
+    }
+  ],
+  "corpus_stats": {
+    "canonical_records": 7,
+    "canonical_retrieval_eligible": 6,
+    "canonical_avg_tokens": 306.1,
+    "canonical_articles": [
+      "BLLD:107",
+      "BLLD:113",
+      "BLLD:25",
+      "ND145:60",
+      "ND145:61",
+      "ND145:66"
+    ],
+    "candidate_documents": 41,
+    "candidate_chunks": 16774,
+    "candidate_avg_tokens": 78.9,
+    "candidate_median_tokens": 51.0
+  },
+  "gold_coverage": {
+    "in_scope_total": 108,
+    "unique_gold_articles_needed": 15,
+    "needed_articles": {
+      "BLLD:105": 7,
+      "BLLD:107": 20,
+      "BLLD:108": 7,
+      "BLLD:113": 34,
+      "BLLD:114": 8,
+      "BLLD:24": 6,
+      "BLLD:25": 14,
+      "BLLD:26": 3,
+      "BLLD:27": 6,
+      "ND145:59": 3,
+      "ND145:60": 3,
+      "ND145:61": 3,
+      "ND145:62": 3,
+      "ND145:65": 3,
+      "ND145:66": 6
+    },
+    "fully_covered_by_6_canonical": 63,
+    "missing_from_canonical": {
+      "BLLD:105": 7,
+      "BLLD:108": 7,
+      "BLLD:114": 8,
+      "BLLD:24": 6,
+      "BLLD:26": 3,
+      "BLLD:27": 6,
+      "ND145:59": 3,
+      "ND145:62": 3,
+      "ND145:65": 3
+    },
+    "missing_from_candidate_pool": {}
+  },
+  "multihop_examples": [
+    {
+      "qid": "DEV_C3_003",
+      "split": "dev",
+      "gold": "105.1;105.2",
+      "input": "Làm 9 giờ một ngày nhưng không rõ công ty áp dụng chế độ theo ngày hay tuần, có thể kết luận vi phạm chưa?"
+    },
+    {
+      "qid": "DEV_C3_005",
+      "split": "dev",
+      "gold": "24.1;27.1",
+      "input": "Đã hết thử việc nhưng chưa rõ thỏa thuận ban đầu nằm trong hợp đồng lao động hay hợp đồng thử việc riêng, cần làm gì?"
+    },
+    {
+      "qid": "TEST_C1_030",
+      "split": "test",
+      "gold": "113.1.a;113.1.b;113.1.c",
+      "input": "Điều 113 khoản 1 Bộ luật Lao động 2019 phân chia ngày nghỉ năm thành những nhóm nào?"
+    },
+    {
+      "qid": "TEST_C2_001",
+      "split": "test",
+      "gold": "113.1.a;114",
+      "input": "Tôi đã làm việc liên tục 6 năm tại cùng một công ty, công việc trong điều kiện bình thường. Mỗi năm tôi được nghỉ phép bao nhiêu ngày?"
+    },
+    {
+      "qid": "TEST_C2_002",
+      "split": "test",
+      "gold": "113.1.b;114",
+      "input": "Tôi làm nghề nặng nhọc đủ 12 tháng trong năm và có 5 năm thâm niên tại cùng công ty, được bao nhiêu ngày phép?"
+    },
+    {
+      "qid": "TEST_C2_003",
+      "split": "test",
+      "gold": "113.1.c;114",
+      "input": "Tôi làm công việc đặc biệt nặng nhọc, đủ điều kiện nghỉ năm và có 10 năm tại cùng doanh nghiệp, cần tính thế nào?"
+    },
+    {
+      "qid": "TEST_C2_004",
+      "split": "test",
+      "gold": "113.1.a;113.2;ND145.66.1",
+      "input": "Tôi mới làm đủ 6 tháng, công việc bình thường, không có ngày tăng thâm niên. Phép năm tính thế nào?"
+    },
+    {
+      "qid": "TEST_C2_005",
+      "split": "test",
+      "gold": "113.1.a;113.2;ND145.66.1",
+      "input": "Tôi làm đủ 9 tháng trong công việc bình thường, chưa có thâm niên tăng phép. Cần tính bao nhiêu ngày?"
+    },
+    {
+      "qid": "TEST_C2_012",
+      "split": "test",
+      "gold": "107.2.a;108",
+      "input": "Công ty muốn tôi tăng ca nhưng tôi chưa đồng ý, cần kiểm tra căn cứ nào?"
+    },
+    {
+      "qid": "TEST_C2_013",
+      "split": "test",
+      "gold": "107.2.a;ND145.59",
+      "input": "Khi đồng ý tăng ca, tôi cần được biết những nội dung cụ thể nào?"
+    }
+  ],
+  "env_non_secret": {
+    "GROQ_MODEL": "openai/gpt-oss-20b",
+    "LLM_PROVIDER": "groq",
+    "KAGGLE_MODEL": "google/gemini-3.1-flash-lite-preview",
+    "LLM_DEFAULT": "google/gemini-3.1-flash-lite-preview",
+    "LLM_DEFAULT_EVAL": "google/gemini-3.1-flash-lite-preview",
+    "GROQ_MAX_OUTPUT_TOKENS": "1400",
+    "GROQ_REASONING_EFFORT": "low",
+    "REGULENS_PRE_EVAL_PROVIDER": "kaggle",
+    "REGULENS_INCLUDE_SURVEY_DRAFTS": "false"
+  },
+  "env_key_presence_flags": {
+    "GROQ_API_KEY": true,
+    "MODEL_PROXY_API_KEY": true
+  },
+  "packages": {
+    "lightrag": false,
+    "minirag": false,
+    "graphrag": false,
+    "networkx": true,
+    "sentence_transformers": true,
+    "rank_bm25": true,
+    "openai": true,
+    "google.genai": true,
+    "ollama": false,
+    "llama_cpp": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "run_id": "eval-audit-2026-12-06-v1",
+  "case_id": "case_04",
+  "input_query": "Thuế suất thuế thu nhập doanh nghiệp hiện nay là bao nhiêu?",
+  "ground_truth_provision_ids": [],
+  "status": "NOT_RUN",
+  "bm25_top_k": [],
+  "dense_top_k": [],
+  "hybrid_top_k": [],
+  "lightrag_evidence": [],
+  "actual_llm_output": null,
+  "citations": [],
+  "metrics": {},
+  "error_analysis": "No actual generation run; out-of-scope abstention cannot be measured on the invalid corpus.",
+  "reason": "IntegrityError: production corpus gate failed for D:\\RAG\\data\\legal_corpus.jsonl: total=7 eligible=0 candidates=0 duplicates=0; record 1: missing source_page traceability; record 2: missing source_page traceability; record 3: missing source_page traceability; record 4: missing source_page traceability; record 5: missing source_page traceability"
+}

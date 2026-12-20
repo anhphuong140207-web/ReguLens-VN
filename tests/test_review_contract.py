@@ -1,9 +1,14 @@
-import json
-
 from src.review_contract import build_evidence_bundle, validate_report
 
 
-def evidence(evidence_id="EVID-25", *, source_type="law_source", approval_status="approved", content="Điều 25: Thời gian thử việc không quá 30 ngày.", url="https://example.test/25"):
+def evidence(
+    evidence_id="EVID-25",
+    *,
+    source_type="law_source",
+    approval_status="approved",
+    content="Điều 25: Thời gian thử việc không quá 30 ngày.",
+    url="https://example.test/25",
+):
     return {
         "evidence_id": evidence_id,
         "document_id": "BLLD",
@@ -27,7 +32,11 @@ def test_duplicate_ids_are_excluded_before_llm_bundle():
 
 
 def test_unapproved_pending_rejected_and_revoked_are_excluded():
-    items = [evidence("P", approval_status="pending"), evidence("R", approval_status="rejected"), evidence("V", approval_status="revoked")]
+    items = [
+        evidence("P", approval_status="pending"),
+        evidence("R", approval_status="rejected"),
+        evidence("V", approval_status="revoked"),
+    ]
     allowed, excluded = build_evidence_bundle(items)
     assert allowed == []
     assert len(excluded) == 3
@@ -44,7 +53,11 @@ def test_valid_report_has_five_sections_and_exact_quote():
 
 
 def test_missing_heading_and_ellipsis_fail_closed():
-    invalid = report().replace("### 5. Hành động đề xuất", "### 5. Hành động đề xuất\n\n...").replace("### 4. Điểm không có cơ sở pháp lý", "### 4. Sai tiêu đề")
+    invalid = (
+        report()
+        .replace("### 5. Hành động đề xuất", "### 5. Hành động đề xuất\n\n...")
+        .replace("### 4. Điểm không có cơ sở pháp lý", "### 4. Sai tiêu đề")
+    )
     errors = validate_report(invalid, [evidence()])
     assert any("five required headings" in error for error in errors)
     assert any("truncation" in error for error in errors)
@@ -56,7 +69,11 @@ def test_unknown_evidence_and_mismatched_quote_fail():
 
 
 def test_proposition_summary_must_match_violation():
-    errors = validate_report(report("Chưa thấy vi phạm"), [evidence()], proposition_results=[{"status": "violation", "evidence_ids": ["EVID-25"]}])
+    errors = validate_report(
+        report("Chưa thấy vi phạm"),
+        [evidence()],
+        proposition_results=[{"status": "violation", "evidence_ids": ["EVID-25"]}],
+    )
     assert any("does not match proposition" in error for error in errors)
 
 
@@ -67,7 +84,10 @@ def test_long_report_and_evidence_without_url_are_valid():
 
 
 def test_no_evidence_conclusion_is_supported():
-    no_evidence_report = report("Không có bằng chứng", evidence_id="EVID-25").replace("> \"Điều 25: Thời gian thử việc không quá 30 ngày.\"\n\n(Căn cứ: [EVID-25], https://example.test/25)", "Không tìm thấy căn cứ phù hợp trong evidence_bundle được cấp.")
+    no_evidence_report = report("Không có bằng chứng", evidence_id="EVID-25").replace(
+        '> "Điều 25: Thời gian thử việc không quá 30 ngày."\n\n(Căn cứ: [EVID-25], https://example.test/25)',
+        "Không tìm thấy căn cứ phù hợp trong evidence_bundle được cấp.",
+    )
     errors = validate_report(no_evidence_report, [evidence()], proposition_results=[{"status": "no_evidence"}])
     assert not any("does not match proposition" in error for error in errors)
 
@@ -87,9 +107,7 @@ def test_validator_checks_each_proposition_and_conclusion():
     errors = validate_report(
         report(),
         [law],
-        proposition_results=[
-            {"claim": "Mệnh đề mâu thuẫn", "status": "violation", "evidence_ids": ["LAW-1"]}
-        ],
+        proposition_results=[{"claim": "Mệnh đề mâu thuẫn", "status": "violation", "evidence_ids": ["LAW-1"]}],
     )
     assert any("does not match proposition" in error for error in errors)
 

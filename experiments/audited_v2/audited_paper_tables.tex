@@ -1,0 +1,70 @@
+% Auto-generated Audited v2 Publication Tables (booktabs) — 100% computed from verified raw JSON logs
+% Requires: \usepackage{booktabs, tabularx, adjustbox}
+
+\begin{table*}[t]
+\centering
+\caption{Kết quả kiểm toán chuẩn hóa miền pháp lý trên ReguLens-VN (10 phương pháp). Truy xuất và độ trễ Cold/Warm-Cache (chỉ tính truy vấn có truy xuất, không gộp Early Abstention) đo trên toàn bộ Test-90 ($N=90$: 57 SH, 24 MH, 9 OOS); E2E đo với backbone cố định \texttt{openai/gpt-oss-20b} ($T=0$, Top-$K=5$, Blind Judge \texttt{openai/gpt-oss-120b}, 0\% lỗi API) trên tập phân tầng Test-Sub8 ($n=8$). Hậu tố (I) chỉ bản tái hiện Inspired cục bộ.}
+\label{tab:audited_domain_regulens}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Phương pháp & R@5 & R@10 & MRR@5 & FullCov & MH R@5 & OOS Abs & Cold (ms) & Warm (ms) & E2E Acc (n/8) & FRef & Faith. & Halluc. \\
+\midrule
+NaiveRAG & 54.3 & 66.0 & 36.6 & 50.6 & 50.0 & 0/9 & 52.6 & 0.18 & 25.0 (2/8) & 50.0 & 25.0 & 37.5 \\
+BM25 & 77.2 & 90.7 & 55.0 & 72.8 & 64.6 & 0/9 & 3.6 & 3.29 & 37.5 (3/8) & 16.7 & 37.5 & 50.0 \\
+Dense Retrieval & 57.4 & 80.2 & 43.2 & 51.9 & 52.1 & 0/9 & 51.5 & 0.09 & 37.5 (3/8) & 50.0 & 37.5 & 25.0 \\
+Hybrid Retrieval (RRF) & 89.5 & 92.6 & 63.0 & 86.4 & 85.4 & 0/9 & 39.1 & 2.36 & 37.5 (3/8) & 33.3 & 37.5 & 37.5 \\
+Hybrid + Rerank & 90.1 & 92.6 & 69.7 & 87.7 & 87.5 & 0/9 & 40.6 & 2.26 & 37.5 (3/8) & 33.3 & 37.5 & 37.5 \\
+LightRAG (I) & 70.4 & 85.8 & 46.8 & 65.4 & 58.3 & 0/9 & 36.6 & 0.97 & 37.5 (3/8) & 33.3 & 37.5 & 37.5 \\
+MiniRAG (I) & 74.7 & 86.4 & 54.4 & 72.8 & 77.1 & 0/9 & 37.3 & 0.33 & \textbf{62.5} (5/8) & 33.3 & 62.5 & 12.5 \\
+RAP-RAG (I) & 72.2 & 84.0 & 42.9 & 69.1 & 56.2 & 0/9 & 48.0 & 0.40 & 50.0 (4/8) & 33.3 & 50.0 & 25.0 \\
+My\_RAG (Original) & 92.6 & 94.4 & 83.8 & 91.4 & 87.5 & 6/9 & 47.2 & 2.76 & 50.0 (4/8) & 16.7 & 50.0 & 37.5 \\
+My\_RAG + Adaptive & \textbf{96.3} & 98.8 & \textbf{87.2} & 95.1 & 95.8 & 6/9 & 66.0 & 3.40 & \textbf{62.5} (5/8) & 33.3 & 62.5 & 12.5 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Đánh giá tổng quát hóa đa miền trên 4 bộ dữ liệu ($N=479$ truy vấn đã khử trùng lặp): tách riêng \texttt{My\_RAG (Original)} có cổng ngôn ngữ Việt và \texttt{My\_RAG (Original, w/o VN Scope Gate)} giữ nguyên lõi gốc. Báo cáo Recall@5 / MRR@5 (\%) và Macro trung bình 4 tập.}
+\label{tab:audited_cross_domain}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Phương pháp & LiHuaWorld & MultiHop-RAG & 2WikiMultiHopQA & ReguLens-VN & 3-EN R@5 & 4-DS R@5 & 4-DS FullCov@5 \\
+\midrule
+NaiveRAG & 67.9 / 59.9 & 52.4 / 64.0 & 64.4 / 88.3 & 54.3 / 36.6 & 61.56 & 59.75 & 42.99 \\
+BM25 & 77.8 / 67.5 & 65.4 / 78.6 & 77.1 / 98.8 & 77.2 / 55.0 & 73.42 & 74.36 & 58.36 \\
+Dense Retrieval & 58.9 / 51.6 & 50.4 / 58.7 & 65.0 / 90.4 & 57.4 / 43.2 & 58.07 & 57.91 & 41.82 \\
+Hybrid Retrieval (RRF) & 74.3 / 61.8 & 61.9 / 72.7 & 77.1 / 99.0 & 89.5 / 63.0 & 71.07 & 75.68 & 60.29 \\
+Hybrid + Rerank & 73.7 / 64.8 & 63.2 / 73.9 & 74.8 / 97.9 & 90.1 / 69.7 & 70.57 & 75.46 & 59.97 \\
+LightRAG (I) & 62.6 / 51.9 & 54.4 / 63.3 & 76.7 / 97.9 & 70.4 / 46.8 & 64.57 & 66.02 & 50.85 \\
+MiniRAG (I) & 59.0 / 48.0 & 54.6 / 63.1 & 74.4 / 97.5 & 74.7 / 54.4 & 62.69 & 65.69 & 51.86 \\
+RAP-RAG (I) & 63.2 / 53.8 & 54.4 / 65.4 & 79.4 / 99.2 & 72.2 / 42.9 & 65.69 & 67.32 & 52.61 \\
+My\_RAG (Original) & 0.0 / 0.0 & 0.0 / 0.0 & 0.0 / 0.0 & 92.6 / 83.8 & 0.00 & 23.15 & 22.84 \\
+My\_RAG (Original, w/o VN Scope Gate) & 78.6 / 70.4 & 66.7 / 78.7 & 77.7 / 99.6 & 96.3 / 86.9 & \textbf{74.34} & \textbf{79.83} & 65.38 \\
+My\_RAG + Adaptive & 77.6 / 69.2 & 62.9 / 76.6 & 79.4 / 100.0 & 88.9 / 78.6 & 73.31 & 77.20 & 61.55 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Ablation Study (8 biến thể) và cận trên chẩn đoán Oracle Routing trên ReguLens-VN Test-90. Độ trễ Cold/Warm chỉ tính trên các truy vấn có thực hiện truy xuất.}
+\label{tab:audited_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Biến thể cấu hình & R@1 & R@5 & R@10 & MRR@5 & FullCov@5 & MH R@5 & OOS Abs & False Abs & Cold / Warm (ms) \\
+\midrule
+My\_RAG (Original) & 69.1 & 92.6 & 94.4 & 83.8 & 91.4 & 87.5 & 6/9 & 3/81 & 47.2 / 2.76 \\
+My\_RAG + Adaptive Planner & 72.2 & 96.3 & 98.2 & 87.5 & 95.1 & 95.8 & 6/9 & 0/81 & 31.3 / 2.60 \\
+Adaptive w/o Early Abstention & 72.2 & 96.3 & 98.8 & 87.2 & 95.1 & 95.8 & 0/9 & 0/81 & 57.9 / 3.50 \\
+Adaptive w/o Query Decomposition & 72.2 & 96.3 & 98.2 & 87.5 & 95.1 & 95.8 & 6/9 & 0/81 & 31.9 / 2.90 \\
+Adaptive w/o Graph Expansion & 72.2 & 96.3 & 98.2 & 87.2 & 95.1 & 95.8 & 6/9 & 0/81 & 91.6 / 7.07 \\
+Adaptive w/o Reranking & 73.5 & 98.8 & 100.0 & 88.9 & 97.5 & 95.8 & 6/9 & 0/81 & 195.7 / 4.26 \\
+Adaptive Full & 72.2 & 96.3 & 98.8 & 87.2 & 95.1 & 95.8 & 6/9 & 0/81 & 167.6 / 4.07 \\
+Oracle Routing (Diagnostic Upper Bound) & 72.2 & 96.3 & 98.8 & 87.4 & 95.1 & 95.8 & 9/9 & 0/81 & 64.7 / 6.49 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

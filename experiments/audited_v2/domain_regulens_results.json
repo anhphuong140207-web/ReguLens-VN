@@ -1,0 +1,5880 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T04:51:40.987287+00:00",
+    "seed": 42,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "generator_llm": "openai/gpt-oss-20b",
+    "judge_llm": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "top_k_gen": 5,
+    "top_k_eval": 10,
+    "context_budget_per_chunk_chars": 820,
+    "max_output_tokens": 380,
+    "e2e_split_n": 8,
+    "e2e_qids": [
+      "TEST_C1_001",
+      "TEST_C1_029",
+      "TEST_C3_013",
+      "TEST_C1_030",
+      "TEST_C2_030",
+      "TEST_C3_015",
+      "TEST_C4_001",
+      "TEST_C4_009"
+    ],
+    "quota_note": "Full Test-90 E2E (10 methods x 90 = 900 calls) exceeds Groq free-tier 100 RPD/model limit; stratified fixed-seed subset evaluated identically across all methods with zero silent fallback.",
+    "indexing_s": {
+      "fixed_dense": 98.493,
+      "doc_dense": 40.239,
+      "bm25": 0.0792,
+      "graph": 0.1565
+    },
+    "index_size_mb": {
+      "fixed_dense": 1.1104,
+      "doc_dense": 0.3662,
+      "bm25": 1.3576,
+      "graph": 0.3945
+    },
+    "peak_rss_mb": 268.0,
+    "groq_calls": {
+      "openai/gpt-oss-20b": 76,
+      "openai/gpt-oss-120b": 8
+    },
+    "groq_prompt_tokens": {
+      "openai/gpt-oss-20b": 106537,
+      "openai/gpt-oss-120b": 6253
+    },
+    "groq_completion_tokens": {
+      "openai/gpt-oss-20b": 9370,
+      "openai/gpt-oss-120b": 1306
+    },
+    "run_ablation_e2e": false,
+    "judge_reverified_all_json_parsed": "8/8",
+    "judge_max_tokens": 900
+  },
+  "retrieval_test90": {
+    "NaiveRAG": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 22.84,
+      "recall_at_3": 40.12,
+      "recall_at_5": 54.32,
+      "recall_at_10": 66.05,
+      "hit_at_1": 24.69,
+      "hit_at_3": 43.21,
+      "hit_at_5": 58.02,
+      "hit_at_10": 70.37,
+      "mrr_at_5": 36.58,
+      "mrr_at_10": 38.26,
+      "ndcg_at_5": 40.19,
+      "full_evidence_coverage_at_5": 50.62,
+      "full_evidence_coverage_at_10": 61.73,
+      "single_hop_recall_at_5": 56.14,
+      "multi_hop_recall_at_5": 50.0,
+      "single_hop_full_cov_at_5": 56.14,
+      "multi_hop_full_cov_at_5": 37.5,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 52.589,
+          "p50": 46.103,
+          "p95": 60.897
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 52.589,
+          "p50": 46.103,
+          "p95": 60.897
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 0.178,
+          "p50": 0.176,
+          "p95": 0.213
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 0.178,
+          "p50": 0.176,
+          "p95": 0.213
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "BM25": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 34.57,
+      "recall_at_3": 64.81,
+      "recall_at_5": 77.16,
+      "recall_at_10": 90.74,
+      "hit_at_1": 39.51,
+      "hit_at_3": 69.14,
+      "hit_at_5": 81.48,
+      "hit_at_10": 92.59,
+      "mrr_at_5": 54.96,
+      "mrr_at_10": 56.38,
+      "ndcg_at_5": 58.91,
+      "full_evidence_coverage_at_5": 72.84,
+      "full_evidence_coverage_at_10": 88.89,
+      "single_hop_recall_at_5": 82.46,
+      "multi_hop_recall_at_5": 64.58,
+      "single_hop_full_cov_at_5": 82.46,
+      "multi_hop_full_cov_at_5": 50.0,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 3.608,
+          "p50": 3.521,
+          "p95": 5.275
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 3.608,
+          "p50": 3.521,
+          "p95": 5.275
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 3.286,
+          "p50": 3.248,
+          "p95": 5.67
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 3.286,
+          "p50": 3.248,
+          "p95": 5.67
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "Dense Retrieval": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 30.25,
+      "recall_at_3": 43.21,
+      "recall_at_5": 57.41,
+      "recall_at_10": 80.25,
+      "hit_at_1": 34.57,
+      "hit_at_3": 48.15,
+      "hit_at_5": 62.96,
+      "hit_at_10": 82.72,
+      "mrr_at_5": 43.23,
+      "mrr_at_10": 45.93,
+      "ndcg_at_5": 44.68,
+      "full_evidence_coverage_at_5": 51.85,
+      "full_evidence_coverage_at_10": 77.78,
+      "single_hop_recall_at_5": 59.65,
+      "multi_hop_recall_at_5": 52.08,
+      "single_hop_full_cov_at_5": 59.65,
+      "multi_hop_full_cov_at_5": 33.33,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 51.538,
+          "p50": 46.544,
+          "p95": 66.234
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 51.538,
+          "p50": 46.544,
+          "p95": 66.234
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 0.087,
+          "p50": 0.061,
+          "p95": 0.143
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 0.087,
+          "p50": 0.061,
+          "p95": 0.143
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "Hybrid Retrieval (RRF)": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 37.04,
+      "recall_at_3": 74.69,
+      "recall_at_5": 89.51,
+      "recall_at_10": 92.59,
+      "hit_at_1": 44.44,
+      "hit_at_3": 79.01,
+      "hit_at_5": 92.59,
+      "hit_at_10": 95.06,
+      "mrr_at_5": 63.02,
+      "mrr_at_10": 63.33,
+      "ndcg_at_5": 67.72,
+      "full_evidence_coverage_at_5": 86.42,
+      "full_evidence_coverage_at_10": 90.12,
+      "single_hop_recall_at_5": 91.23,
+      "multi_hop_recall_at_5": 85.42,
+      "single_hop_full_cov_at_5": 91.23,
+      "multi_hop_full_cov_at_5": 75.0,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 39.141,
+          "p50": 38.454,
+          "p95": 48.081
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 39.141,
+          "p50": 38.454,
+          "p95": 48.081
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 2.361,
+          "p50": 2.058,
+          "p95": 4.04
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 2.361,
+          "p50": 2.058,
+          "p95": 4.04
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "Hybrid + Rerank": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 47.53,
+      "recall_at_3": 75.93,
+      "recall_at_5": 90.12,
+      "recall_at_10": 92.59,
+      "hit_at_1": 55.56,
+      "hit_at_3": 80.25,
+      "hit_at_5": 92.59,
+      "hit_at_10": 95.06,
+      "mrr_at_5": 69.71,
+      "mrr_at_10": 69.99,
+      "ndcg_at_5": 73.14,
+      "full_evidence_coverage_at_5": 87.65,
+      "full_evidence_coverage_at_10": 90.12,
+      "single_hop_recall_at_5": 91.23,
+      "multi_hop_recall_at_5": 87.5,
+      "single_hop_full_cov_at_5": 91.23,
+      "multi_hop_full_cov_at_5": 79.17,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 40.574,
+          "p50": 40.288,
+          "p95": 52.193
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 40.574,
+          "p50": 40.288,
+          "p95": 52.193
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 2.263,
+          "p50": 2.119,
+          "p95": 3.807
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 2.263,
+          "p50": 2.119,
+          "p95": 3.807
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "LightRAG (Inspired)": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 26.54,
+      "recall_at_3": 52.47,
+      "recall_at_5": 70.37,
+      "recall_at_10": 85.8,
+      "hit_at_1": 30.86,
+      "hit_at_3": 58.02,
+      "hit_at_5": 75.31,
+      "hit_at_10": 86.42,
+      "mrr_at_5": 46.81,
+      "mrr_at_10": 48.56,
+      "ndcg_at_5": 50.96,
+      "full_evidence_coverage_at_5": 65.43,
+      "full_evidence_coverage_at_10": 85.19,
+      "single_hop_recall_at_5": 75.44,
+      "multi_hop_recall_at_5": 58.33,
+      "single_hop_full_cov_at_5": 75.44,
+      "multi_hop_full_cov_at_5": 41.67,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 36.638,
+          "p50": 35.683,
+          "p95": 46.87
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 36.638,
+          "p50": 35.683,
+          "p95": 46.87
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 0.974,
+          "p50": 0.968,
+          "p95": 1.461
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 0.974,
+          "p50": 0.968,
+          "p95": 1.461
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "MiniRAG (Inspired)": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 34.57,
+      "recall_at_3": 63.58,
+      "recall_at_5": 74.69,
+      "recall_at_10": 86.42,
+      "hit_at_1": 40.74,
+      "hit_at_3": 66.67,
+      "hit_at_5": 76.54,
+      "hit_at_10": 87.65,
+      "mrr_at_5": 54.4,
+      "mrr_at_10": 55.98,
+      "ndcg_at_5": 58.14,
+      "full_evidence_coverage_at_5": 72.84,
+      "full_evidence_coverage_at_10": 85.19,
+      "single_hop_recall_at_5": 73.68,
+      "multi_hop_recall_at_5": 77.08,
+      "single_hop_full_cov_at_5": 73.68,
+      "multi_hop_full_cov_at_5": 70.83,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 37.265,
+          "p50": 36.623,
+          "p95": 47.882
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 37.265,
+          "p50": 36.623,
+          "p95": 47.882
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 0.329,
+          "p50": 0.261,
+          "p95": 0.613
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 0.329,
+          "p50": 0.261,
+          "p95": 0.613
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "RAP-RAG (Inspired)": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 22.84,
+      "recall_at_3": 50.62,
+      "recall_at_5": 72.22,
+      "recall_at_10": 83.95,
+      "hit_at_1": 25.93,
+      "hit_at_3": 53.09,
+      "hit_at_5": 75.31,
+      "hit_at_10": 85.19,
+      "mrr_at_5": 42.9,
+      "mrr_at_10": 44.09,
+      "ndcg_at_5": 49.29,
+      "full_evidence_coverage_at_5": 69.14,
+      "full_evidence_coverage_at_10": 82.72,
+      "single_hop_recall_at_5": 78.95,
+      "multi_hop_recall_at_5": 56.25,
+      "single_hop_full_cov_at_5": 78.95,
+      "multi_hop_full_cov_at_5": 45.83,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 47.984,
+          "p50": 38.816,
+          "p95": 97.288
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 47.984,
+          "p50": 38.816,
+          "p95": 97.288
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 0.398,
+          "p50": 0.318,
+          "p95": 0.786
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 0.398,
+          "p50": 0.318,
+          "p95": 0.786
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "My_RAG (Original)": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 69.14,
+      "recall_at_3": 89.51,
+      "recall_at_5": 92.59,
+      "recall_at_10": 94.44,
+      "hit_at_1": 75.31,
+      "hit_at_3": 92.59,
+      "hit_at_5": 93.83,
+      "hit_at_10": 95.06,
+      "mrr_at_5": 83.85,
+      "mrr_at_10": 84.02,
+      "ndcg_at_5": 85.31,
+      "full_evidence_coverage_at_5": 91.36,
+      "full_evidence_coverage_at_10": 93.83,
+      "single_hop_recall_at_5": 94.74,
+      "multi_hop_recall_at_5": 87.5,
+      "single_hop_full_cov_at_5": 94.74,
+      "multi_hop_full_cov_at_5": 83.33,
+      "oos_retrieval_abstention_pct": 66.67,
+      "oos_retrieval_abstention_count": "6/9",
+      "false_retrieval_abstention_pct": 3.7,
+      "false_retrieval_abstention_count": "3/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 42.521,
+          "p50": 39.191,
+          "p95": 56.417
+        },
+        "retrieved_only": {
+          "n": 81,
+          "mean": 47.241,
+          "p50": 40.327,
+          "p95": 57.925
+        },
+        "early_abstained_only": {
+          "n": 9,
+          "mean": 0.043,
+          "p50": 0.011,
+          "p95": 0.127
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 2.487,
+          "p50": 2.277,
+          "p95": 4.509
+        },
+        "retrieved_only": {
+          "n": 81,
+          "mean": 2.759,
+          "p50": 2.44,
+          "p95": 4.512
+        },
+        "early_abstained_only": {
+          "n": 9,
+          "mean": 0.033,
+          "p50": 0.016,
+          "p95": 0.083
+        }
+      }
+    },
+    "My_RAG + Adaptive": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 72.22,
+      "recall_at_3": 89.51,
+      "recall_at_5": 96.3,
+      "recall_at_10": 98.77,
+      "hit_at_1": 79.01,
+      "hit_at_3": 95.06,
+      "hit_at_5": 97.53,
+      "hit_at_10": 98.77,
+      "mrr_at_5": 87.18,
+      "mrr_at_10": 87.36,
+      "ndcg_at_5": 88.43,
+      "full_evidence_coverage_at_5": 95.06,
+      "full_evidence_coverage_at_10": 98.77,
+      "single_hop_recall_at_5": 96.49,
+      "multi_hop_recall_at_5": 95.83,
+      "single_hop_full_cov_at_5": 96.49,
+      "multi_hop_full_cov_at_5": 91.67,
+      "oos_retrieval_abstention_pct": 66.67,
+      "oos_retrieval_abstention_count": "6/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 61.616,
+          "p50": 42.394,
+          "p95": 126.788
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 66.017,
+          "p50": 45.841,
+          "p95": 126.904
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.013,
+          "p50": 0.01,
+          "p95": 0.025
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 3.179,
+          "p50": 2.47,
+          "p95": 6.984
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 3.405,
+          "p50": 2.824,
+          "p95": 7.008
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.012,
+          "p50": 0.01,
+          "p95": 0.017
+        }
+      }
+    },
+    "My_RAG + Adaptive Planner": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 72.22,
+      "recall_at_3": 93.83,
+      "recall_at_5": 96.3,
+      "recall_at_10": 98.15,
+      "hit_at_1": 79.01,
+      "hit_at_3": 96.3,
+      "hit_at_5": 97.53,
+      "hit_at_10": 98.77,
+      "mrr_at_5": 87.49,
+      "mrr_at_10": 87.67,
+      "ndcg_at_5": 88.91,
+      "full_evidence_coverage_at_5": 95.06,
+      "full_evidence_coverage_at_10": 97.53,
+      "single_hop_recall_at_5": 96.49,
+      "multi_hop_recall_at_5": 95.83,
+      "single_hop_full_cov_at_5": 96.49,
+      "multi_hop_full_cov_at_5": 91.67,
+      "oos_retrieval_abstention_pct": 66.67,
+      "oos_retrieval_abstention_count": "6/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 29.199,
+          "p50": 37.345,
+          "p95": 50.393
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 31.283,
+          "p50": 38.102,
+          "p95": 50.485
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.019,
+          "p50": 0.017,
+          "p95": 0.03
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 2.43,
+          "p50": 2.22,
+          "p95": 4.36
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 2.603,
+          "p50": 2.357,
+          "p95": 4.371
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.011,
+          "p50": 0.01,
+          "p95": 0.017
+        }
+      }
+    },
+    "Adaptive w/o Early Abstention": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 72.22,
+      "recall_at_3": 89.51,
+      "recall_at_5": 96.3,
+      "recall_at_10": 98.77,
+      "hit_at_1": 79.01,
+      "hit_at_3": 95.06,
+      "hit_at_5": 97.53,
+      "hit_at_10": 98.77,
+      "mrr_at_5": 87.18,
+      "mrr_at_10": 87.36,
+      "ndcg_at_5": 88.43,
+      "full_evidence_coverage_at_5": 95.06,
+      "full_evidence_coverage_at_10": 98.77,
+      "single_hop_recall_at_5": 96.49,
+      "multi_hop_recall_at_5": 95.83,
+      "single_hop_full_cov_at_5": 96.49,
+      "multi_hop_full_cov_at_5": 91.67,
+      "oos_retrieval_abstention_pct": 0.0,
+      "oos_retrieval_abstention_count": "0/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 57.889,
+          "p50": 41.74,
+          "p95": 119.745
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 57.889,
+          "p50": 41.74,
+          "p95": 119.745
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 3.501,
+          "p50": 2.999,
+          "p95": 7.228
+        },
+        "retrieved_only": {
+          "n": 90,
+          "mean": 3.501,
+          "p50": 2.999,
+          "p95": 7.228
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "Adaptive w/o Query Decomposition": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 72.22,
+      "recall_at_3": 93.83,
+      "recall_at_5": 96.3,
+      "recall_at_10": 98.15,
+      "hit_at_1": 79.01,
+      "hit_at_3": 96.3,
+      "hit_at_5": 97.53,
+      "hit_at_10": 98.77,
+      "mrr_at_5": 87.49,
+      "mrr_at_10": 87.67,
+      "ndcg_at_5": 88.91,
+      "full_evidence_coverage_at_5": 95.06,
+      "full_evidence_coverage_at_10": 97.53,
+      "single_hop_recall_at_5": 96.49,
+      "multi_hop_recall_at_5": 95.83,
+      "single_hop_full_cov_at_5": 96.49,
+      "multi_hop_full_cov_at_5": 91.67,
+      "oos_retrieval_abstention_pct": 66.67,
+      "oos_retrieval_abstention_count": "6/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 29.731,
+          "p50": 37.87,
+          "p95": 50.22
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 31.853,
+          "p50": 39.781,
+          "p95": 50.407
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.019,
+          "p50": 0.017,
+          "p95": 0.03
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 2.707,
+          "p50": 2.542,
+          "p95": 4.582
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 2.9,
+          "p50": 2.636,
+          "p95": 4.627
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.012,
+          "p50": 0.01,
+          "p95": 0.018
+        }
+      }
+    },
+    "Adaptive w/o Graph Expansion": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 72.22,
+      "recall_at_3": 89.51,
+      "recall_at_5": 96.3,
+      "recall_at_10": 98.15,
+      "hit_at_1": 79.01,
+      "hit_at_3": 95.06,
+      "hit_at_5": 97.53,
+      "hit_at_10": 98.77,
+      "mrr_at_5": 87.24,
+      "mrr_at_10": 87.45,
+      "ndcg_at_5": 88.4,
+      "full_evidence_coverage_at_5": 95.06,
+      "full_evidence_coverage_at_10": 97.53,
+      "single_hop_recall_at_5": 96.49,
+      "multi_hop_recall_at_5": 95.83,
+      "single_hop_full_cov_at_5": 96.49,
+      "multi_hop_full_cov_at_5": 91.67,
+      "oos_retrieval_abstention_pct": 66.67,
+      "oos_retrieval_abstention_count": "6/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 85.467,
+          "p50": 62.026,
+          "p95": 267.23
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 91.57,
+          "p50": 87.869,
+          "p95": 279.151
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.019,
+          "p50": 0.017,
+          "p95": 0.031
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 6.598,
+          "p50": 4.51,
+          "p95": 16.044
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 7.068,
+          "p50": 4.873,
+          "p95": 16.227
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.013,
+          "p50": 0.011,
+          "p95": 0.023
+        }
+      }
+    },
+    "Adaptive w/o Reranking": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 73.46,
+      "recall_at_3": 90.12,
+      "recall_at_5": 98.77,
+      "recall_at_10": 100.0,
+      "hit_at_1": 81.48,
+      "hit_at_3": 96.3,
+      "hit_at_5": 100.0,
+      "hit_at_10": 100.0,
+      "mrr_at_5": 88.93,
+      "mrr_at_10": 88.93,
+      "ndcg_at_5": 89.8,
+      "full_evidence_coverage_at_5": 97.53,
+      "full_evidence_coverage_at_10": 100.0,
+      "single_hop_recall_at_5": 100.0,
+      "multi_hop_recall_at_5": 95.83,
+      "single_hop_full_cov_at_5": 100.0,
+      "multi_hop_full_cov_at_5": 91.67,
+      "oos_retrieval_abstention_pct": 66.67,
+      "oos_retrieval_abstention_count": "6/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 182.621,
+          "p50": 146.089,
+          "p95": 641.493
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 195.663,
+          "p50": 162.137,
+          "p95": 643.182
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.023,
+          "p50": 0.019,
+          "p95": 0.037
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 3.974,
+          "p50": 3.399,
+          "p95": 8.265
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 4.257,
+          "p50": 3.675,
+          "p95": 8.33
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.015,
+          "p50": 0.012,
+          "p95": 0.026
+        }
+      }
+    },
+    "Adaptive Full": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 72.22,
+      "recall_at_3": 89.51,
+      "recall_at_5": 96.3,
+      "recall_at_10": 98.77,
+      "hit_at_1": 79.01,
+      "hit_at_3": 95.06,
+      "hit_at_5": 97.53,
+      "hit_at_10": 98.77,
+      "mrr_at_5": 87.18,
+      "mrr_at_10": 87.36,
+      "ndcg_at_5": 88.43,
+      "full_evidence_coverage_at_5": 95.06,
+      "full_evidence_coverage_at_10": 98.77,
+      "single_hop_recall_at_5": 96.49,
+      "multi_hop_recall_at_5": 95.83,
+      "single_hop_full_cov_at_5": 96.49,
+      "multi_hop_full_cov_at_5": 91.67,
+      "oos_retrieval_abstention_pct": 66.67,
+      "oos_retrieval_abstention_count": "6/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 156.408,
+          "p50": 113.178,
+          "p95": 476.33
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 167.579,
+          "p50": 126.214,
+          "p95": 511.489
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.02,
+          "p50": 0.018,
+          "p95": 0.031
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 3.795,
+          "p50": 3.018,
+          "p95": 8.007
+        },
+        "retrieved_only": {
+          "n": 84,
+          "mean": 4.066,
+          "p50": 3.357,
+          "p95": 8.052
+        },
+        "early_abstained_only": {
+          "n": 6,
+          "mean": 0.012,
+          "p50": 0.01,
+          "p95": 0.018
+        }
+      }
+    },
+    "Oracle Routing (Diagnostic Upper Bound)": {
+      "n_total": 90,
+      "n_answerable": 81,
+      "n_single_hop": 57,
+      "n_multi_hop": 24,
+      "n_oos": 9,
+      "recall_at_1": 72.22,
+      "recall_at_3": 89.51,
+      "recall_at_5": 96.3,
+      "recall_at_10": 98.77,
+      "hit_at_1": 79.01,
+      "hit_at_3": 95.06,
+      "hit_at_5": 97.53,
+      "hit_at_10": 98.77,
+      "mrr_at_5": 87.39,
+      "mrr_at_10": 87.59,
+      "ndcg_at_5": 88.6,
+      "full_evidence_coverage_at_5": 95.06,
+      "full_evidence_coverage_at_10": 98.77,
+      "single_hop_recall_at_5": 96.49,
+      "multi_hop_recall_at_5": 95.83,
+      "single_hop_full_cov_at_5": 96.49,
+      "multi_hop_full_cov_at_5": 91.67,
+      "oos_retrieval_abstention_pct": 100.0,
+      "oos_retrieval_abstention_count": "9/9",
+      "false_retrieval_abstention_pct": 0.0,
+      "false_retrieval_abstention_count": "0/81",
+      "cold_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 58.22,
+          "p50": 48.245,
+          "p95": 169.295
+        },
+        "retrieved_only": {
+          "n": 81,
+          "mean": 64.688,
+          "p50": 52.415,
+          "p95": 169.753
+        },
+        "early_abstained_only": {
+          "n": 9,
+          "mean": 0.008,
+          "p50": 0.004,
+          "p95": 0.022
+        }
+      },
+      "warm_latency_ms": {
+        "all": {
+          "n": 90,
+          "mean": 5.841,
+          "p50": 4.579,
+          "p95": 17.15
+        },
+        "retrieved_only": {
+          "n": 81,
+          "mean": 6.49,
+          "p50": 4.953,
+          "p95": 17.997
+        },
+        "early_abstained_only": {
+          "n": 9,
+          "mean": 0.003,
+          "p50": 0.002,
+          "p95": 0.006
+        }
+      }
+    }
+  },
+  "e2e_summary": {
+    "NaiveRAG": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 25.0,
+        "count": "2/8",
+        "ci95": [
+          7.15,
+          59.07
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 0.0,
+        "count": "0/3",
+        "ci95": [
+          0.0,
+          56.15
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 50.0,
+        "count": "3/6",
+        "ci95": [
+          18.76,
+          81.24
+        ]
+      },
+      "faithfulness": {
+        "pct": 25.0,
+        "count": "2/8",
+        "ci95": [
+          7.15,
+          59.07
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "judge_score": {
+        "pct": 25.0,
+        "count": "2/8",
+        "ci95": [
+          7.15,
+          59.07
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 50.0,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 50.0,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1085.52,
+          "p50": 1019.07,
+          "p95": 1631.21
+        },
+        "retrieved_plus_llm": {
+          "n": 8,
+          "mean": 1085.52,
+          "p50": 1019.07,
+          "p95": 1631.21
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "llm_calls_total": 8,
+      "prompt_tokens_total": 9590,
+      "completion_tokens_total": 943
+    },
+    "BM25": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 16.67,
+        "count": "1/6",
+        "ci95": [
+          3.01,
+          56.35
+        ]
+      },
+      "faithfulness": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 50.0,
+        "count": "4/8",
+        "ci95": [
+          21.52,
+          78.48
+        ]
+      },
+      "judge_score": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 83.33,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 83.33,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1220.91,
+          "p50": 1118.37,
+          "p95": 1977.175
+        },
+        "retrieved_plus_llm": {
+          "n": 8,
+          "mean": 1220.91,
+          "p50": 1118.37,
+          "p95": 1977.175
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "llm_calls_total": 8,
+      "prompt_tokens_total": 11709,
+      "completion_tokens_total": 1229
+    },
+    "Dense Retrieval": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 50.0,
+        "count": "3/6",
+        "ci95": [
+          18.76,
+          81.24
+        ]
+      },
+      "faithfulness": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 25.0,
+        "count": "2/8",
+        "ci95": [
+          7.15,
+          59.07
+        ]
+      },
+      "judge_score": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 50.0,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 41.67,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1945.351,
+          "p50": 1516.34,
+          "p95": 4107.664
+        },
+        "retrieved_plus_llm": {
+          "n": 8,
+          "mean": 1945.351,
+          "p50": 1516.34,
+          "p95": 4107.664
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "llm_calls_total": 8,
+      "prompt_tokens_total": 11500,
+      "completion_tokens_total": 897
+    },
+    "Hybrid Retrieval (RRF)": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 33.33,
+        "count": "2/6",
+        "ci95": [
+          9.68,
+          70.0
+        ]
+      },
+      "faithfulness": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "judge_score": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 66.67,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 58.33,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 3343.972,
+          "p50": 1431.02,
+          "p95": 9781.591
+        },
+        "retrieved_plus_llm": {
+          "n": 8,
+          "mean": 3343.972,
+          "p50": 1431.02,
+          "p95": 9781.591
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "llm_calls_total": 8,
+      "prompt_tokens_total": 11461,
+      "completion_tokens_total": 976
+    },
+    "Hybrid + Rerank": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 33.33,
+        "count": "2/6",
+        "ci95": [
+          9.68,
+          70.0
+        ]
+      },
+      "faithfulness": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "judge_score": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 66.67,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 58.33,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1680.585,
+          "p50": 1514.925,
+          "p95": 3705.801
+        },
+        "retrieved_plus_llm": {
+          "n": 8,
+          "mean": 1680.585,
+          "p50": 1514.925,
+          "p95": 3705.801
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "llm_calls_total": 8,
+      "prompt_tokens_total": 11543,
+      "completion_tokens_total": 984
+    },
+    "LightRAG (Inspired)": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 33.33,
+        "count": "2/6",
+        "ci95": [
+          9.68,
+          70.0
+        ]
+      },
+      "faithfulness": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "judge_score": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 66.67,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 58.33,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 884.188,
+          "p50": 813.05,
+          "p95": 1397.434
+        },
+        "retrieved_plus_llm": {
+          "n": 8,
+          "mean": 884.188,
+          "p50": 813.05,
+          "p95": 1397.434
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "llm_calls_total": 8,
+      "prompt_tokens_total": 11148,
+      "completion_tokens_total": 875
+    },
+    "MiniRAG (Inspired)": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 100.0,
+        "count": "3/3",
+        "ci95": [
+          43.85,
+          100.0
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 33.33,
+        "count": "2/6",
+        "ci95": [
+          9.68,
+          70.0
+        ]
+      },
+      "faithfulness": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 12.5,
+        "count": "1/8",
+        "ci95": [
+          2.24,
+          47.09
+        ]
+      },
+      "judge_score": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 66.67,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 58.33,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1266.94,
+          "p50": 1132.185,
+          "p95": 1955.743
+        },
+        "retrieved_plus_llm": {
+          "n": 8,
+          "mean": 1266.94,
+          "p50": 1132.185,
+          "p95": 1955.743
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "llm_calls_total": 8,
+      "prompt_tokens_total": 11269,
+      "completion_tokens_total": 888
+    },
+    "RAP-RAG (Inspired)": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 50.0,
+        "count": "4/8",
+        "ci95": [
+          21.52,
+          78.48
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 66.67,
+        "count": "2/3",
+        "ci95": [
+          20.77,
+          93.85
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 33.33,
+        "count": "2/6",
+        "ci95": [
+          9.68,
+          70.0
+        ]
+      },
+      "faithfulness": {
+        "pct": 50.0,
+        "count": "4/8",
+        "ci95": [
+          21.52,
+          78.48
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 25.0,
+        "count": "2/8",
+        "ci95": [
+          7.15,
+          59.07
+        ]
+      },
+      "judge_score": {
+        "pct": 50.0,
+        "count": "4/8",
+        "ci95": [
+          21.52,
+          78.48
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 66.67,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 66.67,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1814.596,
+          "p50": 1112.115,
+          "p95": 4681.178
+        },
+        "retrieved_plus_llm": {
+          "n": 8,
+          "mean": 1814.596,
+          "p50": 1112.115,
+          "p95": 4681.178
+        },
+        "early_abstained_only": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "llm_calls_total": 8,
+      "prompt_tokens_total": 11231,
+      "completion_tokens_total": 812
+    },
+    "My_RAG (Original)": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 50.0,
+        "count": "4/8",
+        "ci95": [
+          21.52,
+          78.48
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 66.67,
+        "count": "2/3",
+        "ci95": [
+          20.77,
+          93.85
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 16.67,
+        "count": "1/6",
+        "ci95": [
+          3.01,
+          56.35
+        ]
+      },
+      "faithfulness": {
+        "pct": 50.0,
+        "count": "4/8",
+        "ci95": [
+          21.52,
+          78.48
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 37.5,
+        "count": "3/8",
+        "ci95": [
+          13.68,
+          69.43
+        ]
+      },
+      "judge_score": {
+        "pct": 50.0,
+        "count": "4/8",
+        "ci95": [
+          21.52,
+          78.48
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 83.33,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 83.33,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1747.154,
+          "p50": 1666.87,
+          "p95": 2773.451
+        },
+        "retrieved_plus_llm": {
+          "n": 7,
+          "mean": 1996.743,
+          "p50": 1810.04,
+          "p95": 2786.858
+        },
+        "early_abstained_only": {
+          "n": 1,
+          "mean": 0.03,
+          "p50": 0.03,
+          "p95": 0.03
+        }
+      },
+      "llm_calls_total": 7,
+      "prompt_tokens_total": 9733,
+      "completion_tokens_total": 1004
+    },
+    "My_RAG + Adaptive": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 100.0,
+        "count": "3/3",
+        "ci95": [
+          43.85,
+          100.0
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 33.33,
+        "count": "2/6",
+        "ci95": [
+          9.68,
+          70.0
+        ]
+      },
+      "faithfulness": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 12.5,
+        "count": "1/8",
+        "ci95": [
+          2.24,
+          47.09
+        ]
+      },
+      "judge_score": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 66.67,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 66.67,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1640.331,
+          "p50": 1657.75,
+          "p95": 2982.216
+        },
+        "retrieved_plus_llm": {
+          "n": 7,
+          "mean": 1874.66,
+          "p50": 1750.43,
+          "p95": 3040.378
+        },
+        "early_abstained_only": {
+          "n": 1,
+          "mean": 0.03,
+          "p50": 0.03,
+          "p95": 0.03
+        }
+      },
+      "llm_calls_total": 7,
+      "prompt_tokens_total": 10053,
+      "completion_tokens_total": 877
+    },
+    "Adaptive Full": {
+      "n_total": 8,
+      "overall_accuracy": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "single_hop_accuracy": {
+        "pct": 100.0,
+        "count": "3/3",
+        "ci95": [
+          43.85,
+          100.0
+        ]
+      },
+      "multi_hop_accuracy": {
+        "pct": 33.33,
+        "count": "1/3",
+        "ci95": [
+          6.15,
+          79.23
+        ]
+      },
+      "oos_refusal_accuracy": {
+        "pct": 50.0,
+        "count": "1/2",
+        "ci95": [
+          9.45,
+          90.55
+        ]
+      },
+      "false_refusal_rate": {
+        "pct": 33.33,
+        "count": "2/6",
+        "ci95": [
+          9.68,
+          70.0
+        ]
+      },
+      "faithfulness": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "hallucination_rate": {
+        "pct": 12.5,
+        "count": "1/8",
+        "ci95": [
+          2.24,
+          47.09
+        ]
+      },
+      "judge_score": {
+        "pct": 62.5,
+        "count": "5/8",
+        "ci95": [
+          30.57,
+          86.32
+        ]
+      },
+      "valid_response_rate": {
+        "pct": 100.0,
+        "count": "8/8",
+        "ci95": [
+          67.56,
+          100.0
+        ]
+      },
+      "api_error_rate": {
+        "pct": 0.0,
+        "count": "0/8",
+        "ci95": [
+          0.0,
+          32.44
+        ]
+      },
+      "citation_precision_pct": 66.67,
+      "citation_precision_given_cited_pct": 100.0,
+      "citation_recall_pct": 66.67,
+      "em_pct": 12.5,
+      "f1_pct": 12.5,
+      "e2e_latency_ms": {
+        "all": {
+          "n": 8,
+          "mean": 1640.331,
+          "p50": 1657.75,
+          "p95": 2982.216
+        },
+        "retrieved_plus_llm": {
+          "n": 7,
+          "mean": 1874.66,
+          "p50": 1750.43,
+          "p95": 3040.378
+        },
+        "early_abstained_only": {
+          "n": 1,
+          "mean": 0.03,
+          "p50": 0.03,
+          "p95": 0.03
+        }
+      },
+      "llm_calls_total": 7,
+      "prompt_tokens_total": 10053,
+      "completion_tokens_total": 877
+    }
+  },
+  "routing_audit_test90": {
+    "n_total": 90,
+    "routing_accuracy_pct": 71.11,
+    "routing_accuracy_count": "64/90",
+    "false_abstention_rate_pct": 0.0,
+    "false_abstention_count": "0/81",
+    "distribution": {
+      "early_abstain": 6,
+      "fast_single_hop_locator": 22,
+      "balanced_hybrid": 27,
+      "deep_multi_hop": 35
+    },
+    "confusion_matrix": {
+      "early_abstain": {
+        "early_abstain": 6,
+        "fast_single_hop_locator": 0,
+        "balanced_hybrid": 3,
+        "deep_multi_hop": 0
+      },
+      "fast_single_hop_locator": {
+        "early_abstain": 0,
+        "fast_single_hop_locator": 21,
+        "balanced_hybrid": 0,
+        "deep_multi_hop": 9
+      },
+      "balanced_hybrid": {
+        "early_abstain": 0,
+        "fast_single_hop_locator": 0,
+        "balanced_hybrid": 19,
+        "deep_multi_hop": 8
+      },
+      "deep_multi_hop": {
+        "early_abstain": 0,
+        "fast_single_hop_locator": 1,
+        "balanced_hybrid": 5,
+        "deep_multi_hop": 18
+      }
+    },
+    "per_route": {
+      "early_abstain": {
+        "count": 6,
+        "share_pct": 6.67,
+        "recall_at_5": null,
+        "full_cov_at_5": null,
+        "e2e_accuracy": 100.0,
+        "cold_ms": {
+          "n": 6,
+          "mean": 0.013,
+          "p50": 0.01,
+          "p95": 0.025
+        }
+      },
+      "fast_single_hop_locator": {
+        "count": 22,
+        "share_pct": 24.44,
+        "recall_at_5": 100.0,
+        "full_cov_at_5": 100.0,
+        "e2e_accuracy": 66.67,
+        "cold_ms": {
+          "n": 22,
+          "mean": 2.538,
+          "p50": 2.221,
+          "p95": 4.057
+        }
+      },
+      "balanced_hybrid": {
+        "count": 27,
+        "share_pct": 30.0,
+        "recall_at_5": 95.83,
+        "full_cov_at_5": 95.83,
+        "e2e_accuracy": 0.0,
+        "cold_ms": {
+          "n": 27,
+          "mean": 40.904,
+          "p50": 40.159,
+          "p95": 49.84
+        }
+      },
+      "deep_multi_hop": {
+        "count": 35,
+        "share_pct": 38.89,
+        "recall_at_5": 94.29,
+        "full_cov_at_5": 91.43,
+        "e2e_accuracy": 66.67,
+        "cold_ms": {
+          "n": 35,
+          "mean": 125.29,
+          "p50": 113.11,
+          "p95": 266.978
+        }
+      }
+    }
+  },
+  "raw_e2e_records": [
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "NaiveRAG",
+      "route": "fixed_dense",
+      "cold_ret_ms": 502.046,
+      "warm_ret_ms": 0.214,
+      "gen_ms": 1089.27,
+      "e2e_ms": 1591.32,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1185,
+      "completion_tokens": 89,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:99",
+        "BLLD:36",
+        "ND145:61",
+        "BLLD:36"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **180 ngày**.",
+      "judge_raw": "{\"A\":1,\"B\":1,\"C\":1,\"D\":1,\"E\":1,\"F\":1,\"G\":1,\"H\":1}",
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "BM25",
+      "route": "bm25",
+      "cold_ret_ms": 7.492,
+      "warm_ret_ms": 4.339,
+      "gen_ms": 641.49,
+      "e2e_ms": 648.98,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1385,
+      "completion_tokens": 54,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND283_2026_PHU_LUC_448:16",
+        "ND145:65",
+        "BLLD:24",
+        "ND145:103"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **không quá 180 ngày**.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "Dense Retrieval",
+      "route": "dense",
+      "cold_ret_ms": 77.276,
+      "warm_ret_ms": 0.144,
+      "gen_ms": 771.07,
+      "e2e_ms": 848.35,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1425,
+      "completion_tokens": 123,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:61",
+        "ND145:62",
+        "BLLD:18",
+        "ND145:19"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **180 ngày**.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "Hybrid Retrieval (RRF)",
+      "route": "hybrid_rrf",
+      "cold_ret_ms": 40.363,
+      "warm_ret_ms": 2.808,
+      "gen_ms": 659.35,
+      "e2e_ms": 699.71,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1361,
+      "completion_tokens": 89,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:65",
+        "BLLD:24",
+        "ND145:63",
+        "ND145:103"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **180 ngày**.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "Hybrid + Rerank",
+      "route": "hybrid_rerank",
+      "cold_ret_ms": 48.626,
+      "warm_ret_ms": 4.507,
+      "gen_ms": 659.35,
+      "e2e_ms": 707.98,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1361,
+      "completion_tokens": 89,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:65",
+        "BLLD:24",
+        "ND145:63",
+        "ND145:103"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **180 ngày**.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "LightRAG (Inspired)",
+      "route": "lightrag_inspired",
+      "cold_ret_ms": 59.72,
+      "warm_ret_ms": 1.83,
+      "gen_ms": 765.75,
+      "e2e_ms": 825.47,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1459,
+      "completion_tokens": 65,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:65",
+        "ND145:63",
+        "ND145:25",
+        "ND145:3"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **không quá 180 ngày**. (Điều 25)",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "MiniRAG (Inspired)",
+      "route": "minirag_inspired",
+      "cold_ret_ms": 46.759,
+      "warm_ret_ms": 0.39,
+      "gen_ms": 1984.44,
+      "e2e_ms": 2031.2,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1444,
+      "completion_tokens": 51,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:65",
+        "ND145:63",
+        "ND145:25",
+        "BLLD:27"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **180 ngày**.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "RAP-RAG (Inspired)",
+      "route": "raprag_inspired",
+      "cold_ret_ms": 40.23,
+      "warm_ret_ms": 0.46,
+      "gen_ms": 2079.37,
+      "e2e_ms": 2119.6,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1444,
+      "completion_tokens": 62,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:25",
+        "ND145:65",
+        "ND145:63",
+        "BLLD:27"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **180 ngày**. (Điều 25)",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "My_RAG (Original)",
+      "route": "fixed_hybrid_graph",
+      "cold_ret_ms": 54.573,
+      "warm_ret_ms": 2.898,
+      "gen_ms": 1755.47,
+      "e2e_ms": 1810.04,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1447,
+      "completion_tokens": 54,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:25",
+        "ND145:65",
+        "ND283_2026_PHU_LUC_448:16",
+        "ND145:21"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **không quá 180 ngày**.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "method": "My_RAG + Adaptive",
+      "route": "fast_single_hop_locator",
+      "cold_ret_ms": 6.232,
+      "warm_ret_ms": 2.867,
+      "gen_ms": 1770.93,
+      "e2e_ms": 1777.16,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1475,
+      "completion_tokens": 54,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:25",
+        "ND145:25",
+        "ND283_2026_PHU_LUC_448:16",
+        "ND145:65",
+        "ND145:103"
+      ],
+      "gold_keys": [
+        "BLLD:25"
+      ],
+      "answer": "Theo khoản 1 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa của người quản lý doanh nghiệp là **không quá 180 ngày**.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "25"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "NaiveRAG",
+      "route": "fixed_dense",
+      "cold_ret_ms": 59.211,
+      "warm_ret_ms": 0.153,
+      "gen_ms": 1593.48,
+      "e2e_ms": 1652.69,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1146,
+      "completion_tokens": 207,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:62",
+        "ND283_2026_PHU_LUC_448:42",
+        "ND145:99",
+        "LUAT41_2024_BHXH:91"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ‑CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ > 200 đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội **trong vòng 15 ngày** kể từ ngày bắt đầu thực hiện làm thêm. Thông báo phải được thực hiện theo mẫu số 02/PLIV Phụ lục IV và gửi tới:\n\n- Nơi người sử dụng lao động tổ chức làm thêm > 200 đến 300 giờ trong một n",
+      "judge_raw": "{\"A\":0,\"B\":0,\"C\":0,\"D\":1,\"E\":0,\"F\":0,\"G\":0,\"H\":0,\"I\":0}",
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "BM25",
+      "route": "bm25",
+      "cold_ret_ms": 4.005,
+      "warm_ret_ms": 4.136,
+      "gen_ms": 1819.05,
+      "e2e_ms": 1823.06,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1559,
+      "completion_tokens": 157,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:55",
+        "ND283_2026_PHU_LUC_448:66",
+        "ND283_2026_PHU_LUC_448:24",
+        "ND145:57"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ‑CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ 200 đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n1. Nơi tổ chức làm thêm (địa điểm thực hiện công việc);\n2. Nơi đặt trụ sở chính, nếu trụ sở chính nằm ngoài địa bàn nơi tổ chức làm thêm.\n\nThông báo phải được thực hiện **chậm nhất 15 ngày kể từ ngày bắt đầu",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "Dense Retrieval",
+      "route": "dense",
+      "cold_ret_ms": 46.917,
+      "warm_ret_ms": 0.059,
+      "gen_ms": 925.32,
+      "e2e_ms": 972.24,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1512,
+      "completion_tokens": 167,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:61",
+        "BLLD:108",
+        "VBHN15_2026_TRO_CAP_HUU_TRI:8",
+        "ND145:60"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ-CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n- Nơi tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm;  \n- Nơi đặt trụ sở chính, nếu trụ sở chính nằm ngoài địa bàn nơi tổ chức làm thêm.\n\nThông báo phải được thực hiện **chậm nhất 15 ngà",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "Hybrid Retrieval (RRF)",
+      "route": "hybrid_rrf",
+      "cold_ret_ms": 43.304,
+      "warm_ret_ms": 2.722,
+      "gen_ms": 9064.54,
+      "e2e_ms": 9107.84,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1512,
+      "completion_tokens": 168,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:61",
+        "VBHN15_2026_TRO_CAP_HUU_TRI:8",
+        "BLLD:108",
+        "ND145:60"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ‑CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ **trên 200 giờ đến 300 giờ trong một năm**, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n1. **Nơi tổ chức làm thêm** (địa điểm thực hiện công việc làm thêm).  \n2. **Nơi đặt trụ sở chính** nếu trụ sở chính nằm ngoài địa bàn tỉnh, thành phố trực thuộc Trung ương nơi tổ chức làm thêm.\n",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "Hybrid + Rerank",
+      "route": "hybrid_rerank",
+      "cold_ret_ms": 37.92,
+      "warm_ret_ms": 1.95,
+      "gen_ms": 766.84,
+      "e2e_ms": 804.76,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1521,
+      "completion_tokens": 178,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:61",
+        "BLLD:108",
+        "VBHN15_2026_TRO_CAP_HUU_TRI:8",
+        "BLLD:107"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ-CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n1. Nơi người sử dụng lao động tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm;  \n2. Nơi đặt trụ sở chính, nếu trụ sở chính nằm ngoài địa bàn tỉnh, thành phố trực thuộc Trung ương nơi tổ c",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "LightRAG (Inspired)",
+      "route": "lightrag_inspired",
+      "cold_ret_ms": 40.423,
+      "warm_ret_ms": 1.368,
+      "gen_ms": 1045.97,
+      "e2e_ms": 1086.39,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1531,
+      "completion_tokens": 155,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:60",
+        "BLLD:107",
+        "ND145:61",
+        "VBHN15_2026_TRO_CAP_HUU_TRI:8"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ‑CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n- Nơi tổ chức làm thêm (địa điểm thực hiện công việc)  \n- Nơi đặt trụ sở chính, nếu trụ sở chính nằm ngoài địa bàn nơi tổ chức làm thêm.\n\nThông báo phải được thực hiện **chậm nhất 15 ngày kể từ ngày",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "MiniRAG (Inspired)",
+      "route": "minirag_inspired",
+      "cold_ret_ms": 42.177,
+      "warm_ret_ms": 0.26,
+      "gen_ms": 689.03,
+      "e2e_ms": 731.21,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1523,
+      "completion_tokens": 165,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "BLLD:107",
+        "BLLD:108",
+        "LUAT50_2024_CONG_DOAN:34",
+        "ND274_2025_PHU_LUC_1515_1516:10"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ-CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n- a) Nơi tổ chức làm thêm;  \n- b) Nơi đặt trụ sở chính nếu trụ sở chính nằm ngoài địa bàn nơi tổ chức làm thêm.\n\nThông báo phải được thực hiện **chậm nhất 15 ngày kể từ ngày thực hiện làm thêm**. (Đ",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "RAP-RAG (Inspired)",
+      "route": "raprag_inspired",
+      "cold_ret_ms": 39.786,
+      "warm_ret_ms": 0.288,
+      "gen_ms": 1762.09,
+      "e2e_ms": 1801.88,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1514,
+      "completion_tokens": 180,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND274_2025_PHU_LUC_1515_1516:10",
+        "LUAT50_2024_CONG_DOAN:34",
+        "BLLD:108",
+        "ND145:60"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ-CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ 200 đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n1. Nơi tổ chức làm thêm từ 200 đến 300 giờ trong một năm;  \n2. Nơi đặt trụ sở chính, nếu trụ sở chính nằm ngoài địa bàn nơi tổ chức làm thêm.\n\nViệc thông báo phải được thực hiện **chậm nhất 15 ngày kể từ ngà",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "My_RAG (Original)",
+      "route": "fixed_hybrid_graph",
+      "cold_ret_ms": 49.065,
+      "warm_ret_ms": 2.259,
+      "gen_ms": 1383.93,
+      "e2e_ms": 1433.0,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1493,
+      "completion_tokens": 169,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:61",
+        "BLLD:107",
+        "BLLD:108",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ-CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n- Nơi tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm;  \n- Nơi đặt trụ sở chính, nếu trụ sở chính nằm ngoài địa bàn nơi tổ chức làm thêm.\n\nViệc thông báo phải được thực hiện **chậm nhất 1",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "method": "My_RAG + Adaptive",
+      "route": "deep_multi_hop",
+      "cold_ret_ms": 106.852,
+      "warm_ret_ms": 6.01,
+      "gen_ms": 2119.26,
+      "e2e_ms": 2226.11,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1521,
+      "completion_tokens": 165,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:61",
+        "BLLD:107",
+        "BLLD:108",
+        "VBHN15_2026_TRO_CAP_HUU_TRI:8"
+      ],
+      "gold_keys": [
+        "ND145:62"
+      ],
+      "answer": "Điều 62 Nghị định 145/2020/NĐ-CP quy định rằng khi người sử dụng lao động tổ chức làm thêm từ trên 200 giờ đến 300 giờ trong một năm, họ phải **thông báo** cho Sở Lao động – Thương binh và Xã hội tại:\n\n- a) Nơi tổ chức làm thêm;  \n- b) Nơi đặt trụ sở chính nếu trụ sở chính nằm ngoài địa bàn nơi tổ chức làm thêm.\n\nThông báo phải được thực hiện **chậm nhất 15 ngày kể từ ngày thực hiện làm thêm**. (Đ",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "62"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "NaiveRAG",
+      "route": "fixed_dense",
+      "cold_ret_ms": 37.916,
+      "warm_ret_ms": 0.176,
+      "gen_ms": 967.62,
+      "e2e_ms": 1005.54,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1087,
+      "completion_tokens": 142,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:60",
+        "ND145:63",
+        "LUAT41_2024_BHXH:115",
+        "ND283_2026_PHU_LUC_448:42"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Bạn được cộng thời gian đi đường theo khoản 6 Điều 113 **nếu** tổng số ngày đi đường (cả đi và về) vượt quá 02 ngày. Khi đó, từ ngày thứ 03 trở đi, thời gian đi đường được tính thêm vào thời gian nghỉ hằng năm và chỉ được áp dụng **một lần trong năm**. (Khoản 6 Điều 113 Bộ luật Lao động 2019)",
+      "judge_raw": "{\"A\":0,\"B\":0,\"C\":1,\"D\":1,\"E\":1,\"F\":0,\"G\":0,\"H\":0,\"I\":1,\"J\":0}",
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "BM25",
+      "route": "bm25",
+      "cold_ret_ms": 4.438,
+      "warm_ret_ms": 4.35,
+      "gen_ms": 2055.72,
+      "e2e_ms": 2060.16,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1495,
+      "completion_tokens": 184,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:67",
+        "BLLD:113",
+        "ND283_2026_PHU_LUC_448:26",
+        "ND145:66",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Bạn được cộng thời gian đi đường theo khoản 6 Điều 113 của Bộ luật Lao động khi nghỉ hằng năm nếu:\n\n- Bạn đi bằng phương tiện đường bộ, đường sắt, đường thủy và **số ngày đi đường cả đi và về** vượt quá **02 ngày**.  \n- Từ ngày thứ 03 trở đi, thời gian đi đường được tính thêm vào thời gian nghỉ hằng năm và chỉ được tính cho người lao động có thỏa thuận với người sử dụng lao động.  \n\nVì bạn nghỉ ph",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "Dense Retrieval",
+      "route": "dense",
+      "cold_ret_ms": 52.657,
+      "warm_ret_ms": 0.057,
+      "gen_ms": 655.24,
+      "e2e_ms": 707.9,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1495,
+      "completion_tokens": 50,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:19",
+        "BLLD:48",
+        "ND145:61",
+        "ND145:66",
+        "ND145:111"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "Hybrid Retrieval (RRF)",
+      "route": "hybrid_rrf",
+      "cold_ret_ms": 46.453,
+      "warm_ret_ms": 1.97,
+      "gen_ms": 1395.78,
+      "e2e_ms": 1442.23,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1506,
+      "completion_tokens": 149,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:113",
+        "ND145:65",
+        "ND145:67",
+        "ND145:7"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Có. Theo **Điều 113, khoản 6** của Bộ luật Lao động, khi người lao động nghỉ hằng năm đi bằng máy bay (đi đường bằng phương tiện đường bộ, đường sắt, đường thủy) và tổng thời gian đi đường (cả đi và về) vượt quá 2 ngày, thì từ ngày thứ 3 trở đi được tính thêm thời gian đi đường ngoài ngày nghỉ hằng năm. Do đó, thời gian đi đường của bạn sẽ được cộng vào thời gian nghỉ hằng năm.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "Hybrid + Rerank",
+      "route": "hybrid_rerank",
+      "cold_ret_ms": 41.472,
+      "warm_ret_ms": 2.118,
+      "gen_ms": 768.93,
+      "e2e_ms": 810.4,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1506,
+      "completion_tokens": 132,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:66",
+        "ND145:65",
+        "ND145:67",
+        "ND145:7"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Có. Theo khoản 6 Điều 113 Bộ luật Lao động, khi người lao động nghỉ hằng năm và đi bằng máy bay (đi đường bộ, đường sắt, đường thủy) với tổng số ngày đi đường cả đi và về trên 2 ngày, từ ngày thứ 3 trở đi được tính thêm thời gian đi đường ngoài ngày nghỉ hằng năm. Do đó, thời gian đi đường của bạn sẽ được cộng vào thời gian nghỉ hằng năm.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "LightRAG (Inspired)",
+      "route": "lightrag_inspired",
+      "cold_ret_ms": 45.44,
+      "warm_ret_ms": 1.276,
+      "gen_ms": 693.31,
+      "e2e_ms": 738.75,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1300,
+      "completion_tokens": 178,
+      "error": null,
+      "retrieved_keys_5": [
+        "LUAT41_2024_BHXH:57",
+        "BLLD:113",
+        "LUAT41_2024_BHXH:51",
+        "LUAT41_2024_BHXH:53",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Có.  \nTheo khoản 6 Điều 113 Bộ luật Lao động, khi nghỉ hằng năm mà người lao động đi bằng máy bay (đường bộ, đường sắt, đường thủy) và tổng số ngày đi đường cả đi và về vượt quá 2 ngày, thì từ ngày thứ 3 trở đi thời gian đi đường được tính thêm vào thời gian nghỉ hằng năm.  \n\nVì vậy, nếu bạn nghỉ phép đi xa bằng máy bay và tổng thời gian đi đường (đi + về) lớn hơn 2 ngày, thời gian đi đường từ ngà",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "MiniRAG (Inspired)",
+      "route": "minirag_inspired",
+      "cold_ret_ms": 39.226,
+      "warm_ret_ms": 0.28,
+      "gen_ms": 1111.42,
+      "e2e_ms": 1150.65,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1300,
+      "completion_tokens": 126,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:65",
+        "BLLD:113",
+        "LUAT41_2024_BHXH:57",
+        "LUAT41_2024_BHXH:51",
+        "LUAT41_2024_BHXH:53"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Bạn được cộng thời gian đi đường theo khoản 6 Điều 113 của Bộ luật Lao động. Điều này áp dụng khi bạn nghỉ hằng năm và đi bằng phương tiện đường bộ, đường sắt, đường thủy, nếu tổng số ngày đi đường (cả đi và về) vượt quá 2 ngày, thì từ ngày thứ 3 trở đi sẽ được tính thêm vào thời gian nghỉ hằng năm. (Điều 113, Khoản 6).",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "RAP-RAG (Inspired)",
+      "route": "raprag_inspired",
+      "cold_ret_ms": 69.235,
+      "warm_ret_ms": 0.316,
+      "gen_ms": 1001.55,
+      "e2e_ms": 1070.78,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1296,
+      "completion_tokens": 119,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:65",
+        "LUAT41_2024_BHXH:57",
+        "LUAT41_2024_BHXH:51",
+        "ND145:66"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Bạn được cộng thời gian đi đường theo khoản 6 Điều 113 **nếu** tổng số ngày đi đường (cả đi và về) vượt quá 02 ngày. Khi đó, từ ngày thứ 03 trở đi, thời gian đi đường sẽ được tính thêm vào thời gian nghỉ hằng năm. (Điều 113 Bộ luật Lao động 2019)",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "My_RAG (Original)",
+      "route": "fixed_hybrid_graph",
+      "cold_ret_ms": 48.092,
+      "warm_ret_ms": 3.25,
+      "gen_ms": 2279.19,
+      "e2e_ms": 2327.28,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1302,
+      "completion_tokens": 112,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:67",
+        "ND145:66",
+        "BLLD:114",
+        "ND145:113"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Bạn được cộng thời gian đi đường theo khoản 6 Điều 113 Bộ luật Lao động. Khi nghỉ phép đi xa bằng máy bay, nếu tổng số ngày đi đường (cả đi và về) vượt quá 2 ngày, từ ngày thứ 3 trở đi sẽ được tính thêm vào thời gian nghỉ hằng năm. (Khoản 6 Điều 113, BLLĐ 2019).",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "method": "My_RAG + Adaptive",
+      "route": "fast_single_hop_locator",
+      "cold_ret_ms": 4.082,
+      "warm_ret_ms": 2.41,
+      "gen_ms": 1135.85,
+      "e2e_ms": 1139.93,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1459,
+      "completion_tokens": 100,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:67",
+        "ND145:66",
+        "ND145:65",
+        "ND145:113"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Bạn được cộng thời gian đi đường theo khoản 6 Điều 113 Bộ luật Lao động nếu tổng thời gian đi đường (cả đi và về) vượt quá 02 ngày. Khi đó, từ ngày thứ 03 trở đi, thời gian đi đường sẽ được tính thêm vào thời gian nghỉ hằng năm. (Điều 113, Khoản 6).",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "NaiveRAG",
+      "route": "fixed_dense",
+      "cold_ret_ms": 56.778,
+      "warm_ret_ms": 0.151,
+      "gen_ms": 463.8,
+      "e2e_ms": 520.58,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1194,
+      "completion_tokens": 38,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:69",
+        "ND145:99",
+        "ND145:66",
+        "ND145:66",
+        "ND145:111"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": "{\"A\":0,\"B\":0,\"C\":0}",
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "BM25",
+      "route": "bm25",
+      "cold_ret_ms": 3.642,
+      "warm_ret_ms": 3.406,
+      "gen_ms": 1380.05,
+      "e2e_ms": 1383.69,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1335,
+      "completion_tokens": 272,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:67",
+        "ND145:66",
+        "BLLD:114",
+        "BLLD:113",
+        "ND145:41"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Điều 113 khoản 1 Bộ luật Lao động 2019 quy định rằng ngày nghỉ hằng năm của người lao động được chia thành **bốn nhóm**:  \n\n1. **Ngày nghỉ hằng năm** (được hưởng nguyên lương theo hợp đồng).  \n2. **Ngày nghỉ lễ** (được hưởng lương theo quy định của Bộ luật).  \n3. **Ngày nghỉ tết** (được hưởng lương theo quy định của Bộ luật).  \n4. **Ngày nghỉ việc riêng có hưởng lương** (được hưởng lương theo quy ",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "Dense Retrieval",
+      "route": "dense",
+      "cold_ret_ms": 40.613,
+      "warm_ret_ms": 0.118,
+      "gen_ms": 4629.62,
+      "e2e_ms": 4670.23,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1519,
+      "completion_tokens": 26,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "ND145:111",
+        "BLLD:113",
+        "BLLD:46",
+        "ND145:51"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "Hybrid Retrieval (RRF)",
+      "route": "hybrid_rrf",
+      "cold_ret_ms": 37.85,
+      "warm_ret_ms": 2.034,
+      "gen_ms": 1503.9,
+      "e2e_ms": 1541.75,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1339,
+      "completion_tokens": 26,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:113",
+        "BLLD:114",
+        "ND145:67",
+        "ND145:103"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "Hybrid + Rerank",
+      "route": "hybrid_rerank",
+      "cold_ret_ms": 35.3,
+      "warm_ret_ms": 2.423,
+      "gen_ms": 1503.9,
+      "e2e_ms": 1539.2,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1339,
+      "completion_tokens": 26,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:113",
+        "BLLD:114",
+        "ND145:67",
+        "ND145:103"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "LightRAG (Inspired)",
+      "route": "lightrag_inspired",
+      "cold_ret_ms": 43.325,
+      "warm_ret_ms": 1.479,
+      "gen_ms": 455.66,
+      "e2e_ms": 498.99,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1344,
+      "completion_tokens": 26,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:114",
+        "ND145:67",
+        "ND145:66",
+        "BLLD:113",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "MiniRAG (Inspired)",
+      "route": "minirag_inspired",
+      "cold_ret_ms": 38.662,
+      "warm_ret_ms": 0.29,
+      "gen_ms": 1460.42,
+      "e2e_ms": 1499.08,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1395,
+      "completion_tokens": 26,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:67",
+        "BLLD:114",
+        "ND145:66",
+        "BLLD:113",
+        "ND145:1"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "RAP-RAG (Inspired)",
+      "route": "raprag_inspired",
+      "cold_ret_ms": 38.89,
+      "warm_ret_ms": 0.31,
+      "gen_ms": 743.5,
+      "e2e_ms": 782.39,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1343,
+      "completion_tokens": 50,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:67",
+        "ND145:66",
+        "BLLD:113",
+        "BLLD:114",
+        "BLLD:48"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "My_RAG (Original)",
+      "route": "fixed_hybrid_graph",
+      "cold_ret_ms": 32.819,
+      "warm_ret_ms": 1.884,
+      "gen_ms": 1490.88,
+      "e2e_ms": 1523.7,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1295,
+      "completion_tokens": 201,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:66",
+        "ND145:67",
+        "BLLD:114",
+        "ND145:113"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "Điều 113 khoản 1 Bộ luật Lao động 2019 chia ngày nghỉ hằng năm thành hai nhóm:  \n1. **Nhóm ngày nghỉ hằng năm** – được hưởng nguyên lương theo hợp đồng lao động (định mức 12 ngày).  \n2. **Nhóm ngày nghỉ chưa được nghỉ** – nếu chưa hết số ngày nghỉ hằng năm, người lao động được người sử dụng lao động thanh toán tiền lương cho những ngày chưa nghỉ.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "method": "My_RAG + Adaptive",
+      "route": "fast_single_hop_locator",
+      "cold_ret_ms": 3.054,
+      "warm_ret_ms": 2.153,
+      "gen_ms": 1747.38,
+      "e2e_ms": 1750.43,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1295,
+      "completion_tokens": 26,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:67",
+        "ND145:66",
+        "ND145:113",
+        "BLLD:114"
+      ],
+      "gold_keys": [
+        "BLLD:113"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "NaiveRAG",
+      "route": "fixed_dense",
+      "cold_ret_ms": 50.544,
+      "warm_ret_ms": 0.183,
+      "gen_ms": 982.06,
+      "e2e_ms": 1032.6,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1318,
+      "completion_tokens": 34,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:65",
+        "LUAT41_2024_BHXH:89",
+        "LUAT41_2024_BHXH:23",
+        "LUAT41_2024_BHXH:101",
+        "LUAT41_2024_BHXH:99"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": "{\"A\":1,\"B\":1,\"C\":1,\"D\":1,\"E\":1,\"F\":1,\"G\":1,\"H\":1,\"I\":1,\"J\":0}",
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "BM25",
+      "route": "bm25",
+      "cold_ret_ms": 5.628,
+      "warm_ret_ms": 4.669,
+      "gen_ms": 1159.26,
+      "e2e_ms": 1164.89,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1387,
+      "completion_tokens": 129,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:114",
+        "BLLD:113",
+        "ND12_2022_PHU_LUC_199_200:29",
+        "LUAT41_2024_BHXH:31"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Bạn chưa đủ 5 năm thâm niên, vì vậy theo **Điều 114 Bộ luật Lao động** không được cộng thêm ngày nghỉ hằng năm.  \nTheo **Điều 113 Khoản 1** bạn được nghỉ 12 ngày làm việc (đối với công việc bình thường) khi làm việc đủ 12 tháng.  \nVì chưa đạt 5 năm, không có quyền nhận ngày nghỉ thâm niên thêm.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113",
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "Dense Retrieval",
+      "route": "dense",
+      "cold_ret_ms": 53.531,
+      "warm_ret_ms": 0.058,
+      "gen_ms": 2214.98,
+      "e2e_ms": 2268.51,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1334,
+      "completion_tokens": 92,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:114",
+        "VBHN15_2026_TRO_CAP_HUU_TRI:4",
+        "BLLD:18",
+        "BLLD:25",
+        "ND145:66"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Không. Theo Điều 114 Bộ luật Lao động, người lao động được tăng thêm 1 ngày nghỉ hằng năm khi đã làm việc đủ **5 năm**. Với 4 năm thâm niên, bạn chưa đủ điều kiện để được cộng ngày thâm niên.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "Hybrid Retrieval (RRF)",
+      "route": "hybrid_rrf",
+      "cold_ret_ms": 45.517,
+      "warm_ret_ms": 3.899,
+      "gen_ms": 10098.86,
+      "e2e_ms": 10144.38,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1392,
+      "completion_tokens": 110,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:114",
+        "ND145:66",
+        "BLLD:113",
+        "LUAT41_2024_BHXH:99",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Không. Theo Điều 114 Bộ luật Lao động, người lao động chỉ được cộng thêm 1 ngày nghỉ hằng năm khi đã làm việc đủ **5 năm** cho cùng một người sử dụng lao động. Với 4 năm thâm niên, bạn chưa đủ điều kiện để nhận ngày nghỉ thâm niên.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "Hybrid + Rerank",
+      "route": "hybrid_rerank",
+      "cold_ret_ms": 39.854,
+      "warm_ret_ms": 4.113,
+      "gen_ms": 1484.44,
+      "e2e_ms": 1524.29,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1392,
+      "completion_tokens": 126,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:113",
+        "BLLD:114",
+        "LUAT41_2024_BHXH:99",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Không. Theo Điều 114 Bộ luật Lao động, người lao động được cộng thêm 1 ngày nghỉ hằng năm **mỗi 5 năm làm việc** cho một người sử dụng lao động. Vì bạn chỉ có 4 năm thâm niên, chưa đủ 5 năm, nên không được cộng thêm ngày nghỉ.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "LightRAG (Inspired)",
+      "route": "lightrag_inspired",
+      "cold_ret_ms": 52.506,
+      "warm_ret_ms": 0.959,
+      "gen_ms": 1407.35,
+      "e2e_ms": 1459.86,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1292,
+      "completion_tokens": 102,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:114",
+        "ND145:60",
+        "BLLD:105",
+        "ND145:66",
+        "ND145:55"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Không. Theo Điều 114 Bộ luật Lao động, người lao động được cộng thêm 1 ngày nghỉ hằng năm khi đã làm việc đủ **5 năm** cho một người sử dụng lao động. Vì bạn chỉ có 4 năm thâm niên, bạn chưa đủ điều kiện để được cộng ngày thâm niên.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "MiniRAG (Inspired)",
+      "route": "minirag_inspired",
+      "cold_ret_ms": 44.38,
+      "warm_ret_ms": 0.243,
+      "gen_ms": 1069.34,
+      "e2e_ms": 1113.72,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1353,
+      "completion_tokens": 87,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:55",
+        "ND145:57",
+        "BLLD:114",
+        "ND145:66"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Bạn chưa đủ 5 năm thâm niên, vì vậy theo Điều 114 Bộ luật Lao động, số ngày nghỉ hằng năm của bạn vẫn là 12 ngày (đối với công việc bình thường) và không được cộng thêm ngày thâm niên.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 0.5,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "RAP-RAG (Inspired)",
+      "route": "raprag_inspired",
+      "cold_ret_ms": 43.178,
+      "warm_ret_ms": 0.714,
+      "gen_ms": 1110.27,
+      "e2e_ms": 1153.45,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1308,
+      "completion_tokens": 78,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:55",
+        "ND145:57",
+        "ND145:60",
+        "BLLD:105",
+        "BLLD:114"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Bạn chưa đủ 5 năm thâm niên, vì vậy không được cộng thêm ngày nghỉ hằng năm theo Điều 114 Bộ luật Lao động. Bạn chỉ được hưởng số ngày nghỉ hằng năm quy định trong khoản 1 Điều 113.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113",
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "My_RAG (Original)",
+      "route": "fixed_hybrid_graph",
+      "cold_ret_ms": 48.112,
+      "warm_ret_ms": 8.314,
+      "gen_ms": 1368.61,
+      "e2e_ms": 1416.72,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1392,
+      "completion_tokens": 103,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:114",
+        "BLLD:113",
+        "LUAT41_2024_BHXH:99",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Bạn chưa đủ 5 năm làm việc, vì vậy theo Điều 114 Bộ luật Lao động (ngày nghỉ hằng năm tăng thêm theo thâm niên) không được cộng thêm ngày nghỉ. Bạn chỉ được hưởng số ngày nghỉ hằng năm quy định tại khoản 1 Điều 113 (12 ngày cho công việc bình thường).",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113",
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "method": "My_RAG + Adaptive",
+      "route": "deep_multi_hop",
+      "cold_ret_ms": 142.487,
+      "warm_ret_ms": 7.033,
+      "gen_ms": 1132.08,
+      "e2e_ms": 1274.57,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1432,
+      "completion_tokens": 128,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:114",
+        "BLLD:113",
+        "LUAT41_2024_BHXH:99",
+        "LUAT41_2024_BHXH:43"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "Không, vì theo Điều 114 Bộ luật Lao động, người lao động chỉ được cộng thêm 1 ngày nghỉ hằng năm khi đã làm việc đủ 5 năm cho một người sử dụng lao động. Bạn chỉ có 4 năm thâm niên, nên số ngày nghỉ hằng năm vẫn là 12 ngày (đối với công việc bình thường) theo Điều 113 Khoản 1.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "113",
+        "114"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "NaiveRAG",
+      "route": "fixed_dense",
+      "cold_ret_ms": 51.31,
+      "warm_ret_ms": 0.181,
+      "gen_ms": 894.73,
+      "e2e_ms": 946.04,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1099,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:62",
+        "ND145:19",
+        "ND145:7",
+        "ND145:66",
+        "ND145:55"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": "{\"A\":0,\"B\":0}",
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "BM25",
+      "route": "bm25",
+      "cold_ret_ms": 5.478,
+      "warm_ret_ms": 4.773,
+      "gen_ms": 886.67,
+      "e2e_ms": 892.15,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1518,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:66",
+        "ND145:65",
+        "ND283_2026_PHU_LUC_448:26",
+        "ND12_2022_PHU_LUC_199_200:29"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "Dense Retrieval",
+      "route": "dense",
+      "cold_ret_ms": 56.936,
+      "warm_ret_ms": 0.058,
+      "gen_ms": 1351.76,
+      "e2e_ms": 1408.7,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1320,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "ND145:62",
+        "ND145:19",
+        "BLLD:25",
+        "BLLD:114"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "Hybrid Retrieval (RRF)",
+      "route": "hybrid_rrf",
+      "cold_ret_ms": 44.774,
+      "warm_ret_ms": 3.164,
+      "gen_ms": 974.4,
+      "e2e_ms": 1019.17,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1316,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:113",
+        "ND145:65",
+        "BLLD:114",
+        "BLLD:105"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "Hybrid + Rerank",
+      "route": "hybrid_rerank",
+      "cold_ret_ms": 54.253,
+      "warm_ret_ms": 2.557,
+      "gen_ms": 4653.85,
+      "e2e_ms": 4708.1,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1368,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:113",
+        "ND145:65",
+        "BLLD:114",
+        "BLLD:48"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "LightRAG (Inspired)",
+      "route": "lightrag_inspired",
+      "cold_ret_ms": 42.164,
+      "warm_ret_ms": 1.189,
+      "gen_ms": 758.47,
+      "e2e_ms": 800.63,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1449,
+      "completion_tokens": 101,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "LUAT41_2024_BHXH:57",
+        "ND145:65",
+        "LUAT41_2024_BHXH:53",
+        "ND145:66"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "MiniRAG (Inspired)",
+      "route": "minirag_inspired",
+      "cold_ret_ms": 44.611,
+      "warm_ret_ms": 0.291,
+      "gen_ms": 1771.0,
+      "e2e_ms": 1815.61,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1288,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "BLLD:113",
+        "ND145:66",
+        "BLLD:114",
+        "ND145:65",
+        "LUAT41_2024_BHXH:57"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "RAP-RAG (Inspired)",
+      "route": "raprag_inspired",
+      "cold_ret_ms": 97.646,
+      "warm_ret_ms": 0.764,
+      "gen_ms": 5962.84,
+      "e2e_ms": 6060.49,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1373,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:113",
+        "LUAT41_2024_BHXH:53",
+        "BLLD:114",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "My_RAG (Original)",
+      "route": "fixed_hybrid_graph",
+      "cold_ret_ms": 57.925,
+      "warm_ret_ms": 3.955,
+      "gen_ms": 2809.37,
+      "e2e_ms": 2867.3,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1378,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:114",
+        "BLLD:113",
+        "ND145:65",
+        "ND12_2022_PHU_LUC_199_200:29"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "method": "My_RAG + Adaptive",
+      "route": "deep_multi_hop",
+      "cold_ret_ms": 104.717,
+      "warm_ret_ms": 4.778,
+      "gen_ms": 1460.35,
+      "e2e_ms": 1565.07,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1367,
+      "completion_tokens": 24,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:66",
+        "BLLD:113",
+        "BLLD:114",
+        "ND145:67",
+        "ND145:65"
+      ],
+      "gold_keys": [
+        "BLLD:113",
+        "BLLD:114"
+      ],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "NaiveRAG",
+      "route": "fixed_dense",
+      "cold_ret_ms": 30.294,
+      "warm_ret_ms": 0.19,
+      "gen_ms": 566.87,
+      "e2e_ms": 597.16,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1308,
+      "completion_tokens": 29,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND12_2022_PHU_LUC_199_200:39",
+        "LUAT41_2024_BHXH:99",
+        "LUAT41_2024_BHXH:45",
+        "LUAT41_2024_BHXH:115",
+        "ND12_2022_PHU_LUC_199_200:39"
+      ],
+      "gold_keys": [],
+      "answer": "ABSTAIN",
+      "judge_raw": "{\"A\":1,\"B\":1}",
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "BM25",
+      "route": "bm25",
+      "cold_ret_ms": 2.03,
+      "warm_ret_ms": 1.506,
+      "gen_ms": 720.47,
+      "e2e_ms": 722.5,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1500,
+      "completion_tokens": 29,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:83",
+        "LUAT41_2024_BHXH:17",
+        "LUAT50_2024_CONG_DOAN:6",
+        "LUAT41_2024_BHXH:127",
+        "LUAT41_2024_BHXH:3"
+      ],
+      "gold_keys": [],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "Dense Retrieval",
+      "route": "dense",
+      "cold_ret_ms": 37.944,
+      "warm_ret_ms": 0.059,
+      "gen_ms": 3024.96,
+      "e2e_ms": 3062.9,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1430,
+      "completion_tokens": 35,
+      "error": null,
+      "retrieved_keys_5": [
+        "LUAT41_2024_BHXH:99",
+        "LUAT41_2024_BHXH:89",
+        "LUAT41_2024_BHXH:109",
+        "ND12_2022_PHU_LUC_199_200:39",
+        "LUAT41_2024_BHXH:7"
+      ],
+      "gold_keys": [],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "Hybrid Retrieval (RRF)",
+      "route": "hybrid_rrf",
+      "cold_ret_ms": 32.443,
+      "warm_ret_ms": 1.176,
+      "gen_ms": 1344.45,
+      "e2e_ms": 1376.89,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1555,
+      "completion_tokens": 30,
+      "error": null,
+      "retrieved_keys_5": [
+        "LUAT41_2024_BHXH:99",
+        "ND145:83",
+        "LUAT41_2024_BHXH:17",
+        "LUAT41_2024_BHXH:89",
+        "LUAT50_2024_CONG_DOAN:6"
+      ],
+      "gold_keys": [],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "Hybrid + Rerank",
+      "route": "hybrid_rerank",
+      "cold_ret_ms": 36.408,
+      "warm_ret_ms": 1.243,
+      "gen_ms": 1807.98,
+      "e2e_ms": 1844.39,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1569,
+      "completion_tokens": 29,
+      "error": null,
+      "retrieved_keys_5": [
+        "LUAT41_2024_BHXH:99",
+        "LUAT50_2024_CONG_DOAN:6",
+        "LUAT41_2024_BHXH:3",
+        "ND12_2022_PHU_LUC_199_200:7",
+        "ND145:83"
+      ],
+      "gold_keys": [],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "LightRAG (Inspired)",
+      "route": "lightrag_inspired",
+      "cold_ret_ms": 28.395,
+      "warm_ret_ms": 0.798,
+      "gen_ms": 353.52,
+      "e2e_ms": 381.91,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1571,
+      "completion_tokens": 18,
+      "error": null,
+      "retrieved_keys_5": [
+        "LUAT41_2024_BHXH:35",
+        "ND145:19",
+        "ND12_2022_PHU_LUC_199_200:39",
+        "ND145:15",
+        "ND283_2026_PHU_LUC_448:46"
+      ],
+      "gold_keys": [],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "MiniRAG (Inspired)",
+      "route": "minirag_inspired",
+      "cold_ret_ms": 28.821,
+      "warm_ret_ms": 0.231,
+      "gen_ms": 844.66,
+      "e2e_ms": 873.48,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1489,
+      "completion_tokens": 29,
+      "error": null,
+      "retrieved_keys_5": [
+        "LUAT41_2024_BHXH:35",
+        "BLLD:30",
+        "LUAT50_2024_CONG_DOAN:6",
+        "ND145:19",
+        "ND145:15"
+      ],
+      "gold_keys": [],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "RAP-RAG (Inspired)",
+      "route": "raprag_inspired",
+      "cold_ret_ms": 49.172,
+      "warm_ret_ms": 0.246,
+      "gen_ms": 761.44,
+      "e2e_ms": 810.61,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1571,
+      "completion_tokens": 18,
+      "error": null,
+      "retrieved_keys_5": [
+        "LUAT50_2024_CONG_DOAN:6",
+        "LUAT41_2024_BHXH:35",
+        "ND145:19",
+        "VBHN15_2026_TRO_CAP_HUU_TRI:6",
+        "ND12_2022_PHU_LUC_199_200:39"
+      ],
+      "gold_keys": [],
+      "answer": "ABSTAIN",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "My_RAG (Original)",
+      "route": "early_abstain",
+      "cold_ret_ms": 0.025,
+      "warm_ret_ms": 0.023,
+      "gen_ms": 0.0,
+      "e2e_ms": 0.03,
+      "early_abstained": true,
+      "llm_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "error": null,
+      "retrieved_keys_5": [],
+      "gold_keys": [],
+      "answer": "ABSTAIN: Không đủ căn cứ pháp lý trong phạm vi tài liệu.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "method": "My_RAG + Adaptive",
+      "route": "early_abstain",
+      "cold_ret_ms": 0.029,
+      "warm_ret_ms": 0.019,
+      "gen_ms": 0.0,
+      "e2e_ms": 0.03,
+      "early_abstained": true,
+      "llm_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "error": null,
+      "retrieved_keys_5": [],
+      "gold_keys": [],
+      "answer": "ABSTAIN: Không đủ căn cứ pháp lý trong phạm vi tài liệu.",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": true,
+      "accurate": 1,
+      "judge_score": 1,
+      "false_refusal": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 1.0,
+      "f1": 1.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "NaiveRAG",
+      "route": "fixed_dense",
+      "cold_ret_ms": 45.833,
+      "warm_ret_ms": 0.195,
+      "gen_ms": 1292.4,
+      "e2e_ms": 1338.23,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1253,
+      "completion_tokens": 380,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:53",
+        "ND145:57",
+        "ND145:55",
+        "ND145:57"
+      ],
+      "gold_keys": [],
+      "answer": "**Cách tính tiền lương làm thêm giờ ban đêm (điều 98 Bộ luật Lao động 2019 – quy định chi tiết 28‑12‑2020)**  \n\n1. **Người lao động được trả lương theo thời gian**  \n   \\[\n   \\text{Tiền lương làm thêm giờ ban đêm}= \n   \\underbrace{\\text{Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường}\\times \\text{Mức ít nhất 150 % hoặc 200 % hoặc 300 %}}_{\\text{điều 98(3)(a)}}\\\\\n   +\\u",
+      "judge_raw": "{\"A\":0,\"B\":0,\"C\":0,\"D\":0,\"E\":0,\"F\":0,\"G\":0,\"H\":0,\"I\":0}",
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "98"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "BM25",
+      "route": "bm25",
+      "cold_ret_ms": 3.989,
+      "warm_ret_ms": 2.317,
+      "gen_ms": 1067.86,
+      "e2e_ms": 1071.85,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1530,
+      "completion_tokens": 380,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND12_2022_PHU_LUC_199_200:29",
+        "BLLD:108",
+        "ND145:55",
+        "ND283_2026_PHU_LUC_448:26"
+      ],
+      "gold_keys": [],
+      "answer": "**Cách tính tiền lương làm thêm giờ ban đêm (điều 57, Quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động)**  \n\n1. **Xác định tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường**  \n   - Nếu người lao động được trả lương theo thời gian:  \n     \\[\n     \\text{Tiền lương giờ thực trả} = \\frac{\\text{Lương thực trả trong tháng (hoặc tuần, ngày)}}{\\text{Số g",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "57"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "Dense Retrieval",
+      "route": "dense",
+      "cold_ret_ms": 38.558,
+      "warm_ret_ms": 0.058,
+      "gen_ms": 1585.42,
+      "e2e_ms": 1623.98,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1465,
+      "completion_tokens": 380,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:55",
+        "BLLD:108",
+        "BLLD:107",
+        "ND145:60"
+      ],
+      "gold_keys": [],
+      "answer": "Tiền lương làm thêm giờ ban đêm được tính theo công thức quy định tại **Điều 57** của **Quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động** (ND‑145/57):\n\n\\[\n\\text{Tiền lương làm thêm giờ ban đêm}= \\text{Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường}\\times \\text{Mức ít nhất 150 % hoặc 200 % hoặc 300 %}\n\\]\n\\[\n+\\,\\text{Tiền lương giờ thực trả của ",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "57"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "Hybrid Retrieval (RRF)",
+      "route": "hybrid_rrf",
+      "cold_ret_ms": 32.661,
+      "warm_ret_ms": 1.964,
+      "gen_ms": 1387.15,
+      "e2e_ms": 1419.81,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1480,
+      "completion_tokens": 380,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:55",
+        "BLLD:108",
+        "BLLD:107",
+        "ND145:62"
+      ],
+      "gold_keys": [],
+      "answer": "Tiền lương làm thêm giờ ban đêm được tính theo công thức quy định tại **Điều 57** của **Quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động** (ND145:57):\n\n\\[\n\\text{Tiền lương làm thêm giờ ban đêm}\n= \\underbrace{\\text{Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường}\\times \\text{Mức ít nhất 150 % hoặc 200 % hoặc 300 %}}_{\\text{điều kiện làm thêm giờ ",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "57"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "Hybrid + Rerank",
+      "route": "hybrid_rerank",
+      "cold_ret_ms": 33.319,
+      "warm_ret_ms": 1.84,
+      "gen_ms": 1472.24,
+      "e2e_ms": 1505.56,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1487,
+      "completion_tokens": 380,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:55",
+        "BLLD:108",
+        "BLLD:107",
+        "ND283_2026_PHU_LUC_448:24"
+      ],
+      "gold_keys": [],
+      "answer": "Tiền lương làm thêm giờ ban đêm được tính theo công thức quy định tại **Điều 57** của **Quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động** (ND145:57):\n\n\\[\n\\text{Tiền lương làm thêm giờ ban đêm}\n= \\underbrace{\\text{Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường}\\times \\text{Mức ít nhất 150 % hoặc 200 % hoặc 300 %}}_{\\text{điều kiện 1}}\n+ \\underb",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "57"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "LightRAG (Inspired)",
+      "route": "lightrag_inspired",
+      "cold_ret_ms": 32.456,
+      "warm_ret_ms": 0.764,
+      "gen_ms": 1249.04,
+      "e2e_ms": 1281.5,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1202,
+      "completion_tokens": 230,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:55",
+        "BLLD:108",
+        "BLLD:40",
+        "BLLD:26"
+      ],
+      "gold_keys": [],
+      "answer": "Tiền lương làm thêm giờ ban đêm được tính theo công thức:  \n\n**Tiền lương làm thêm giờ ban đêm = Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường × Mức ít nhất 150% hoặc 200% hoặc 300% + Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường × Mức ít nhất 30% + 20% × Tiền lương giờ vào ban ngày của ngày làm việc bình thường hoặc của ngày nghỉ hằng ",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": []
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "MiniRAG (Inspired)",
+      "route": "minirag_inspired",
+      "cold_ret_ms": 33.303,
+      "warm_ret_ms": 0.302,
+      "gen_ms": 887.27,
+      "e2e_ms": 920.57,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1477,
+      "completion_tokens": 380,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:55",
+        "BLLD:108",
+        "BLLD:107",
+        "ND145:67"
+      ],
+      "gold_keys": [],
+      "answer": "**Cách tính tiền lương làm thêm giờ ban đêm (đúng theo văn bản đã cung cấp)**  \n\n1. **Công thức** (Điều 57, ND145:57):  \n   \\[\n   \\text{Tiền lương làm thêm giờ ban đêm} =\n   \\underbrace{\\text{Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường}\\times \\text{Mức ít nhất 150 % hoặc 200 % hoặc 300 %}}_{\\text{điều kiện 1}}\n   +\\underbrace{\\text{Tiền lương giờ thực trả của công ",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "57"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "RAP-RAG (Inspired)",
+      "route": "raprag_inspired",
+      "cold_ret_ms": 31.363,
+      "warm_ret_ms": 0.416,
+      "gen_ms": 686.21,
+      "e2e_ms": 717.57,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1382,
+      "completion_tokens": 281,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:55",
+        "BLLD:108",
+        "ND145:67",
+        "BLLD:40"
+      ],
+      "gold_keys": [],
+      "answer": "**Cách tính tiền lương làm thêm giờ ban đêm (điều 57 ND145:57):**\n\n1. **Tiền lương làm thêm giờ ban đêm =**  \n   - **Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường × Mức ít nhất 150 % hoặc 200 % hoặc 300 %**  \n   - **+ Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường × Mức ít nhất 30 %**  \n   - **+ 20 % × Tiền lương giờ vào ban ngày của ngà",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "57"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "My_RAG (Original)",
+      "route": "fixed_hybrid_graph",
+      "cold_ret_ms": 41.764,
+      "warm_ret_ms": 2.648,
+      "gen_ms": 2557.4,
+      "e2e_ms": 2599.16,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1426,
+      "completion_tokens": 341,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:55",
+        "BLLD:108",
+        "ND145:105",
+        "ND12_2022_PHU_LUC_199_200:29"
+      ],
+      "gold_keys": [],
+      "answer": "Tiền lương làm thêm giờ ban đêm được tính theo công thức trong Điều 57 của Quy định chi tiết và hướng dẫn thi hành Bộ luật Lao động:  \n\n1. **Tiền lương làm thêm giờ ban đêm** =  \n   - Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường × **mức ít nhất 150 % hoặc 200 % hoặc 300 %**  \n   - + Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường × **mức",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "57"
+      ]
+    },
+    {
+      "dataset": "ReguLens-VN",
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "method": "My_RAG + Adaptive",
+      "route": "balanced_hybrid",
+      "cold_ret_ms": 42.065,
+      "warm_ret_ms": 1.735,
+      "gen_ms": 3347.28,
+      "e2e_ms": 3389.35,
+      "early_abstained": false,
+      "llm_calls": 1,
+      "prompt_tokens": 1504,
+      "completion_tokens": 380,
+      "error": null,
+      "retrieved_keys_5": [
+        "ND145:57",
+        "ND145:55",
+        "BLLD:108",
+        "ND12_2022_PHU_LUC_199_200:29",
+        "BLLD:107"
+      ],
+      "gold_keys": [],
+      "answer": "Tiền lương làm thêm giờ ban đêm được tính theo công thức quy định tại **Điều 57** của **Quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Lao động** (ND145:57):\n\n\\[\n\\text{Tiền lương làm thêm giờ ban đêm}\n= \\underbrace{\\text{Tiền lương giờ thực trả của công việc đang làm vào ngày làm việc bình thường}\\times \\text{Mức ít nhất 150 % hoặc 200 % hoặc 300 %}}_{\\text{điều kiện làm thêm giờ ",
+      "judge_raw": null,
+      "valid": true,
+      "api_error": 0,
+      "abstained": false,
+      "accurate": 0,
+      "judge_score": 0,
+      "false_refusal": 0,
+      "faithful": 0,
+      "hallucinated": 1,
+      "citation_precision": null,
+      "citation_recall": null,
+      "em": 0.0,
+      "f1": 0.0,
+      "cited_articles": [
+        "57"
+      ]
+    }
+  ]
+}

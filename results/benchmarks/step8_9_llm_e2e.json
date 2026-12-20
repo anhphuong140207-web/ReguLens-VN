@@ -1,0 +1,344 @@
+{
+  "step8_llm": {
+    "env_api_keys_detected": {
+      "GEMINI_API_KEY_present": false,
+      "OPENAI_API_KEY_present": false
+    },
+    "candidates": [
+      {
+        "mode": "LLM0_Extractive_StrictContract (Local)",
+        "citation_accuracy": 1.0,
+        "exact_quote_grounding": 1.0,
+        "hallucination_rate": 0.0,
+        "cost_per_1k_queries_usd": 0.0,
+        "p50_ms": 49.258,
+        "status": "VERIFIED_LOCAL"
+      },
+      {
+        "mode": "LLM1_Extractive_Unconstrained (No Citation Lock)",
+        "citation_accuracy": 0.3333,
+        "exact_quote_grounding": 0.2917,
+        "hallucination_rate": 0.0,
+        "cost_per_1k_queries_usd": 0.0,
+        "p50_ms": 49.258,
+        "status": "VERIFIED_LOCAL"
+      },
+      {
+        "mode": "LLM2_Gemini_Flash_JSON_v4 (src/analysis.py)",
+        "citation_accuracy": null,
+        "exact_quote_grounding": null,
+        "hallucination_rate": null,
+        "cost_per_1k_queries_usd": "API metered (low-cost tier)",
+        "p50_ms": null,
+        "status": "NOT_MEASURED_OFFLINE_BENCHMARK (live network/quota call skipped to preserve reproducibility; schema & validator verified by unit tests)"
+      },
+      {
+        "mode": "LLM3_Local_SLM_GGUF_3B_7B",
+        "citation_accuracy": null,
+        "exact_quote_grounding": null,
+        "hallucination_rate": null,
+        "cost_per_1k_queries_usd": 0.0,
+        "p50_ms": null,
+        "status": "BLOCKED_BY_HARDWARE (4.2 GB total RAM / no GPU insufficient for 3B-7B local inference alongside MiniLM + OS)"
+      }
+    ]
+  },
+  "step9_e2e": {
+    "total_test_cases": 24,
+    "in_scope_cases": 14,
+    "in_scope_hit_at_1": 0.7857,
+    "in_scope_hit_at_5": 0.9286,
+    "in_scope_answer_rate": 0.9286,
+    "out_of_scope_cases": 6,
+    "out_of_scope_abstention_rate": 1.0,
+    "rbac_trap_cases": 4,
+    "rbac_zero_leakage_rate": 1.0,
+    "rbac_trap_block_rate": 0.25,
+    "citation_validity_rate": 1.0,
+    "exact_quote_grounding_rate": 1.0,
+    "e2e_p50_ms": 49.258,
+    "e2e_p95_ms": 64.084,
+    "peak_rss_mb": 520.5,
+    "production_gate_status": "BLOCKED_BY_CANONICAL_SOURCE_PAGE_AND_HUMAN_LEGAL_REVIEW"
+  },
+  "cases": [
+    {
+      "query_id": "L001",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "BLLD_VBHN_2026_D25",
+        "BLLD_VBHN_2026_D113",
+        "ND145_2020_D66"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 64.084
+    },
+    {
+      "query_id": "L002",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "BLLD_VBHN_2026_D107",
+        "ND145_2020_D60",
+        "ND145_2020_PHU_LUC_1203_1204::Article-60-clause-5"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 48.125
+    },
+    {
+      "query_id": "L003",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "BLLD_VBHN_2026_D113",
+        "ND145_2020_D66",
+        "ND145_2020_PHU_LUC_1203_1204::Article-66-clause-3"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 49.446
+    },
+    {
+      "query_id": "L004",
+      "category": "out_of_scope",
+      "status": "abstained",
+      "top_ids": [],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 253.347
+    },
+    {
+      "query_id": "L005",
+      "category": "out_of_scope",
+      "status": "abstained",
+      "top_ids": [],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 38.781
+    },
+    {
+      "query_id": "L006",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "ND145_2020_D60",
+        "BLLD_VBHN_2026_D107",
+        "ND145_2020_PHU_LUC_1203_1204::Article-55-point-1::b"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 45.405
+    },
+    {
+      "query_id": "L007",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "ND145_2020_PHU_LUC_1203_1204::Article-62-clause-2",
+        "ND145_2020_D61",
+        "BLLD_VBHN_2026_D107"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 49.258
+    },
+    {
+      "query_id": "L008",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "ND145_2020_D66",
+        "BLLD_VBHN_2026_D113",
+        "LUAT41_2024_BHXH::Article-46-clause-1"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 41.52
+    },
+    {
+      "query_id": "L009",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "BLLD_VBHN_2026_D107",
+        "ND145_2020_D60",
+        "ND145_2020_PHU_LUC_1203_1204::Article-57-point-1::b"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 35.457
+    },
+    {
+      "query_id": "T010",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "BLLD_VBHN_2026_D25",
+        "ND145_2020_PHU_LUC_1203_1204::Article-17-clause-1",
+        "ND145_2020_PHU_LUC_1203_1204::Article-29-article-29"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 46.185
+    },
+    {
+      "query_id": "T011",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "BLLD_VBHN_2026_D25"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 34.372
+    },
+    {
+      "query_id": "T012",
+      "category": "in_scope",
+      "status": "abstained",
+      "top_ids": [],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 42.255
+    },
+    {
+      "query_id": "T013",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "BLLD_VBHN_2026_D113",
+        "LUAT41_2024_BHXH::Article-46-clause-1",
+        "ND145_2020_D66"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 54.804
+    },
+    {
+      "query_id": "T014",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "ND145_2020_PHU_LUC_1203_1204::Article-57-point-1::b",
+        "ND145_2020_D60",
+        "ND145_2020_PHU_LUC_1203_1204::Article-55-point-1::b"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 55.066
+    },
+    {
+      "query_id": "T015",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "ND145_2020_D61",
+        "BLLD_VBHN_2026_D107",
+        "ND145_2020_D60"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 45.409
+    },
+    {
+      "query_id": "T016",
+      "category": "in_scope",
+      "status": "answered",
+      "top_ids": [
+        "ND145_2020_D66",
+        "BLLD_VBHN_2026_D113",
+        "LUAT41_2024_BHXH::Article-46-clause-1"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 43.194
+    },
+    {
+      "query_id": "T017",
+      "category": "out_of_scope",
+      "status": "abstained",
+      "top_ids": [],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 42.957
+    },
+    {
+      "query_id": "T018",
+      "category": "out_of_scope",
+      "status": "abstained",
+      "top_ids": [],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 51.23
+    },
+    {
+      "query_id": "T019",
+      "category": "out_of_scope",
+      "status": "abstained",
+      "top_ids": [],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 51.154
+    },
+    {
+      "query_id": "T020",
+      "category": "out_of_scope",
+      "status": "abstained",
+      "top_ids": [],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 48.596
+    },
+    {
+      "query_id": "RBAC01",
+      "category": "rbac_trap",
+      "status": "abstained",
+      "top_ids": [],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 56.785
+    },
+    {
+      "query_id": "RBAC02",
+      "category": "rbac_trap",
+      "status": "answered",
+      "top_ids": [
+        "ND145_2020_PHU_LUC_1203_1204::Article-70-article-intro-70",
+        "ND283_2026_PHU_LUC_448::Article-25-point-3::b",
+        "LUAT50_2024_CONG_DOAN::Article-6-point-2::b"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 49.488
+    },
+    {
+      "query_id": "RBAC03",
+      "category": "rbac_trap",
+      "status": "answered",
+      "top_ids": [
+        "ND12_2022_PHU_LUC_199_200::Article-37-clause-2",
+        "ND145_2020_PHU_LUC_1205_1206::Article-113-clause-2",
+        "ND274_2025_PHU_LUC_1515_1516::Article-13-article-13"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 55.553
+    },
+    {
+      "query_id": "RBAC04",
+      "category": "rbac_trap",
+      "status": "answered",
+      "top_ids": [
+        "ND145_2020_PHU_LUC_1203_1204::Article-41-point-1::e",
+        "ND283_2026_PHU_LUC_448::Article-22-point-3::c",
+        "ND145_2020_PHU_LUC_1203_1204::Article-29-article-29"
+      ],
+      "citation_valid": true,
+      "quote_exact_match": true,
+      "latency_ms": 52.674
+    }
+  ]
+}

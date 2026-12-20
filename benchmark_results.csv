@@ -1,0 +1,5 @@
+method,in_scope_units,evidence_recall_at_5_pct,retrieval_ms_mean,retrieval_ms_median,retrieval_ms_p95,scope_gate_enabled,query_decomposition_enabled,embed_model,llm_model,top_k,temperature,peak_rss_mb
+bm25,15,87.78,4.71,3.38,11.5,False,False,numpy-tfidf-svd-192,qwen/qwen3.8-27b,5,0,195.3
+dense,15,100.0,5.12,4.61,9.2,False,False,numpy-tfidf-svd-192,qwen/qwen3.8-27b,5,0,195.3
+hybrid,15,96.67,3.71,3.31,7.61,False,False,numpy-tfidf-svd-192,qwen/qwen3.8-27b,5,0,195.3
+adaptive,15,100.0,6.99,5.08,16.6,True,True,numpy-tfidf-svd-192,qwen/qwen3.8-27b,5,0,195.3

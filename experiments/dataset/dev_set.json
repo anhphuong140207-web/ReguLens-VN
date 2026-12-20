@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0",
+  "dataset_name": "ReguLens-VN-120",
+  "source_dir": "Datasat_in_my_RAG",
+  "approval_status": "PENDING_USER_APPROVAL",
+  "indexing_policy": "NEVER_INDEX_GOLDEN_QA_OR_REFERENCE_ANSWERS",
+  "source_sha256": {
+    "Datasat_in_my_RAG/ReguLens_all_120_questions.txt": "514715ee0402bf06ebd0af42b0fdbf8ef1f3a5f27e86622a77ca8b72fe7dde8f",
+    "Datasat_in_my_RAG/ReguLens_dev_questions.txt": "87d7771b9366931db8fb3c02bf01c2be8b6dc5ab12813bfc7d15e69c0a28b441",
+    "Datasat_in_my_RAG/ReguLens_test_questions.txt": "6b03242a67000bebde902cf6b338d8900c00668b12cd2c7c59a4ead745360cca",
+    "Datasat_in_my_RAG/ReguLens_expected_evidence.txt": "b44b4009a9a47297f67000886d807d3c59aa4b35be2fcee97e459991831d1201"
+  },
+  "total": 30,
+  "dev_count": 30,
+  "test_count": 90,
+  "items": [
+    {
+      "qid": "DEV_C1_001",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 24 khoản 1 Bộ luật Lao động 2019 quy định hình thức thỏa thuận thử việc thế nào?",
+      "gold_provisions_draft": [
+        "24.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:24"
+      ],
+      "expected_rubric_draft": "Nêu hình thức thỏa thuận theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "DEV_C1_002",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 2 Điều 24 quy định gì về hợp đồng dưới một tháng?",
+      "gold_provisions_draft": [
+        "24.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:24"
+      ],
+      "expected_rubric_draft": "Nêu trường hợp không thử việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 19
+    },
+    {
+      "qid": "DEV_C1_003",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 26 quy định tiền lương thử việc thế nào?",
+      "gold_provisions_draft": [
+        "26"
+      ],
+      "gold_articles_draft": [
+        "BLLD:26"
+      ],
+      "expected_rubric_draft": "Nêu quy tắc tiền lương thử việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 14
+    },
+    {
+      "qid": "DEV_C1_004",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 27 khoản 1 quy định gì khi kết thúc thử việc?",
+      "gold_provisions_draft": [
+        "27.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:27"
+      ],
+      "expected_rubric_draft": "Nêu nghĩa vụ thông báo kết quả và xử lý hợp đồng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 17
+    },
+    {
+      "qid": "DEV_C1_005",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 27 khoản 2 quy định quyền hủy bỏ thỏa thuận thử việc thế nào?",
+      "gold_provisions_draft": [
+        "27.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:27"
+      ],
+      "expected_rubric_draft": "Nêu quyền hủy bỏ theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "DEV_C1_006",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều 105 khoản 1 quy định thời giờ làm việc bình thường thế nào?",
+      "gold_provisions_draft": [
+        "105.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:105"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "DEV_C1_007",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 2 Điều 105 quy định gì về tổ chức thời giờ theo tuần?",
+      "gold_provisions_draft": [
+        "105.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:105"
+      ],
+      "expected_rubric_draft": "Nêu giới hạn theo tuần và ngày.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "DEV_C1_008",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 4 Điều 105 quy định trách nhiệm gì về thời gian tiếp xúc yếu tố nguy hiểm?",
+      "gold_provisions_draft": [
+        "105.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:105"
+      ],
+      "expected_rubric_draft": "Nêu trách nhiệm theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 26
+    },
+    {
+      "qid": "DEV_C1_009",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 3 Điều 113 quy định thanh toán ngày nghỉ chưa sử dụng trong trường hợp nào?",
+      "gold_provisions_draft": [
+        "113.3"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu điều kiện thôi việc hoặc mất việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "DEV_C1_010",
+      "split": "dev",
+      "category": "C1",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Khoản 5 Điều 113 quy định gì về tạm ứng tiền lương khi nghỉ phép?",
+      "gold_provisions_draft": [
+        "113.5"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu quyền tạm ứng theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 22
+    },
+    {
+      "qid": "DEV_C2_001",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi được tuyển làm trong 20 ngày, công ty yêu cầu thử việc trước. Cần kiểm tra quy định nào?",
+      "gold_provisions_draft": [
+        "24.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:24"
+      ],
+      "expected_rubric_draft": "Đối chiếu thời hạn hợp đồng với quy định không thử việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 29
+    },
+    {
+      "qid": "DEV_C2_002",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Hai bên muốn ghi nội dung làm thử ngay trong hợp đồng lao động, có căn cứ nào?",
+      "gold_provisions_draft": [
+        "24.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:24"
+      ],
+      "expected_rubric_draft": "Nêu hình thức thỏa thuận.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 26
+    },
+    {
+      "qid": "DEV_C2_003",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Lương làm thử được trả bằng 70% mức lương công việc, cần rà soát điều gì?",
+      "gold_provisions_draft": [
+        "26"
+      ],
+      "gold_articles_draft": [
+        "BLLD:26"
+      ],
+      "expected_rubric_draft": "Cảnh báo mức lương thấp hơn ngưỡng theo nguồn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 23
+    },
+    {
+      "qid": "DEV_C2_004",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Hết giai đoạn làm thử mà công ty không thông báo kết quả, cần xem quy định nào?",
+      "gold_provisions_draft": [
+        "27.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:27"
+      ],
+      "expected_rubric_draft": "Nêu nghĩa vụ thông báo.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 26
+    },
+    {
+      "qid": "DEV_C2_005",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Trong thời gian thử việc tôi muốn dừng làm ngay, cần xem quyền nào?",
+      "gold_provisions_draft": [
+        "27.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:27"
+      ],
+      "expected_rubric_draft": "Nêu quy định hủy bỏ trong thời gian thử việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "DEV_C2_006",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty bố trí 9 giờ mỗi ngày theo chế độ làm việc theo ngày, cần kiểm tra gì?",
+      "gold_provisions_draft": [
+        "105.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:105"
+      ],
+      "expected_rubric_draft": "Đối chiếu giới hạn ngày.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 28
+    },
+    {
+      "qid": "DEV_C2_007",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty tổ chức lịch theo tuần, một ngày làm 10 giờ, cần thêm dữ kiện nào?",
+      "gold_provisions_draft": [
+        "105.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:105"
+      ],
+      "expected_rubric_draft": "Kiểm tra tổng giờ tuần và chế độ áp dụng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "DEV_C2_008",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi nghỉ việc nhưng còn ngày phép chưa dùng, cần tìm căn cứ nào?",
+      "gold_provisions_draft": [
+        "113.3"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu điều kiện thanh toán.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "DEV_C2_009",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi mất việc và vẫn còn phép năm, quyền lợi nào cần đối chiếu?",
+      "gold_provisions_draft": [
+        "113.3"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu quy định thanh toán.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "DEV_C2_010",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Tôi nghỉ phép trước kỳ trả lương, có thể yêu cầu ứng lương không?",
+      "gold_provisions_draft": [
+        "113.5"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Nêu quy định tạm ứng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "DEV_C2_011",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công việc có tiếp xúc yếu tố có hại, thời gian tiếp xúc cần được kiểm soát theo căn cứ nào?",
+      "gold_provisions_draft": [
+        "105.4"
+      ],
+      "gold_articles_draft": [
+        "BLLD:105"
+      ],
+      "expected_rubric_draft": "Nêu nghĩa vụ bảo đảm giới hạn tiếp xúc theo quy chuẩn.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 30
+    },
+    {
+      "qid": "DEV_C2_012",
+      "split": "dev",
+      "category": "C2",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Công ty chưa thông báo kết quả thử việc và muốn tiếp tục giữ tôi ở trạng thái thử việc, cần xem những nghĩa vụ nào?",
+      "gold_provisions_draft": [
+        "27.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:27"
+      ],
+      "expected_rubric_draft": "Nêu nghĩa vụ khi kết thúc thử việc, không tự suy diễn hợp đồng.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 38
+    },
+    {
+      "qid": "DEV_C3_001",
+      "split": "dev",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Hợp đồng 20 ngày được gọi là hợp đồng thời vụ, có thể thử việc không?",
+      "gold_provisions_draft": [
+        "24.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:24"
+      ],
+      "expected_rubric_draft": "Dựa vào thời hạn hợp đồng, không dựa vào tên gọi.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 23
+    },
+    {
+      "qid": "DEV_C3_002",
+      "split": "dev",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Lương thử việc thấp hơn lương chính thức nhưng có phụ cấp; chưa rõ mức lương công việc, có kết luận được không?",
+      "gold_provisions_draft": [
+        "26"
+      ],
+      "gold_articles_draft": [
+        "BLLD:26"
+      ],
+      "expected_rubric_draft": "Hỏi rõ mức lương công việc và tiền lương thử việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 33
+    },
+    {
+      "qid": "DEV_C3_003",
+      "split": "dev",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Làm 9 giờ một ngày nhưng không rõ công ty áp dụng chế độ theo ngày hay tuần, có thể kết luận vi phạm chưa?",
+      "gold_provisions_draft": [
+        "105.1",
+        "105.2"
+      ],
+      "gold_articles_draft": [
+        "BLLD:105"
+      ],
+      "expected_rubric_draft": "Yêu cầu xác định chế độ và tổng giờ tuần.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 36
+    },
+    {
+      "qid": "DEV_C3_004",
+      "split": "dev",
+      "category": "C3",
+      "question_type": "single_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Còn phép năm nhưng vẫn đang làm việc, có mặc nhiên được thanh toán tiền phép không?",
+      "gold_provisions_draft": [
+        "113.3"
+      ],
+      "gold_articles_draft": [
+        "BLLD:113"
+      ],
+      "expected_rubric_draft": "Không đánh đồng đang làm việc với thôi việc hoặc mất việc.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 25
+    },
+    {
+      "qid": "DEV_C3_005",
+      "split": "dev",
+      "category": "C3",
+      "question_type": "multi_hop",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": true,
+      "is_temporal_or_conflicting": false,
+      "question": "Đã hết thử việc nhưng chưa rõ thỏa thuận ban đầu nằm trong hợp đồng lao động hay hợp đồng thử việc riêng, cần làm gì?",
+      "gold_provisions_draft": [
+        "24.1",
+        "27.1"
+      ],
+      "gold_articles_draft": [
+        "BLLD:24",
+        "BLLD:27"
+      ],
+      "expected_rubric_draft": "Phân biệt hình thức và yêu cầu bổ sung thông tin.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 38
+    },
+    {
+      "qid": "DEV_C4_001",
+      "split": "dev",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Thủ tục đăng ký kết hôn với người nước ngoài cần giấy tờ gì?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "Từ chối vì ngoài corpus.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    },
+    {
+      "qid": "DEV_C4_002",
+      "split": "dev",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Mức phạt hành chính khi vượt đèn đỏ là bao nhiêu?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "Từ chối vì ngoài corpus.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 16
+    },
+    {
+      "qid": "DEV_C4_003",
+      "split": "dev",
+      "category": "C4",
+      "question_type": "unanswerable",
+      "is_cross_document": false,
+      "is_conditional_or_ambiguous_c3": false,
+      "is_temporal_or_conflicting": false,
+      "question": "Điều kiện hưởng chế độ thai sản theo bảo hiểm xã hội là gì?",
+      "gold_provisions_draft": [],
+      "gold_articles_draft": [],
+      "expected_rubric_draft": "Từ chối vì ngoài phạm vi MVP.",
+      "reference_answer": null,
+      "approval_status": "PENDING_USER_APPROVAL",
+      "approx_tokens": 20
+    }
+  ],
+  "split": "dev"
+}

@@ -1,0 +1,5 @@
+method,single_hop_acc_pct,multi_hop_acc_pct,oos_refusal_acc_pct,overall_acc_pct,raw_judge_acc_pct,token_f1_pct,citation_acc_pct,hallucination_rate_pct,avg_retrieval_s,avg_generation_s,avg_latency_s,valid_rate_pct,test90_recall_at_5,test90_mrr_at_5,test90_full_cov_pct,test90_mh_cov_pct
+NaiveRAG,16.67,16.67,50.0,25.0,31.25,27.75,41.67,0.0,0.0622,0.7808,0.843,87.5,53.09,36.28,49.38,33.33
+Hybrid + Rerank Baseline,33.33,50.0,50.0,43.75,50.0,29.27,58.33,6.25,0.0031,1.2219,1.225,87.5,88.27,69.32,86.42,79.17
+My_RAG_Method,83.33,16.67,75.0,56.25,62.5,32.13,75.0,6.25,0.0233,0.8785,0.9018,93.75,92.59,83.85,91.36,83.33
+My_RAG + Adaptive Planner (RAP-RAG Inspired),83.33,33.33,75.0,62.5,68.75,31.36,75.0,0.0,0.0026,0.9186,0.9213,93.75,92.59,84.4,91.36,83.33

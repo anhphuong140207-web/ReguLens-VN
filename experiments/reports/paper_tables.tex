@@ -1,0 +1,114 @@
+% ReguLens VN — Bidirectional Cross-Domain Paper Tables
+% Auto-compiled from experiments/results/bidirectional_raw_logs.json & experiment_raw_logs.json
+% Required packages: \usepackage{booktabs} \usepackage{multirow} \usepackage{graphicx}
+
+% ==================== TABLE 1: 4-DATASET BENCHMARK STATISTICS ====================
+\begin{table*}[t]
+\centering
+\caption{Statistics, indexing cost (CPU-only, 4\,GB RAM, \texttt{batch\_size=1}), and execution status across all benchmark datasets. \texttt{Hybrid-SQuAD} exact RAP-RAG split is transparently marked \textsc{Blocked}.}
+\label{tab:bi_datasets}
+\begin{tabular}{llrrrrrrr}
+\toprule
+\textbf{Dataset} & \textbf{Domain (Lang)} & \textbf{Chunks} & \textbf{RetQs} & \textbf{E2EQs} & \textbf{Dense Idx (s)} & \textbf{Graph Idx (s)} & \textbf{Peak RSS (MB)} & \textbf{Status} \\
+\midrule
+LiHuaWorld & Personal Chat (EN) & 442 & 150 & 8 & 64.72 & 0.43 & 357.4 & \textsc{Verified} \\
+MultiHop-RAG & Multi-Doc News (EN) & 400 & 120 & 8 & 59.29 & 0.56 & 517.3 & \textsc{Verified} \\
+2WikiMultiHopQA & Wikipedia Multi-Hop (EN) & 400 & 120 & 8 & 63.48 & 0.18 & 372.0 & \textsc{Verified} \\
+ReguLens-VN & Labour Law (VI) & 250 & 90 & 16 & 40.24 & 0.14 & 456.6 & \textsc{Verified} \\
+Hybrid-SQuAD & Hybrid QA+KG (EN) & -- & -- & -- & -- & -- & -- & \textsc{Blocked} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ==================== TABLE 2: BIDIRECTIONAL METHOD x DATASET COMPARISON ====================
+\begin{table*}[t]
+\centering
+\caption{Bidirectional strict-parity comparison across 4 datasets (shared \texttt{MiniLM-L12-v2}, Top-$K{=}5$, generator \texttt{qwen/qwen3.8-27b}, $T{=}0$, blind cross-family judge \texttt{openai/gpt-oss-120b} on ReguLens-VN; 100\% valid response rate across all rows). Local graph baselines carry explicit \texttt{\_Inspired} suffix; official packages are \textsc{Blocked} under 4\,GB RAM / 8K TPM. Best values per dataset block in \textbf{bold}.}
+\label{tab:bi_main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{R@5} & \textbf{MRR@5} & \textbf{nDCG@5} & \textbf{MH Cov} & \textbf{E2E Acc} & \textbf{EM} & \textbf{F1} & \textbf{Faith.} & \textbf{Halluc.} & \textbf{E2E Lat (s)} \\
+\midrule
+\multirow{6}{*}{\textbf{LiHuaWorld}}
+ & NaiveRAG & 58.79 & 51.99 & 51.03 & \textbf{40.00} & \textbf{50.00} & \textbf{50.00} & \textbf{50.00} & \textbf{100.00} & \textbf{0.00} & 0.96 \\
+ & LightRAG\_Inspired & 62.50 & 52.29 & 52.48 & 20.00 & 37.50 & 37.50 & 37.50 & \textbf{100.00} & \textbf{0.00} & 0.48 \\
+ & MiniRAG\_Inspired & 58.96 & 48.03 & 49.08 & 16.67 & 25.00 & 25.00 & 25.00 & 87.50 & 12.50 & \textbf{0.31} \\
+ & RAP-RAG\_Inspired & 63.12 & 54.15 & 54.02 & 20.00 & 25.00 & 25.00 & 25.00 & 87.50 & 12.50 & 0.61 \\
+ & \texttt{My\_RAG\_Method} (Orig. Legal) & 0.00 & 0.00 & 0.00 & 0.00 & 25.00$^*$ & 25.00$^*$ & 25.00$^*$ & \textbf{100.00} & \textbf{0.00} & 0.00$^*$ \\
+ & \texttt{My\_RAG\_General + Adaptive} & \textbf{75.10} & \textbf{68.90} & \textbf{67.68} & 23.33 & 37.50 & 37.50 & 37.50 & 87.50 & 12.50 & 0.33 \\
+\midrule
+\multirow{6}{*}{\textbf{MultiHop-RAG}}
+ & NaiveRAG & 50.35 & 58.71 & 46.59 & 23.33 & 25.00 & 25.00 & 25.00 & \textbf{100.00} & \textbf{0.00} & 0.43 \\
+ & LightRAG\_Inspired & 54.44 & 63.29 & 50.93 & 27.50 & \textbf{37.50} & \textbf{37.50} & \textbf{37.50} & \textbf{100.00} & \textbf{0.00} & 0.31 \\
+ & MiniRAG\_Inspired & 54.65 & 63.14 & 51.32 & \textbf{30.00} & 25.00 & 25.00 & 25.00 & \textbf{100.00} & \textbf{0.00} & 0.38 \\
+ & RAP-RAG\_Inspired & 54.44 & 65.38 & 52.24 & 27.50 & 25.00 & 25.00 & 25.00 & \textbf{100.00} & \textbf{0.00} & 0.31 \\
+ & \texttt{My\_RAG\_Method} (Orig. Legal) & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & \textbf{100.00} & \textbf{0.00} & 0.00$^*$ \\
+ & \texttt{My\_RAG\_General + Adaptive} & \textbf{61.32} & \textbf{76.54} & \textbf{60.09} & 29.17 & 25.00 & 25.00 & 25.00 & \textbf{100.00} & \textbf{0.00} & \textbf{0.31} \\
+\midrule
+\multirow{6}{*}{\textbf{2WikiMultiHopQA}}
+ & NaiveRAG & 65.00 & 90.44 & 68.03 & 38.33 & \textbf{37.50} & \textbf{37.50} & \textbf{37.50} & \textbf{100.00} & \textbf{0.00} & 0.43 \\
+ & LightRAG\_Inspired & 76.67 & 97.92 & 79.90 & 54.17 & \textbf{37.50} & \textbf{37.50} & \textbf{37.50} & \textbf{100.00} & \textbf{0.00} & 0.29 \\
+ & MiniRAG\_Inspired & 74.38 & 97.50 & 78.69 & 51.67 & \textbf{37.50} & \textbf{37.50} & \textbf{37.50} & \textbf{100.00} & \textbf{0.00} & 0.32 \\
+ & RAP-RAG\_Inspired & 79.38 & 99.17 & 82.81 & 57.50 & \textbf{37.50} & \textbf{37.50} & \textbf{37.50} & \textbf{100.00} & \textbf{0.00} & \textbf{0.26} \\
+ & \texttt{My\_RAG\_Method} (Orig. Legal) & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & \textbf{100.00} & \textbf{0.00} & 0.00$^*$ \\
+ & \texttt{My\_RAG\_General + Adaptive} & \textbf{83.75} & \textbf{100.00} & \textbf{86.43} & \textbf{62.50} & \textbf{37.50} & \textbf{37.50} & \textbf{37.50} & \textbf{100.00} & \textbf{0.00} & 0.29 \\
+\midrule
+\multirow{6}{*}{\textbf{ReguLens-VN}}
+ & NaiveRAG & 57.41 & 43.23 & 44.68 & 33.33 & 62.50 & -- & 24.95 & 87.50 & 12.50 & 0.49 \\
+ & LightRAG\_Inspired & 70.37 & 46.81 & 50.96 & 41.67 & 56.25 & -- & 23.39 & \textbf{93.75} & \textbf{6.25} & 0.53 \\
+ & MiniRAG\_Inspired & 74.69 & 54.40 & 58.14 & 70.83 & 62.50 & -- & 25.03 & \textbf{93.75} & \textbf{6.25} & \textbf{0.41} \\
+ & RAP-RAG\_Inspired & 72.22 & 43.11 & 49.46 & 45.83 & 62.50 & -- & 25.18 & \textbf{93.75} & \textbf{6.25} & 0.48 \\
+ & \texttt{My\_RAG\_Method} (Orig. Legal) & 94.44 & 83.95 & 86.00 & 87.50 & \textbf{75.00} & -- & \textbf{29.11} & \textbf{93.75} & \textbf{6.25} & 0.42 \\
+ & \texttt{My\_RAG\_General + Adaptive} & \textbf{98.15} & \textbf{87.59} & \textbf{89.55} & \textbf{95.83} & \textbf{75.00} & -- & 29.09 & \textbf{93.75} & \textbf{6.25} & 0.51 \\
+\midrule
+\multirow{6}{*}{\textbf{4-DS Macro Avg}}
+ & NaiveRAG & 57.89 & 61.09 & 52.58 & 33.75 & \textbf{43.75} & -- & -- & 96.88 & 3.12 & 0.58 \\
+ & LightRAG\_Inspired & 66.00 & 65.08 & 58.57 & 35.84 & 42.19 & -- & -- & \textbf{98.44} & \textbf{1.56} & 0.40 \\
+ & MiniRAG\_Inspired & 65.67 & 65.77 & 59.31 & 42.29 & 37.50 & -- & -- & 95.31 & 4.69 & \textbf{0.35} \\
+ & RAP-RAG\_Inspired & 67.29 & 65.45 & 59.63 & 37.71 & 37.50 & -- & -- & 95.31 & 4.69 & 0.41 \\
+ & \texttt{My\_RAG\_Method} (Orig. Legal) & 23.61 & 20.99 & 21.50 & 21.88 & 25.00 & -- & -- & \textbf{98.44} & \textbf{1.56} & 0.10$^*$ \\
+ & \texttt{My\_RAG\_General + Adaptive} & \textbf{79.58} & \textbf{83.26} & \textbf{75.94} & \textbf{52.71} & \textbf{43.75} & -- & -- & 95.31 & 4.69 & 0.36 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ==================== TABLE 3: 4-DATASET ABLATION & GENERALIZATION ====================
+\begin{table*}[t]
+\centering
+\caption{Four-dataset retrieval ablation and cross-domain generalization study (\texttt{Recall@5} / \texttt{nDCG@5} / \texttt{MH Cov}, \%). Graph expansion helps structured multi-hop graphs (\texttt{2WikiMultiHopQA}, \texttt{ReguLens-VN}) but degrades noisy co-occurrence graphs (\texttt{LiHuaWorld}, \texttt{MultiHop-RAG}).}
+\label{tab:bi_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\textbf{LiHuaWorld}} & \multicolumn{3}{c}{\textbf{MultiHop-RAG}} & \multicolumn{3}{c}{\textbf{2WikiMultiHopQA}} & \multicolumn{3}{c}{\textbf{ReguLens-VN}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+\textbf{Variant} & R@5 & nDCG & MH & R@5 & nDCG & MH & R@5 & nDCG & MH & R@5 & nDCG & MH \\
+\midrule
+\texttt{My\_RAG\_General} (Full) & 75.10 & 67.92 & 23.33 & 60.21 & 59.54 & 28.33 & \textbf{84.79} & \textbf{86.70} & \textbf{62.50} & \textbf{98.15} & 89.10 & \textbf{95.83} \\
+\texttt{My\_RAG\_General + Adaptive} & 75.10 & 67.68 & 23.33 & 61.32 & 60.09 & 29.17 & 83.75 & 86.43 & \textbf{62.50} & \textbf{98.15} & \textbf{89.55} & \textbf{95.83} \\
+\quad w/o Hybrid \& Anchor & 52.92 & 48.52 & 33.33 & 50.42 & 46.55 & 21.67 & 67.71 & 69.30 & 44.17 & 65.43 & 48.34 & 58.33 \\
+\quad w/o Graph Expansion & \textbf{81.46} & \textbf{70.95} & \textbf{46.67} & \textbf{65.49} & \textbf{62.43} & \textbf{35.83} & 78.75 & 83.26 & 55.83 & 96.91 & 88.36 & 87.50 \\
+\quad w/o Abstention Gate & 75.10 & 67.92 & 23.33 & 60.21 & 59.54 & 28.33 & \textbf{84.79} & \textbf{86.70} & \textbf{62.50} & \textbf{98.15} & 89.10 & \textbf{95.83} \\
+\texttt{My\_RAG\_Method} (Orig. Legal) & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 94.44 & 86.00 & 87.50 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ==================== TABLE 4: PUBLISHED SOTA REFERENCE (SEPARATED PROTOCOL) ====================
+\begin{table*}[t]
+\centering
+\caption{Published reference results from the RAP-RAG paper (different LLM backbones, full-corpus LLM-extracted graphs; reported strictly separately from locally measured runs in Table~\ref{tab:bi_main}).}
+\label{tab:published_ref}
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Dataset (Published)} & \textbf{LLM Backbone} & \textbf{NaiveRAG} & \textbf{GraphRAG} & \textbf{LightRAG} & \textbf{MiniRAG} & \textbf{RAP-RAG} & \textbf{Lat. (s)} \\
+\midrule
+LiHuaWorld & Llama-3.2-3B & 41.37 & / & 39.86 & 53.41 & \textbf{58.29} & -- \\
+LiHuaWorld & gpt-4o-mini & 46.62 & 35.41 & 56.97 & 54.23 & \textbf{61.18} & 1.56 \\
+MultiHop-RAG & Qwen2.5-1.5B & 44.37 & / & / & 51.36 & \textbf{56.14} & -- \\
+MultiHop-RAG & gpt-4o-mini & 53.74 & 60.88 & 64.95 & 68.37 & \textbf{71.29} & 1.84 \\
+Hybrid-SQuAD & gpt-4o-mini & 45.63 & 48.24 & 51.39 & 54.18 & \textbf{59.13} & 1.36 \\
+\bottomrule
+\end{tabular}
+\end{table*}

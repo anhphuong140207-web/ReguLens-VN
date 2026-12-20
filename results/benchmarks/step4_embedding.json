@@ -1,0 +1,94 @@
+{
+  "step": "step4_embedding",
+  "scope_warning": "TECHNICAL_BENCHMARK_ONLY (6 canonical + 294 candidate distractors; non-production corpus)",
+  "chunk_count": 300,
+  "query_count": 20,
+  "in_scope_queries": 14,
+  "out_of_scope_queries": 6,
+  "blocked_models": [
+    {
+      "model": "BAAI/bge-m3",
+      "status": "BLOCKED_BY_HARDWARE",
+      "reason": "4.2 GB total RAM / C: 2.71 GB free / no GPU; fp32 model (~2.27 GB) risks OOM/swap thrashing."
+    },
+    {
+      "model": "intfloat/multilingual-e5-large",
+      "status": "BLOCKED_BY_HARDWARE",
+      "reason": "Not cached locally; ~2.24 GB model exceeds safe RAM budget on 4.2 GB host."
+    }
+  ],
+  "results": [
+    {
+      "model": "BM25Okapi (lexical reference)",
+      "dim": null,
+      "max_seq_len": "unlimited",
+      "index_build_s": 0.031,
+      "vector_storage_kb": 0.0,
+      "peak_rss_mb": 179.3,
+      "hit_at_1": 0.7143,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9762,
+      "mrr_at_5": 0.8333,
+      "ndcg_at_5": 0.8591,
+      "mean_in_scope_top1_score": 24.6751,
+      "mean_out_scope_top1_score": 10.5592,
+      "latency_p50_ms": 1.209,
+      "latency_p95_ms": 7.742
+    },
+    {
+      "model": "TF-IDF + TruncatedSVD-256",
+      "dim": 256,
+      "max_seq_len": "unlimited",
+      "index_build_s": 1.766,
+      "vector_storage_kb": 300.0,
+      "peak_rss_mb": 210.3,
+      "hit_at_1": 0.6429,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9524,
+      "mrr_at_5": 0.7976,
+      "ndcg_at_5": 0.8116,
+      "mean_in_scope_top1_score": 0.6056,
+      "mean_out_scope_top1_score": 0.3259,
+      "latency_p50_ms": 13.117,
+      "latency_p95_ms": 14.381
+    },
+    {
+      "model": "paraphrase-multilingual-MiniLM-L12-v2 (fp32)",
+      "dim": 384,
+      "max_seq_len": 128,
+      "index_build_s": 58.444,
+      "vector_storage_kb": 450.0,
+      "peak_rss_mb": 456.0,
+      "hit_at_1": 0.6429,
+      "hit_at_3": 0.7143,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9762,
+      "mrr_at_5": 0.7357,
+      "ndcg_at_5": 0.7773,
+      "mean_in_scope_top1_score": 0.6722,
+      "mean_out_scope_top1_score": 0.3772,
+      "latency_p50_ms": 65.136,
+      "latency_p95_ms": 159.995
+    },
+    {
+      "model": "paraphrase-multilingual-MiniLM-L12-v2 (int8)",
+      "dim": 384,
+      "max_seq_len": 128,
+      "index_build_s": 58.444,
+      "vector_storage_kb": 113.7,
+      "peak_rss_mb": 456.0,
+      "hit_at_1": 0.6429,
+      "hit_at_3": 0.7143,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9762,
+      "mrr_at_5": 0.7357,
+      "ndcg_at_5": 0.7773,
+      "mean_in_scope_top1_score": 0.6724,
+      "mean_out_scope_top1_score": 0.3772,
+      "latency_p50_ms": 0.478,
+      "latency_p95_ms": 1.388
+    }
+  ]
+}

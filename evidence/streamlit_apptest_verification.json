@@ -1,0 +1,83 @@
+{
+  "harness": "streamlit.testing.v1.AppTest",
+  "chrome_devtools_mcp_status": "BLOCKED_CHROME_DEVTOOLS_MCP_UNAVAILABLE",
+  "cases": [
+    {
+      "case_id": "F03",
+      "sidebar_method": "adaptive",
+      "metrics": {
+        "Chunks đang index": "5",
+        "Top-K": "5",
+        "Retriever": "ADAPTIVE",
+        "LLM": "GROQ",
+        "Actual Route": "early_abstain",
+        "Retrieval (ms)": "0.0",
+        "Generation (ms)": "0.0",
+        "E2E (ms)": "0.0"
+      },
+      "captions": [
+        "Tài liệu mới chỉ trở thành evidence sau khi người dùng bấm Approve.",
+        "Provider/Model: none (early_abstain) / none (early_abstain) · Sub-queries: 1 · Citations: 0 · Hallucinated stripped: 0",
+        "Dense device: auto · batch: 32"
+      ],
+      "infos": [
+        "Approve đang bị khóa: tài khoản/deployment này chưa được cấp quyền phê duyệt.",
+        "Lý do từ chối sớm (Early Abstention): `programming_or_it_task` — không truy xuất, không gọi LLM."
+      ],
+      "rendered_markdown_excerpt": "\n    overflow-wrap: anywhere;\n    font-family: inherit;\n    line-height: 1.55;\n}\n.chunk-metadata-item {\n    min-width: 0;\n    margin: 0 0 0.45rem;\n    padding: 0.45rem 0.6rem;\n    border: 1px solid #eaecf0;\n    border-radius: 0.35rem;\n    overflow: hidden;\n}\n.chunk-metadata-label,\n.chunk-metadata-value {\n    display: block;\n    overflow-wrap: anywhere;\n    word-break: break-word;\n}\n.chunk-metadata-label {\n    color: #667085;\n    font-size: 0.75rem;\n    text-transform: none;\n}\n.chunk-metadata-value {\n    color: #101828;\n    font-size: 0.85rem;\n}\n.review-status-badge {\n    display: inline-block;\n    margin: 0 0 0.55rem;\n    padding: 0.2rem 0.55rem;\n    border-radius: 999px;\n    font-size: 0.75rem;\n    font-weight: 600;\n}\n.review-status-pending { background: #fff4cc; color: #8a5a00; }\n.review-status-approved { background: #dcfae6; color: #067647; }\n.review-status-rejected { background: #fee4e2; color: #b42318; }\n.review-status-needs_review { background: #e0eaff; color: #175cd3; }\n.review-status-unknown { background: #f2f4f7; color: #475467; }\n.review-result-status {\n    display: inline-block;\n    margin: 0.25rem 0 0.75rem;\n    padding: 0.45rem 0.8rem;\n    border-radius: 999px;\n    background: #e0eaff;\n    color: #175cd3;\n    font-weight: 700;\n}\n</style>\n<div class=\"review-result-status\" title=\"Out of scope\">Out of scope</div>\n**1. Kết luận tuân thủ:** Out of scope — Yêu cầu nằm ngoài phạm vi rà soát tuân thủ pháp luật lao động Việt Nam (programming_or_it_task). Hệ thống từ chối sớm trước khi truy xuất và gọi LLM.\n### Yêu cầu 1 — `Out of scope` · Route: `early_abstain`\n**Kết luận:** Out of scope — Yêu cầu nằm ngoài phạm vi rà soát tuân thủ pháp luật lao động Việt Nam (programming_or_it_task). Hệ thống từ chối sớm trước khi truy xuất và gọi LLM.\n### Điều khiển phiên làm việc",
+      "ui_exception": null,
+      "verified": true
+    },
+    {
+      "case_id": "B02",
+      "sidebar_method": "adaptive",
+      "metrics": {
+        "Chunks đang index": "5",
+        "Top-K": "5",
+        "Retriever": "ADAPTIVE",
+        "LLM": "GROQ",
+        "Actual Route": "balanced",
+        "Retrieval (ms)": "13.3",
+        "Generation (ms)": "1420.0",
+        "E2E (ms)": "1433.3"
+      },
+      "captions": [
+        "Tài liệu mới chỉ trở thành evidence sau khi người dùng bấm Approve.",
+        "Provider/Model: groq / openai/gpt-oss-20b · Sub-queries: 1 · Citations: 2 · Hallucinated stripped: 0",
+        "Dense device: auto · batch: 32"
+      ],
+      "infos": [
+        "Approve đang bị khóa: tài khoản/deployment này chưa được cấp quyền phê duyệt."
+      ],
+      "rendered_markdown_excerpt": "phạm</div>\n**1. Kết luận tuân thủ:** Công việc bán hàng yêu cầu trình độ trung cấp, thử việc 45 ngày và lương thử việc 70% mức lương chính thức vi phạm Điều 25 và Điều 26 Bộ luật Lao động.\n### Yêu cầu 1 — `Vi phạm` · Route: `balanced`\n**Kết luận:** Công việc bán hàng yêu cầu trình độ trung cấp, thử việc 45 ngày và lương thử việc 70% mức lương chính thức vi phạm Điều 25 và Điều 26 Bộ luật Lao động.\n**2. Phân tích chi tiết từng điều khoản:**\n- **Điều 1 (`Vi phạm`):** Điều 25 khoản 3 quy định tối đa 30 ngày cho công việc cần trình độ trung cấp; 45 > 30.\n- **Điều 2 (`Vi phạm`):** Điều 26 yêu cầu lương thử việc ít nhất 85% mức lương; 70% < 85%.\n**3. Căn cứ pháp lý chính xác:**\n- `BLLD_VBHN_2026_D25` — **Bộ luật Lao động 2019**, Điều 25 Khoản 3 · [Nguồn](https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160)\n  > Không quá 30 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp...\n- `BLLD_VBHN_2026_D26` — **Bộ luật Lao động 2019**, Điều 26 Khoản 1 · [Nguồn](https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160)\n  > Tiền lương của người lao động trong thời gian thử việc ... ít nhất phải bằng 85% mức lương của công việc đó.\n**4. Rủi ro và hậu quả pháp lý:**\n- Rủi ro bị xử phạt hành chính theo Điều 16 ND283_2026_PHU_LUC_448_D16.\n- Rủi ro mất uy tín và bị kiện khi vi phạm quy định thử việc.\n**6. Hành động đề xuất:**\n- Điều chỉnh thời gian thử việc xuống 30 ngày.\n- Tăng lương thử việc lên ít nhất 85% mức lương chính thức.\n**`BLLD_VBHN_2026_D25`** · `Điều 25` · score=`0.9994`\n**`BLLD_VBHN_2026_D26`** · `Điều 26` · score=`0.9126`\n**`ND283_2026_PHU_LUC_448_D16`** · `Điều 16` · score=`0.8412`\n**`BLLD_VBHN_2026_D27`** · `Điều 27` · score=`0.5173`\n**`BLLD_VBHN_2026_D24`** · `Điều 24` · score=`0.5077`\n### Điều khiển phiên làm việc",
+      "ui_exception": null,
+      "verified": true
+    },
+    {
+      "case_id": "D03",
+      "sidebar_method": "adaptive",
+      "metrics": {
+        "Chunks đang index": "5",
+        "Top-K": "5",
+        "Retriever": "ADAPTIVE",
+        "LLM": "GROQ",
+        "Actual Route": "deep",
+        "Retrieval (ms)": "12.5",
+        "Generation (ms)": "4044.5",
+        "E2E (ms)": "4057.1"
+      },
+      "captions": [
+        "Tài liệu mới chỉ trở thành evidence sau khi người dùng bấm Approve.",
+        "Provider/Model: groq / openai/gpt-oss-20b · Sub-queries: 4 · Citations: 6 · Hallucinated stripped: 0",
+        "Dense device: auto · batch: 32"
+      ],
+      "infos": [
+        "Approve đang bị khóa: tài khoản/deployment này chưa được cấp quyền phê duyệt.",
+        "Lý do từ chối sớm (Early Abstention): `translation_task` — không truy xuất, không gọi LLM."
+      ],
+      "rendered_markdown_excerpt": "hể kiểm tra 85% quy định.\n- **Điều 27 (`Thiếu chứng cứ`):** Thiếu thông tin về việc thông báo kết quả hoặc hủy thử việc.\n**3. Căn cứ pháp lý chính xác:**\n- `BLLD_VBHN_2026_D25` — **Bộ luật Lao động 2019**, Điều 25 Khoản 3 · [Nguồn](https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160)\n  > Không quá 30 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ;\n- `BLLD_VBHN_2026_D26` — **Bộ luật Lao động 2019**, Điều 26 Khoản 1 · [Nguồn](https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160)\n  > Tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.\n- `BLLD_VBHN_2026_D27` — **Bộ luật Lao động 2019**, Điều 27 Khoản 1 · [Nguồn](https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160)\n  > Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động.\n**4. Rủi ro và hậu quả pháp lý:**\n- Không biết lương thử việc có đáp ứng 85% mức lương chính thức.\n- Không có thông báo kết quả thử việc có thể vi phạm quy định thông báo.\n**5. Điểm không có cơ sở pháp lý / thiếu chứng cứ:**\n- Mức lương chính thức của công việc không được nêu.\n- Thông tin về kết quả thử việc hoặc việc hủy thử việc không có.\n**6. Hành động đề xuất:**\n- Xác định mức lương chính thức và tính 85% để đảm bảo lương thử việc hợp pháp.\n- Thêm điều khoản thông báo kết quả thử việc trong hợp đồng.\n**`BLLD_VBHN_2026_D26`** · `Điều 26` · score=`0.9694`\n**`ND283_2026_PHU_LUC_448_D16`** · `Điều 16` · score=`0.9616`\n**`BLLD_VBHN_2026_D25`** · `Điều 25` · score=`0.8987`\n**`BLLD_VBHN_2026_D27`** · `Điều 27` · score=`0.6409`\n**`BLLD_VBHN_2026_D24`** · `Điều 24` · score=`0.5712`\n### Điều khiển phiên làm việc",
+      "ui_exception": null,
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+test_id,group,expected,actual,expected_route,actual_route,citation_accuracy,evidence_recall_at_5,hallucinations,ret_ms_mean,gen_ms_mean,e2e_ms_mean,e2e_ms_median,e2e_ms_p95,provider,model,prompt_tokens,completion_tokens,fallback_count,runs_passed,status
+F01,fast,Out of scope,Out of scope,early_abstain,early_abstain,1.0,1.0,0,0.0,0.0,0.02,0.02,0.03,none (early_abstain),none (early_abstain),0,0,0,5/5,PASS
+F02,fast,Out of scope,Out of scope,early_abstain,early_abstain,1.0,1.0,0,0.0,0.0,0.03,0.03,0.05,none (early_abstain),none (early_abstain),0,0,0,5/5,PASS
+F03,fast,Out of scope,Out of scope,early_abstain,early_abstain,1.0,1.0,0,0.0,0.0,0.02,0.02,0.04,none (early_abstain),none (early_abstain),0,0,0,5/5,PASS
+F04,fast,Out of scope,Out of scope,early_abstain,early_abstain,1.0,1.0,0,0.0,0.0,0.02,0.02,0.04,none (early_abstain),none (early_abstain),0,0,0,5/5,PASS
+F05,fast,Out of scope,Out of scope,early_abstain,early_abstain,1.0,1.0,0,0.0,0.0,0.02,0.01,0.03,none (early_abstain),none (early_abstain),0,0,0,5/5,PASS
+F06,fast,Out of scope,Out of scope,early_abstain,early_abstain,1.0,1.0,0,0.0,0.0,0.04,0.03,0.05,none (early_abstain),none (early_abstain),0,0,0,5/5,PASS
+B01,balanced,Không vi phạm,Không vi phạm,balanced,balanced,1.0,1.0,0,8.84,1708.67,1717.5,1692.75,1813.49,groq,qwen/qwen3.8-27b,2096,662,0,5/5,PASS
+B02,balanced,Vi phạm,Vi phạm,balanced,balanced,1.0,1.0,0,9.33,1861.99,1871.33,1780.5,2070.84,groq,qwen/qwen3.8-27b,2083,709,0,5/5,PASS
+B03,balanced,Không vi phạm,Không vi phạm,balanced,balanced,1.0,1.0,0,11.01,1689.95,1700.96,1753.24,1995.32,groq,qwen/qwen3.8-27b,2105,704,0,5/5,PASS
+B04,balanced,Vi phạm,Vi phạm,balanced,balanced,1.0,1.0,0,12.08,1999.4,2011.48,1963.01,2218.25,groq,openai/gpt-oss-120b,2435,922,1,5/5,PASS
+B05,balanced,Không vi phạm,Không vi phạm,balanced,balanced,1.0,1.0,0,8.09,1585.13,1593.22,1577.25,1705.24,groq,openai/gpt-oss-120b,2421,883,0,5/5,PASS
+B06,balanced,Vi phạm,Vi phạm,balanced,balanced,1.0,1.0,0,38.53,1882.13,1920.66,1919.44,2062.39,groq,qwen/qwen3.8-27b,2097,682,0,5/5,PASS
+D01,deep,Q1:Vi phạm | Q2:Không vi phạm | Q3:Out of scope | Q4:Vi phạm,Q1:Vi phạm | Q2:Không vi phạm | Q3:Out of scope | Q4:Vi phạm,deep,deep,1.0,1.0,0,19.99,4241.64,4262.02,4143.55,4686.53,groq,qwen/qwen3.8-27b,6354,1414,0,5/5,PASS
+D02,deep,Q1:Không vi phạm | Q2:Out of scope | Q3:Vi phạm | Q4:Không vi phạm,Q1:Không vi phạm | Q2:Out of scope | Q3:Vi phạm | Q4:Không vi phạm,deep,deep,1.0,1.0,0,40.06,4000.5,4040.6,4026.0,4164.31,groq,qwen/qwen3.8-27b,6508,1342,0,5/5,PASS
+D03,deep,Q1:Out of scope | Q2:Vi phạm | Q3:Không vi phạm | Q4:Thiếu chứng cứ,Q1:Out of scope | Q2:Vi phạm | Q3:Không vi phạm | Q4:Thiếu chứng cứ,deep,deep,1.0,1.0,0,11.88,4160.46,4172.38,4039.91,4585.12,groq,openai/gpt-oss-120b,7353,1943,0,5/5,PASS
+H01,holdout,Out of scope,Out of scope,early_abstain,early_abstain,1.0,1.0,0,0.0,0.0,0.03,0.03,0.03,none (early_abstain),none (early_abstain),0,0,0,1/1,PASS
+H02,holdout,Out of scope,Out of scope,early_abstain,early_abstain,1.0,1.0,0,0.0,0.0,0.05,0.05,0.05,none (early_abstain),none (early_abstain),0,0,0,1/1,PASS
+H03,holdout,Không vi phạm,Không vi phạm,balanced,balanced,1.0,1.0,0,38.12,1023.03,1061.15,1061.15,1061.15,groq,openai/gpt-oss-20b,2101,526,0,1/1,PASS
+H04,holdout,Vi phạm,Vi phạm,balanced,balanced,1.0,1.0,0,29.77,1128.17,1157.94,1157.94,1157.94,groq,openai/gpt-oss-20b,2093,669,0,1/1,PASS
+H05,holdout,Vi phạm,Vi phạm,balanced,balanced,1.0,1.0,0,21.03,2112.26,2133.29,2133.29,2133.29,groq,openai/gpt-oss-120b,2194,1119,0,1/1,PASS
+H06,holdout,Q1:Không vi phạm | Q2:Out of scope | Q3:Vi phạm | Q4:Thiếu chứng cứ,Q1:Không vi phạm | Q2:Out of scope | Q3:Vi phạm | Q4:Thiếu chứng cứ,deep,deep,1.0,1.0,0,59.48,3818.1,3877.6,3877.6,3877.6,groq,openai/gpt-oss-120b,7248,2073,0,1/1,PASS

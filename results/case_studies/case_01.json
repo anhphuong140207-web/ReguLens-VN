@@ -1,0 +1,19 @@
+{
+  "run_id": "eval-audit-2026-12-06-v1",
+  "case_id": "case_01",
+  "input_query": "Theo khoản 2 Điều 25 Bộ luật Lao động 2019, thời gian thử việc tối đa là bao lâu?",
+  "ground_truth_provision_ids": [
+    "BLLD2019_C3_D25_K2",
+    "BLLD_VBHN_2026_D25"
+  ],
+  "status": "BLOCKED",
+  "bm25_top_k": [],
+  "dense_top_k": [],
+  "hybrid_top_k": [],
+  "lightrag_evidence": [],
+  "actual_llm_output": null,
+  "citations": [],
+  "metrics": {},
+  "error_analysis": "No actual legal retrieval output is permitted while the production corpus gate is blocked.",
+  "reason": "IntegrityError: production corpus gate failed for D:\\RAG\\data\\legal_corpus.jsonl: total=7 eligible=0 candidates=0 duplicates=0; record 1: missing source_page traceability; record 2: missing source_page traceability; record 3: missing source_page traceability; record 4: missing source_page traceability; record 5: missing source_page traceability"
+}

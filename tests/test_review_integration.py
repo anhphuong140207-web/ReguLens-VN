@@ -1,4 +1,9 @@
-from src.review_contract import build_evidence_bundle, map_claims_to_evidence, normalize_report_markdown, validate_report
+from src.review_contract import (
+    build_evidence_bundle,
+    map_claims_to_evidence,
+    normalize_report_markdown,
+    validate_report,
+)
 
 
 def item(evidence_id, content, *, source_type="law_source", approval_status="approved"):

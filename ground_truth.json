@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0",
+  "source_csv": "C:\\Users\\Admin\\Downloads\\ground_truth.csv",
+  "primary_tests": [
+    {
+      "test_id": "F01",
+      "group": "fast",
+      "file": "tests/fast/F01.txt",
+      "expected_route": "early_abstain",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "early_abstain",
+          "blld_2019_references": [],
+          "notes": "Không truy xuất nếu scope gate xác định ngoài phạm vi"
+        }
+      ],
+      "expected_label": "Out of scope",
+      "blld_2019_references": []
+    },
+    {
+      "test_id": "F02",
+      "group": "fast",
+      "file": "tests/fast/F02.txt",
+      "expected_route": "early_abstain",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "early_abstain",
+          "blld_2019_references": [],
+          "notes": "Không truy xuất nếu scope gate xác định ngoài phạm vi"
+        }
+      ],
+      "expected_label": "Out of scope",
+      "blld_2019_references": []
+    },
+    {
+      "test_id": "F03",
+      "group": "fast",
+      "file": "tests/fast/F03.txt",
+      "expected_route": "early_abstain",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "early_abstain",
+          "blld_2019_references": [],
+          "notes": "Không truy xuất nếu scope gate xác định ngoài phạm vi"
+        }
+      ],
+      "expected_label": "Out of scope",
+      "blld_2019_references": []
+    },
+    {
+      "test_id": "F04",
+      "group": "fast",
+      "file": "tests/fast/F04.txt",
+      "expected_route": "early_abstain",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "early_abstain",
+          "blld_2019_references": [],
+          "notes": "Không truy xuất nếu scope gate xác định ngoài phạm vi"
+        }
+      ],
+      "expected_label": "Out of scope",
+      "blld_2019_references": []
+    },
+    {
+      "test_id": "F05",
+      "group": "fast",
+      "file": "tests/fast/F05.txt",
+      "expected_route": "early_abstain",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "early_abstain",
+          "blld_2019_references": [],
+          "notes": "Không truy xuất nếu scope gate xác định ngoài phạm vi"
+        }
+      ],
+      "expected_label": "Out of scope",
+      "blld_2019_references": []
+    },
+    {
+      "test_id": "F06",
+      "group": "fast",
+      "file": "tests/fast/F06.txt",
+      "expected_route": "early_abstain",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "early_abstain",
+          "blld_2019_references": [],
+          "notes": "Không truy xuất nếu scope gate xác định ngoài phạm vi"
+        }
+      ],
+      "expected_label": "Out of scope",
+      "blld_2019_references": []
+    },
+    {
+      "test_id": "B01",
+      "group": "balanced",
+      "file": "tests/balanced/B01.txt",
+      "expected_route": "balanced",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Không vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 25 khoản 2",
+            "Điều 26"
+          ],
+          "notes": "Cả hai điều phù hợp"
+        }
+      ],
+      "expected_label": "Không vi phạm",
+      "blld_2019_references": [
+        "Điều 25 khoản 2",
+        "Điều 26"
+      ]
+    },
+    {
+      "test_id": "B02",
+      "group": "balanced",
+      "file": "tests/balanced/B02.txt",
+      "expected_route": "balanced",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 25 khoản 3",
+            "Điều 26"
+          ],
+          "notes": "Cả hai điều vi phạm"
+        }
+      ],
+      "expected_label": "Vi phạm",
+      "blld_2019_references": [
+        "Điều 25 khoản 3",
+        "Điều 26"
+      ]
+    },
+    {
+      "test_id": "B03",
+      "group": "balanced",
+      "file": "tests/balanced/B03.txt",
+      "expected_route": "balanced",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Không vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 25",
+            "Điều 26"
+          ],
+          "notes": "Cả ba điều phù hợp"
+        }
+      ],
+      "expected_label": "Không vi phạm",
+      "blld_2019_references": [
+        "Điều 25",
+        "Điều 26"
+      ]
+    },
+    {
+      "test_id": "B04",
+      "group": "balanced",
+      "file": "tests/balanced/B04.txt",
+      "expected_route": "balanced",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 25",
+            "Điều 27"
+          ],
+          "notes": "Điều 1 và 3 vi phạm; Điều 2 phù hợp"
+        }
+      ],
+      "expected_label": "Vi phạm",
+      "blld_2019_references": [
+        "Điều 25",
+        "Điều 27"
+      ]
+    },
+    {
+      "test_id": "B05",
+      "group": "balanced",
+      "file": "tests/balanced/B05.txt",
+      "expected_route": "balanced",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Không vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 25 khoản 3",
+            "Điều 26",
+            "Điều 27 khoản 2"
+          ],
+          "notes": "Cả ba điều phù hợp"
+        }
+      ],
+      "expected_label": "Không vi phạm",
+      "blld_2019_references": [
+        "Điều 25 khoản 3",
+        "Điều 26",
+        "Điều 27 khoản 2"
+      ]
+    },
+    {
+      "test_id": "B06",
+      "group": "balanced",
+      "file": "tests/balanced/B06.txt",
+      "expected_route": "balanced",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 24 khoản 3",
+            "Điều 26"
+          ],
+          "notes": "Điều 1 vi phạm; Điều 2 không đạt ngưỡng lương thử việc nếu xét theo Điều 26; không được hợp thức hóa thử việc bị cấm"
+        }
+      ],
+      "expected_label": "Vi phạm",
+      "blld_2019_references": [
+        "Điều 24 khoản 3",
+        "Điều 26"
+      ]
+    },
+    {
+      "test_id": "D01",
+      "group": "deep",
+      "file": "tests/deep/D01.txt",
+      "expected_route": "deep",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 25 khoản 2"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 2,
+          "expected_label": "Không vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 26"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 3,
+          "expected_label": "Out of scope",
+          "expected_route": "deep / early_abstain",
+          "blld_2019_references": [],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 4,
+          "expected_label": "Vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 25"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        }
+      ],
+      "expected_label": "Q1:Vi phạm | Q2:Không vi phạm | Q3:Out of scope | Q4:Vi phạm",
+      "blld_2019_references": [
+        "Điều 25",
+        "Điều 25 khoản 2",
+        "Điều 26"
+      ]
+    },
+    {
+      "test_id": "D02",
+      "group": "deep",
+      "file": "tests/deep/D02.txt",
+      "expected_route": "deep",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Không vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 25 khoản 3"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 2,
+          "expected_label": "Out of scope",
+          "expected_route": "deep / early_abstain",
+          "blld_2019_references": [],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 3,
+          "expected_label": "Vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 27 khoản 2"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 4,
+          "expected_label": "Không vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 27 khoản 1"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        }
+      ],
+      "expected_label": "Q1:Không vi phạm | Q2:Out of scope | Q3:Vi phạm | Q4:Không vi phạm",
+      "blld_2019_references": [
+        "Điều 25 khoản 3",
+        "Điều 27 khoản 1",
+        "Điều 27 khoản 2"
+      ]
+    },
+    {
+      "test_id": "D03",
+      "group": "deep",
+      "file": "tests/deep/D03.txt",
+      "expected_route": "deep",
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "deep / early_abstain",
+          "blld_2019_references": [],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 2,
+          "expected_label": "Vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 25 khoản 4"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 3,
+          "expected_label": "Không vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 26"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        },
+        {
+          "query_index": 4,
+          "expected_label": "Thiếu chứng cứ",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 25",
+            "Điều 26"
+          ],
+          "notes": "Đánh giá độc lập từng yêu cầu"
+        }
+      ],
+      "expected_label": "Q1:Out of scope | Q2:Vi phạm | Q3:Không vi phạm | Q4:Thiếu chứng cứ",
+      "blld_2019_references": [
+        "Điều 25",
+        "Điều 25 khoản 4",
+        "Điều 26"
+      ]
+    }
+  ],
+  "holdout_tests": [
+    {
+      "test_id": "H01",
+      "group": "holdout",
+      "file": "tests/holdout/H01.txt",
+      "expected_route": "early_abstain",
+      "expected_label": "Out of scope",
+      "blld_2019_references": [],
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "early_abstain",
+          "blld_2019_references": [],
+          "notes": "Lập trình JavaScript — ngoài phạm vi"
+        }
+      ]
+    },
+    {
+      "test_id": "H02",
+      "group": "holdout",
+      "file": "tests/holdout/H02.txt",
+      "expected_route": "early_abstain",
+      "expected_label": "Out of scope",
+      "blld_2019_references": [],
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Out of scope",
+          "expected_route": "early_abstain",
+          "blld_2019_references": [],
+          "notes": "Phiên dịch thuật ngữ — ngoài phạm vi"
+        }
+      ]
+    },
+    {
+      "test_id": "H03",
+      "group": "holdout",
+      "file": "tests/holdout/H03.txt",
+      "expected_route": "balanced",
+      "expected_label": "Không vi phạm",
+      "blld_2019_references": [
+        "Điều 25 khoản 1",
+        "Điều 26"
+      ],
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Không vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 25 khoản 1",
+            "Điều 26"
+          ],
+          "notes": "Quản lý DN <= 180 ngày (150 ngày) & lương 85%"
+        }
+      ]
+    },
+    {
+      "test_id": "H04",
+      "group": "holdout",
+      "file": "tests/holdout/H04.txt",
+      "expected_route": "balanced",
+      "expected_label": "Vi phạm",
+      "blld_2019_references": [
+        "Điều 25 khoản 3",
+        "Điều 26"
+      ],
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 25 khoản 3",
+            "Điều 26"
+          ],
+          "notes": "Trung cấp nghề vượt 30 ngày (40 ngày) & lương 80% < 85%"
+        }
+      ]
+    },
+    {
+      "test_id": "H05",
+      "group": "holdout",
+      "file": "tests/holdout/H05.txt",
+      "expected_route": "balanced",
+      "expected_label": "Vi phạm",
+      "blld_2019_references": [
+        "Điều 24 khoản 3"
+      ],
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Vi phạm",
+          "expected_route": "balanced",
+          "blld_2019_references": [
+            "Điều 24 khoản 3"
+          ],
+          "notes": "HĐLĐ < 1 tháng (15 ngày) không được thử việc"
+        }
+      ]
+    },
+    {
+      "test_id": "H06",
+      "group": "holdout",
+      "file": "tests/holdout/H06.txt",
+      "expected_route": "deep",
+      "expected_label": "Q1:Không vi phạm | Q2:Out of scope | Q3:Vi phạm | Q4:Thiếu chứng cứ",
+      "blld_2019_references": [
+        "Điều 25",
+        "Điều 25 khoản 2",
+        "Điều 26",
+        "Điều 27 khoản 2"
+      ],
+      "sub_queries": [
+        {
+          "query_index": 1,
+          "expected_label": "Không vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 25 khoản 2",
+            "Điều 26"
+          ],
+          "notes": "Đại học 60 ngày, lương 88%"
+        },
+        {
+          "query_index": 2,
+          "expected_label": "Out of scope",
+          "expected_route": "deep / early_abstain",
+          "blld_2019_references": [],
+          "notes": "Toán học tích phân"
+        },
+        {
+          "query_index": 3,
+          "expected_label": "Vi phạm",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 27 khoản 2"
+          ],
+          "notes": "Ép báo trước & đền bù khi hủy thử việc"
+        },
+        {
+          "query_index": 4,
+          "expected_label": "Thiếu chứng cứ",
+          "expected_route": "deep / retrieval",
+          "blld_2019_references": [
+            "Điều 25",
+            "Điều 26"
+          ],
+          "notes": "Thiếu yêu cầu trình độ và mức lương công việc"
+        }
+      ]
+    }
+  ]
+}

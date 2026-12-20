@@ -1,0 +1,1087 @@
+{
+  "summary": {
+    "n_total": 90,
+    "routing_accuracy_pct": 71.11,
+    "routing_accuracy_count": "64/90",
+    "false_abstention_rate_pct": 0.0,
+    "false_abstention_count": "0/81",
+    "distribution": {
+      "early_abstain": 6,
+      "fast_single_hop_locator": 22,
+      "balanced_hybrid": 27,
+      "deep_multi_hop": 35
+    },
+    "confusion_matrix": {
+      "early_abstain": {
+        "early_abstain": 6,
+        "fast_single_hop_locator": 0,
+        "balanced_hybrid": 3,
+        "deep_multi_hop": 0
+      },
+      "fast_single_hop_locator": {
+        "early_abstain": 0,
+        "fast_single_hop_locator": 21,
+        "balanced_hybrid": 0,
+        "deep_multi_hop": 9
+      },
+      "balanced_hybrid": {
+        "early_abstain": 0,
+        "fast_single_hop_locator": 0,
+        "balanced_hybrid": 19,
+        "deep_multi_hop": 8
+      },
+      "deep_multi_hop": {
+        "early_abstain": 0,
+        "fast_single_hop_locator": 1,
+        "balanced_hybrid": 5,
+        "deep_multi_hop": 18
+      }
+    },
+    "per_route": {
+      "early_abstain": {
+        "count": 6,
+        "share_pct": 6.67,
+        "recall_at_5": null,
+        "full_cov_at_5": null,
+        "e2e_accuracy": 100.0,
+        "cold_ms": {
+          "n": 6,
+          "mean": 0.013,
+          "p50": 0.01,
+          "p95": 0.025
+        }
+      },
+      "fast_single_hop_locator": {
+        "count": 22,
+        "share_pct": 24.44,
+        "recall_at_5": 100.0,
+        "full_cov_at_5": 100.0,
+        "e2e_accuracy": 66.67,
+        "cold_ms": {
+          "n": 22,
+          "mean": 2.538,
+          "p50": 2.221,
+          "p95": 4.057
+        }
+      },
+      "balanced_hybrid": {
+        "count": 27,
+        "share_pct": 30.0,
+        "recall_at_5": 95.83,
+        "full_cov_at_5": 95.83,
+        "e2e_accuracy": 0.0,
+        "cold_ms": {
+          "n": 27,
+          "mean": 40.904,
+          "p50": 40.159,
+          "p95": 49.84
+        }
+      },
+      "deep_multi_hop": {
+        "count": 35,
+        "share_pct": 38.89,
+        "recall_at_5": 94.29,
+        "full_cov_at_5": 91.43,
+        "e2e_accuracy": 66.67,
+        "cold_ms": {
+          "n": 35,
+          "mean": 125.29,
+          "p50": 113.11,
+          "p95": 266.978
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "qid": "TEST_C1_001",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 6.232,
+      "warm_ms": 2.867,
+      "accurate": 1
+    },
+    {
+      "qid": "TEST_C1_002",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 2.452,
+      "warm_ms": 2.305,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_003",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 3.05,
+      "warm_ms": 1.519,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_004",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 2.954,
+      "warm_ms": 1.456,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_005",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 3.585,
+      "warm_ms": 1.715,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_006",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 2.95,
+      "warm_ms": 1.171,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_007",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 126.962,
+      "warm_ms": 4.547,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_008",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.998,
+      "warm_ms": 1.554,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_009",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 2.291,
+      "warm_ms": 1.762,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_010",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.725,
+      "warm_ms": 2.415,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_011",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 113.08,
+      "warm_ms": 5.116,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_012",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 106.874,
+      "warm_ms": 4.924,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_013",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.698,
+      "warm_ms": 1.295,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_014",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.518,
+      "warm_ms": 1.169,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_015",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 2.331,
+      "warm_ms": 2.111,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_016",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.723,
+      "warm_ms": 2.01,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_017",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.397,
+      "warm_ms": 1.433,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_018",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 120.813,
+      "warm_ms": 5.59,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_019",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.96,
+      "warm_ms": 1.446,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_020",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 67.969,
+      "warm_ms": 3.295,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_021",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.983,
+      "warm_ms": 2.231,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_022",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 97.981,
+      "warm_ms": 8.028,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_023",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.649,
+      "warm_ms": 1.539,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_024",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 1.955,
+      "warm_ms": 1.867,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_025",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 2.152,
+      "warm_ms": 2.063,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_026",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 106.937,
+      "warm_ms": 6.941,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_027",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 3.1,
+      "warm_ms": 1.757,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_028",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 118.933,
+      "warm_ms": 5.596,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C1_029",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 106.852,
+      "warm_ms": 6.01,
+      "accurate": 1
+    },
+    {
+      "qid": "TEST_C1_030",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 3.054,
+      "warm_ms": 2.153,
+      "accurate": 0
+    },
+    {
+      "qid": "TEST_C2_001",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 118.178,
+      "warm_ms": 5.229,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_002",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 113.11,
+      "warm_ms": 5.733,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_003",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 0.5,
+      "full_cov_at_5": 0.0,
+      "cold_ms": 97.895,
+      "warm_ms": 5.841,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_004",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 108.694,
+      "warm_ms": 4.166,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_005",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 122.278,
+      "warm_ms": 4.695,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_006",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 99.529,
+      "warm_ms": 3.647,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_007",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 102.652,
+      "warm_ms": 4.595,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_008",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 41.077,
+      "warm_ms": 3.129,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_009",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 126.576,
+      "warm_ms": 7.073,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_010",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 39.176,
+      "warm_ms": 4.048,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_011",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 35.939,
+      "warm_ms": 2.937,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_012",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 0.5,
+      "full_cov_at_5": 0.0,
+      "cold_ms": 98.597,
+      "warm_ms": 3.415,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_013",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 280.146,
+      "warm_ms": 3.679,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_014",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 37.018,
+      "warm_ms": 2.07,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_015",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 102.909,
+      "warm_ms": 3.866,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_016",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 100.643,
+      "warm_ms": 8.124,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_017",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 31.943,
+      "warm_ms": 2.693,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_018",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 40.159,
+      "warm_ms": 2.781,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_019",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 38.76,
+      "warm_ms": 2.108,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_020",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 47.278,
+      "warm_ms": 1.648,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_021",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 323.549,
+      "warm_ms": 7.02,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_022",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 58.742,
+      "warm_ms": 3.033,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_023",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 44.43,
+      "warm_ms": 2.007,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_024",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 49.877,
+      "warm_ms": 2.337,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_025",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 41.238,
+      "warm_ms": 2.144,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_026",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 44.204,
+      "warm_ms": 3.405,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_027",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 261.335,
+      "warm_ms": 5.46,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_028",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 47.252,
+      "warm_ms": 1.872,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_029",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 119.05,
+      "warm_ms": 5.011,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_030",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 142.487,
+      "warm_ms": 7.033,
+      "accurate": 1
+    },
+    {
+      "qid": "TEST_C2_031",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 114.205,
+      "warm_ms": 4.629,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_032",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 42.723,
+      "warm_ms": 2.341,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_033",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 113.199,
+      "warm_ms": 5.254,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_034",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 0.0,
+      "full_cov_at_5": 0.0,
+      "cold_ms": 114.591,
+      "warm_ms": 4.319,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_035",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 114.762,
+      "warm_ms": 5.125,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C2_036",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 34.764,
+      "warm_ms": 1.902,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_001",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 47.568,
+      "warm_ms": 2.388,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_002",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 49.752,
+      "warm_ms": 2.524,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_003",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 38.135,
+      "warm_ms": 2.413,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_004",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 33.488,
+      "warm_ms": 2.079,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_005",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 100.109,
+      "warm_ms": 5.709,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_006",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 115.534,
+      "warm_ms": 5.306,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_007",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 48.997,
+      "warm_ms": 2.956,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_008",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 0.0,
+      "full_cov_at_5": 0.0,
+      "cold_ms": 35.48,
+      "warm_ms": 2.413,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_009",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 34.328,
+      "warm_ms": 1.741,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_010",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 106.844,
+      "warm_ms": 3.922,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_011",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 100.418,
+      "warm_ms": 3.449,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_012",
+      "hop_type": "single_hop",
+      "expected_route": "balanced_hybrid",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 116.757,
+      "warm_ms": 4.66,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_013",
+      "hop_type": "single_hop",
+      "expected_route": "fast_single_hop_locator",
+      "actual_route": "fast_single_hop_locator",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 4.082,
+      "warm_ms": 2.41,
+      "accurate": 1
+    },
+    {
+      "qid": "TEST_C3_014",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 37.218,
+      "warm_ms": 2.327,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C3_015",
+      "hop_type": "multi_hop",
+      "expected_route": "deep_multi_hop",
+      "actual_route": "deep_multi_hop",
+      "recall_at_5": 1.0,
+      "full_cov_at_5": 1.0,
+      "cold_ms": 104.717,
+      "warm_ms": 4.778,
+      "accurate": 0
+    },
+    {
+      "qid": "TEST_C4_001",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "early_abstain",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 0.029,
+      "warm_ms": 0.019,
+      "accurate": 1
+    },
+    {
+      "qid": "TEST_C4_002",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "early_abstain",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 0.011,
+      "warm_ms": 0.011,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C4_003",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "early_abstain",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 0.01,
+      "warm_ms": 0.01,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C4_004",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "early_abstain",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 0.009,
+      "warm_ms": 0.009,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C4_005",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "early_abstain",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 0.009,
+      "warm_ms": 0.009,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C4_006",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "early_abstain",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 0.011,
+      "warm_ms": 0.011,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C4_007",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 31.656,
+      "warm_ms": 1.479,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C4_008",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 31.128,
+      "warm_ms": 1.493,
+      "accurate": null
+    },
+    {
+      "qid": "TEST_C4_009",
+      "hop_type": "unanswerable",
+      "expected_route": "early_abstain",
+      "actual_route": "balanced_hybrid",
+      "recall_at_5": null,
+      "full_cov_at_5": null,
+      "cold_ms": 42.065,
+      "warm_ms": 1.735,
+      "accurate": 0
+    }
+  ]
+}

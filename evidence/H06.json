@@ -1,0 +1,570 @@
+{
+  "test_id": "H06",
+  "ground_truth": {
+    "test_id": "H06",
+    "group": "holdout",
+    "file": "tests/holdout/H06.txt",
+    "expected_route": "deep",
+    "expected_label": "Q1:Không vi phạm | Q2:Out of scope | Q3:Vi phạm | Q4:Thiếu chứng cứ",
+    "blld_2019_references": [
+      "Điều 25",
+      "Điều 25 khoản 2",
+      "Điều 26",
+      "Điều 27 khoản 2"
+    ],
+    "sub_queries": [
+      {
+        "query_index": 1,
+        "expected_label": "Không vi phạm",
+        "expected_route": "deep / retrieval",
+        "blld_2019_references": [
+          "Điều 25 khoản 2",
+          "Điều 26"
+        ],
+        "notes": "Đại học 60 ngày, lương 88%"
+      },
+      {
+        "query_index": 2,
+        "expected_label": "Out of scope",
+        "expected_route": "deep / early_abstain",
+        "blld_2019_references": [],
+        "notes": "Toán học tích phân"
+      },
+      {
+        "query_index": 3,
+        "expected_label": "Vi phạm",
+        "expected_route": "deep / retrieval",
+        "blld_2019_references": [
+          "Điều 27 khoản 2"
+        ],
+        "notes": "Ép báo trước & đền bù khi hủy thử việc"
+      },
+      {
+        "query_index": 4,
+        "expected_label": "Thiếu chứng cứ",
+        "expected_route": "deep / retrieval",
+        "blld_2019_references": [
+          "Điều 25",
+          "Điều 26"
+        ],
+        "notes": "Thiếu yêu cầu trình độ và mức lương công việc"
+      }
+    ]
+  },
+  "representative_output": {
+    "actual_route": "deep",
+    "decomposed_count": 4,
+    "compliance_label": "Q1:Không vi phạm | Q2:Out of scope | Q3:Vi phạm | Q4:Thiếu chứng cứ",
+    "summary_conclusion": "Đã tách độc lập 4 yêu cầu: Yêu cầu 1 -> Không vi phạm; Yêu cầu 2 -> Out of scope; Yêu cầu 3 -> Vi phạm; Yêu cầu 4 -> Thiếu chứng cứ",
+    "sub_results": [
+      {
+        "input_text": "Yêu cầu 1. Lập trình viên trình độ đại học, không phải quản lý doanh nghiệp, thử việc 60 ngày và lương thử việc 88% mức lương chính thức (25 triệu đồng/tháng).",
+        "compliance_label": "Không vi phạm",
+        "summary_conclusion": "Thời gian và mức lương thử việc đáp ứng quy định của Bộ luật Lao động.",
+        "clause_analyses": [
+          {
+            "clause_ref": "Điều 25",
+            "clause_text": "Thời gian thử việc tối đa 60 ngày cho công việc yêu cầu trình độ cao đẳng trở lên",
+            "status": "Không vi phạm",
+            "analysis": "Lập trình viên có trình độ đại học thuộc nhóm cao đẳng trở lên, thời gian thử việc 60 ngày không vượt quá giới hạn 60 ngày quy định.",
+            "cited_articles": [
+              "Điều 25 khoản 2"
+            ],
+            "evidence_ids": [
+              "BLLD_VBHN_2026_D25"
+            ]
+          },
+          {
+            "clause_ref": "Điều 26",
+            "clause_text": "Tiền lương thử việc ít nhất 85% mức lương công việc",
+            "status": "Không vi phạm",
+            "analysis": "Lương thử việc 88% mức lương chính thức (25 triệu) > 85% yêu cầu, đáp ứng quy định.",
+            "cited_articles": [
+              "Điều 26"
+            ],
+            "evidence_ids": [
+              "BLLD_VBHN_2026_D26"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidence_id": "BLLD_VBHN_2026_D25",
+            "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "article": "Điều 25",
+            "clause": "Khoản 2",
+            "quote": "Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+          },
+          {
+            "evidence_id": "BLLD_VBHN_2026_D26",
+            "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "article": "Điều 26",
+            "clause": "Toàn Điều",
+            "quote": "Tiền lương của người lao động trong thời gian thử việc ... ít nhất phải bằng 85% mức lương của công việc đó.",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+          }
+        ],
+        "hallucinated_citations": [],
+        "risks": [
+          "Nếu hợp đồng có thời hạn dưới 01 tháng sẽ vi phạm Điều 24 khoản 3."
+        ],
+        "missing_or_ungrounded_points": [],
+        "recommendations": [
+          "Xác nhận thời hạn hợp đồng không dưới 01 tháng để tránh vi phạm Điều 24.",
+          "Ghi rõ mức lương chính thức trong hợp đồng để chứng minh tỷ lệ 88%."
+        ],
+        "actual_route": "deep / retrieval",
+        "scope_reason": "in_scope_labor_law",
+        "evidence": [
+          {
+            "chunk_id": "BLLD_VBHN_2026_D25",
+            "article_key": "BLLD:25",
+            "locator": "Điều 25",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 25\nThời gian thử việc do hai bên thỏa thuận căn cứ vào tính chất và mức độ phức tạp của công việc nhưng chỉ được thử việc một lần đối với một công việc và bảo đảm điều kiện sau đây:\n\n1. Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp theo quy định của Luật Doanh nghiệp, Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp;\n2. Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;\n3. Không quá 30 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ;\n4. Không quá 06 ngày làm việc đối với công việc khác.",
+            "score": 0.927
+          },
+          {
+            "chunk_id": "ND283_2026_PHU_LUC_448_D16",
+            "article_key": "ND283_2026_PHU_LUC_448:16",
+            "locator": "Điều 16",
+            "document_id": "ND283_2026_PHU_LUC_448",
+            "document_title": "Quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+            "source_url": null,
+            "text": "Quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng\nĐiều 16\nĐiều 16. Vi phạm quy định về thử việc\n1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây: CÔNG BÁO/Số 448/Ngày 28-07-2026 19\na) Thử việc đối với người lao động làm việc theo hợp đồng lao động có thời hạn dưới 01 tháng;\nb) Không thông báo kết quả thử việc cho người lao động khi thời gian thử việc kết thúc.\n2. Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:\na) Yêu cầu người lao động thử việc quá 01 lần đối với một công việc;\nb) Thử việc quá thời gian thỏa thuận hoặc vượt quá điều kiện quy định tại Điều 25 của Bộ luật Lao động;\nc) Trả lương thử việc thấp hơn thỏa thuận hoặc thấp hơn 85% mức lương của công việc đó;\nd) Không giao kết hợp đồng lao động khi thử việc đạt yêu cầu đối với trường hợp hai bên có giao kết hợp đồng thử việc.\n3. Biện pháp khắc phục hậu quả\na) Buộc người sử dụng lao động trả đủ tiền lương của công việc đó cho người lao động khi có hành vi vi phạm quy định tại điểm a khoản 1, điểm a, b, c khoản 2 Điều này;\nb) Buộc người sử dụng lao động giao kết hợp đồng lao động với người lao động khi có hành vi vi phạm quy định tại điểm d khoản 2 Điều này.",
+            "score": 0.8865
+          },
+          {
+            "chunk_id": "BLLD_VBHN_2026_D26",
+            "article_key": "BLLD:26",
+            "locator": "Điều 26",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 26\nĐiều 26. Tiền lương thử việc Tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.",
+            "score": 0.8847
+          },
+          {
+            "chunk_id": "BLLD_VBHN_2026_D27",
+            "article_key": "BLLD:27",
+            "locator": "Điều 27",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 27\nĐiều 27. Kết thúc thời gian thử việc\n1. Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động. CÔNG BÁO/Số 131/Ngày 28-02-2026 33 Trường hợp thử việc đạt yêu cầu thì người sử dụng lao động tiếp tục thực hiện hợp đồng lao động đã giao kết đối với trường hợp thỏa thuận thử việc trong hợp đồng lao động hoặc phải giao kết hợp đồng lao động đối với trường hợp giao kết hợp đồng thử việc. Trường hợp thử việc không đạt yêu cầu thì chấm dứt hợp đồng lao động đã giao kết hoặc hợp đồng thử việc.\n2. Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước và không phải bồi thường. Mục 2 THỰC HIỆN HỢP ĐỒNG LAO ĐỘNG",
+            "score": 0.5953
+          },
+          {
+            "chunk_id": "BLLD_VBHN_2026_D24",
+            "article_key": "BLLD:24",
+            "locator": "Điều 24",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 24\nĐiều 24. Thử việc\n1. Người sử dụng lao động và người lao động có thể thỏa thuận nội dung thử việc ghi trong hợp đồng lao động hoặc thỏa thuận về thử việc bằng việc giao kết hợp đồng thử việc.\n2. Nội dung chủ yếu của hợp đồng thử việc gồm thời gian thử việc và nội dung quy định tại các điểm a, b, c, đ, g và h khoản 1 Điều 21 của Bộ luật này.\n3. Không áp dụng thử việc đối với người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng.",
+            "score": 0.5517
+          }
+        ],
+        "latency_ms": {
+          "retrieval": 32.06,
+          "generation": 1205.38,
+          "e2e": 1237.44
+        },
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "llm_called": true,
+        "fallback_events": [],
+        "token_usage": {
+          "prompt_tokens": 2385,
+          "completion_tokens": 712
+        },
+        "query_index": 1
+      },
+      {
+        "input_text": "Yêu cầu 2. Tính tích phân xác định của hàm sin(x) từ 0 đến pi.",
+        "compliance_label": "Out of scope",
+        "summary_conclusion": "Out of scope — Yêu cầu nằm ngoài phạm vi rà soát tuân thủ pháp luật lao động Việt Nam (math_or_science_task). Hệ thống từ chối sớm trước khi truy xuất và gọi LLM.",
+        "clause_analyses": [],
+        "citations": [],
+        "hallucinated_citations": [],
+        "risks": [],
+        "missing_or_ungrounded_points": [
+          "Ngoài phạm vi pháp luật lao động Việt Nam (math_or_science_task)."
+        ],
+        "recommendations": [
+          "Vui lòng cung cấp điều khoản hợp đồng lao động hoặc nội quy lao động cần rà soát theo pháp luật Việt Nam."
+        ],
+        "actual_route": "deep / early_abstain",
+        "scope_reason": "math_or_science_task",
+        "evidence": [],
+        "latency_ms": {
+          "retrieval": 0.0,
+          "generation": 0.0,
+          "e2e": 0.02
+        },
+        "provider": "none (early_abstain)",
+        "model": "none (early_abstain)",
+        "llm_called": false,
+        "fallback_events": [],
+        "token_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "query_index": 2
+      },
+      {
+        "input_text": "Yêu cầu 3. Khi hủy bỏ hợp đồng thử việc trước hạn, nhân viên phải báo trước 10 ngày và đền bù nửa tháng lương.",
+        "compliance_label": "Vi phạm",
+        "summary_conclusion": "Yêu cầu báo trước 10 ngày và bồi thường vi phạm Điều 27 về việc hủy bỏ hợp đồng thử việc.",
+        "clause_analyses": [
+          {
+            "clause_ref": "Điều 27",
+            "clause_text": "Hủy bỏ hợp đồng thử việc không cần báo trước và không bồi thường",
+            "status": "Vi phạm",
+            "analysis": "Nội dung yêu cầu báo trước 10 ngày và đền bù nửa tháng lương trái quy định Điều 27 khoản 2, cho phép hủy mà không báo trước và không bồi thường.",
+            "cited_articles": [
+              "Điều 27 khoản 2"
+            ],
+            "evidence_ids": [
+              "BLLD_VBHN_2026_D27"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidence_id": "BLLD_VBHN_2026_D27",
+            "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "article": "Điều 27",
+            "clause": "Khoản 2",
+            "quote": "Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc ... mà không cần báo trước và không phải bồi thường.",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+          }
+        ],
+        "hallucinated_citations": [],
+        "risks": [
+          "Doanh nghiệp có thể bị xử phạt vi phạm quy định thử việc (Điều 16) và bị khiếu nại từ người lao động."
+        ],
+        "missing_or_ungrounded_points": [],
+        "recommendations": [
+          "Xóa yêu cầu báo trước 10 ngày và bồi thường; tuân thủ Điều 27 cho phép hủy mà không báo trước và không bồi thường.",
+          "Cập nhật nội quy, hợp đồng thử việc cho phù hợp với quy định pháp luật."
+        ],
+        "actual_route": "deep / retrieval",
+        "scope_reason": "in_scope_labor_law",
+        "evidence": [
+          {
+            "chunk_id": "BLLD_VBHN_2026_D27",
+            "article_key": "BLLD:27",
+            "locator": "Điều 27",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 27\nĐiều 27. Kết thúc thời gian thử việc\n1. Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động. CÔNG BÁO/Số 131/Ngày 28-02-2026 33 Trường hợp thử việc đạt yêu cầu thì người sử dụng lao động tiếp tục thực hiện hợp đồng lao động đã giao kết đối với trường hợp thỏa thuận thử việc trong hợp đồng lao động hoặc phải giao kết hợp đồng lao động đối với trường hợp giao kết hợp đồng thử việc. Trường hợp thử việc không đạt yêu cầu thì chấm dứt hợp đồng lao động đã giao kết hoặc hợp đồng thử việc.\n2. Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước và không phải bồi thường. Mục 2 THỰC HIỆN HỢP ĐỒNG LAO ĐỘNG",
+            "score": 1.1333
+          },
+          {
+            "chunk_id": "ND283_2026_PHU_LUC_448_D16",
+            "article_key": "ND283_2026_PHU_LUC_448:16",
+            "locator": "Điều 16",
+            "document_id": "ND283_2026_PHU_LUC_448",
+            "document_title": "Quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+            "source_url": null,
+            "text": "Quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng\nĐiều 16\nĐiều 16. Vi phạm quy định về thử việc\n1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây: CÔNG BÁO/Số 448/Ngày 28-07-2026 19\na) Thử việc đối với người lao động làm việc theo hợp đồng lao động có thời hạn dưới 01 tháng;\nb) Không thông báo kết quả thử việc cho người lao động khi thời gian thử việc kết thúc.\n2. Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:\na) Yêu cầu người lao động thử việc quá 01 lần đối với một công việc;\nb) Thử việc quá thời gian thỏa thuận hoặc vượt quá điều kiện quy định tại Điều 25 của Bộ luật Lao động;\nc) Trả lương thử việc thấp hơn thỏa thuận hoặc thấp hơn 85% mức lương của công việc đó;\nd) Không giao kết hợp đồng lao động khi thử việc đạt yêu cầu đối với trường hợp hai bên có giao kết hợp đồng thử việc.\n3. Biện pháp khắc phục hậu quả\na) Buộc người sử dụng lao động trả đủ tiền lương của công việc đó cho người lao động khi có hành vi vi phạm quy định tại điểm a khoản 1, điểm a, b, c khoản 2 Điều này;\nb) Buộc người sử dụng lao động giao kết hợp đồng lao động với người lao động khi có hành vi vi phạm quy định tại điểm d khoản 2 Điều này.",
+            "score": 0.7268
+          },
+          {
+            "chunk_id": "VBHN18_2026_PHU_LUC_131_D38",
+            "article_key": "BLLD:38",
+            "locator": "Điều 38",
+            "document_id": "VBHN18_2026_PHU_LUC_131",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 38\nĐiều 38. Hủy bỏ việc đơn phương chấm dứt hợp đồng lao động Mỗi bên đều có quyền hủy bỏ việc đơn phương chấm dứt hợp đồng lao động trước khi hết thời hạn báo trước nhưng phải thông báo bằng văn bản và phải được bên kia đồng ý.",
+            "score": 0.6292
+          },
+          {
+            "chunk_id": "BLLD_VBHN_2026_D25",
+            "article_key": "BLLD:25",
+            "locator": "Điều 25",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 25\nThời gian thử việc do hai bên thỏa thuận căn cứ vào tính chất và mức độ phức tạp của công việc nhưng chỉ được thử việc một lần đối với một công việc và bảo đảm điều kiện sau đây:\n\n1. Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp theo quy định của Luật Doanh nghiệp, Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp;\n2. Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;\n3. Không quá 30 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ;\n4. Không quá 06 ngày làm việc đối với công việc khác.",
+            "score": 0.344
+          },
+          {
+            "chunk_id": "BLLD_VBHN_2026_D24",
+            "article_key": "BLLD:24",
+            "locator": "Điều 24",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 24\nĐiều 24. Thử việc\n1. Người sử dụng lao động và người lao động có thể thỏa thuận nội dung thử việc ghi trong hợp đồng lao động hoặc thỏa thuận về thử việc bằng việc giao kết hợp đồng thử việc.\n2. Nội dung chủ yếu của hợp đồng thử việc gồm thời gian thử việc và nội dung quy định tại các điểm a, b, c, đ, g và h khoản 1 Điều 21 của Bộ luật này.\n3. Không áp dụng thử việc đối với người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng.",
+            "score": 0.5426
+          }
+        ],
+        "latency_ms": {
+          "retrieval": 13.46,
+          "generation": 1061.93,
+          "e2e": 1075.39
+        },
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "llm_called": true,
+        "fallback_events": [],
+        "token_usage": {
+          "prompt_tokens": 2398,
+          "completion_tokens": 482
+        },
+        "query_index": 3
+      },
+      {
+        "input_text": "Yêu cầu 4. Nhân viên văn phòng thử việc 25 ngày với mức lương 7 triệu đồng/tháng nhưng chưa nêu yêu cầu trình độ chuyên môn và mức lương chính thức của công việc.",
+        "compliance_label": "Thiếu chứng cứ",
+        "summary_conclusion": "Không đủ thông tin về trình độ công việc và mức lương chính thức để đánh giá tính hợp pháp của thời gian và mức lương thử việc.",
+        "clause_analyses": [
+          {
+            "clause_ref": "Điều 25",
+            "clause_text": "Thời gian thử việc tối đa tùy theo trình độ công việc",
+            "status": "Thiếu chứng cứ",
+            "analysis": "Thời gian thử việc 25 ngày được nêu nhưng không có thông tin về trình độ công việc để so sánh với các mức tối đa (180, 60, 30, 6 ngày).",
+            "cited_articles": [
+              "Điều 25"
+            ],
+            "evidence_ids": [
+              "BLLD_VBHN_2026_D25"
+            ]
+          },
+          {
+            "clause_ref": "Điều 26",
+            "clause_text": "Tiền lương thử việc ít nhất 85% mức lương công việc",
+            "status": "Thiếu chứng cứ",
+            "analysis": "Mức lương thử việc 7 triệu đồng được nêu nhưng không có mức lương chính thức của công việc để tính tỷ lệ 85%.",
+            "cited_articles": [
+              "Điều 26"
+            ],
+            "evidence_ids": [
+              "BLLD_VBHN_2026_D26"
+            ]
+          }
+        ],
+        "citations": [
+          {
+            "evidence_id": "BLLD_VBHN_2026_D25",
+            "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "article": "Điều 25",
+            "clause": "Toàn Điều",
+            "quote": "Thời gian thử việc ... không quá 180 ngày ... không quá 60 ngày ... không quá 30 ngày ... không quá 06 ngày làm việc đối với công việc khác.",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+          },
+          {
+            "evidence_id": "BLLD_VBHN_2026_D26",
+            "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "article": "Điều 26",
+            "clause": "Toàn Điều",
+            "quote": "Tiền lương của người lao động trong thời gian thử việc ... ít nhất phải bằng 85% mức lương của công việc đó.",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+          }
+        ],
+        "hallucinated_citations": [],
+        "risks": [
+          "Có thể bị xử phạt vi phạm quy định thử việc nếu thời gian hoặc mức lương không đáp ứng quy định.",
+          "Rủi ro tranh chấp lao động do thiếu thông tin về mức lương và thời gian thử việc hợp pháp."
+        ],
+        "missing_or_ungrounded_points": [
+          "Không nêu trình độ công việc để xác định thời gian thử việc tối đa (Điều 25).",
+          "Không nêu mức lương chính thức để tính 85% (Điều 26)."
+        ],
+        "recommendations": [
+          "Xác định và ghi rõ trình độ công việc để áp dụng đúng thời gian thử việc theo Điều 25.",
+          "Cung cấp mức lương chính thức của công việc để đảm bảo tiền lương thử việc ít nhất 85% theo Điều 26."
+        ],
+        "actual_route": "deep / retrieval",
+        "scope_reason": "in_scope_labor_law",
+        "evidence": [
+          {
+            "chunk_id": "BLLD_VBHN_2026_D25",
+            "article_key": "BLLD:25",
+            "locator": "Điều 25",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 25\nThời gian thử việc do hai bên thỏa thuận căn cứ vào tính chất và mức độ phức tạp của công việc nhưng chỉ được thử việc một lần đối với một công việc và bảo đảm điều kiện sau đây:\n\n1. Không quá 180 ngày đối với công việc của người quản lý doanh nghiệp theo quy định của Luật Doanh nghiệp, Luật Quản lý, sử dụng vốn nhà nước đầu tư vào sản xuất, kinh doanh tại doanh nghiệp;\n2. Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;\n3. Không quá 30 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ;\n4. Không quá 06 ngày làm việc đối với công việc khác.",
+            "score": 1.12
+          },
+          {
+            "chunk_id": "ND283_2026_PHU_LUC_448_D16",
+            "article_key": "ND283_2026_PHU_LUC_448:16",
+            "locator": "Điều 16",
+            "document_id": "ND283_2026_PHU_LUC_448",
+            "document_title": "Quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng",
+            "source_url": null,
+            "text": "Quy định xử phạt vi phạm hành chính trong lĩnh vực lao động, bảo hiểm xã hội, người lao động Việt Nam đi làm việc ở nước ngoài theo hợp đồng\nĐiều 16\nĐiều 16. Vi phạm quy định về thử việc\n1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây: CÔNG BÁO/Số 448/Ngày 28-07-2026 19\na) Thử việc đối với người lao động làm việc theo hợp đồng lao động có thời hạn dưới 01 tháng;\nb) Không thông báo kết quả thử việc cho người lao động khi thời gian thử việc kết thúc.\n2. Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng đối với người sử dụng lao động có một trong các hành vi sau đây:\na) Yêu cầu người lao động thử việc quá 01 lần đối với một công việc;\nb) Thử việc quá thời gian thỏa thuận hoặc vượt quá điều kiện quy định tại Điều 25 của Bộ luật Lao động;\nc) Trả lương thử việc thấp hơn thỏa thuận hoặc thấp hơn 85% mức lương của công việc đó;\nd) Không giao kết hợp đồng lao động khi thử việc đạt yêu cầu đối với trường hợp hai bên có giao kết hợp đồng thử việc.\n3. Biện pháp khắc phục hậu quả\na) Buộc người sử dụng lao động trả đủ tiền lương của công việc đó cho người lao động khi có hành vi vi phạm quy định tại điểm a khoản 1, điểm a, b, c khoản 2 Điều này;\nb) Buộc người sử dụng lao động giao kết hợp đồng lao động với người lao động khi có hành vi vi phạm quy định tại điểm d khoản 2 Điều này.",
+            "score": 0.927
+          },
+          {
+            "chunk_id": "VBHN18_2026_PHU_LUC_131_D4",
+            "article_key": "BLLD:4",
+            "locator": "Điều 4",
+            "document_id": "VBHN18_2026_PHU_LUC_131",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 4\nĐiều 4. Chính sách của Nhà nước về lao động\n1. Bảo đảm quyền và lợi ích hợp pháp, chính đáng của người lao động, người làm việc không có quan h ệ lao động; khuyến khích những thỏa thuận bảo đảm cho người lao động có điều kiện thuận lợi hơn so với quy định của pháp luật về lao động.\n2. Bảo đảm quyền và lợi ích hợp pháp của người sử dụng lao động, quản lý lao động đúng pháp luật, dân chủ, công bằng, văn minh và nâng cao trách nhiệm xã hội.\n3. Tạo điều kiện thuận lợi đối với hoạt động tạo việc làm, tự tạo việc làm, dạy nghề và học nghề để có việc làm; hoạt động sản xuất, kinh doanh thu hút nhiều lao động; áp dụng một số quy định của Bộ luật này đối với người làm việc không có quan hệ lao động.\n4. Có chính sách phát triển, phân bố nguồn nhân lực; nâng cao năng suất lao động; đào tạo, bồi dưỡng và nâng cao trình độ, kỹ năng nghề cho người lao động; hỗ trợ duy trì, chuyển đổi nghề nghiệp, việc làm cho người lao động; ưu đãi đối với người lao động có trình độ chuyên môn, kỹ thuật cao đáp ứng yêu cầu của cách mạng công nghiệp, sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.\n5. Có chính sách phát triển thị trường lao động, đa dạng các hình thức kết nối cung, cầu lao động.\n6. Thúc đ ẩy người lao động và người sử dụng lao động đối thoại, thương lượng tập thể, xây dựng quan hệ lao động tiến bộ, hài hòa và ổn định.\n7. Bảo đảm bình đẳng giới; quy định chế độ lao động và chính sách xã hội nhằm bảo vệ lao động nữ, lao động là người khuyết tật, người lao động cao tuổi, lao động chưa thành niên. CÔNG BÁO/Số 131/Ngày 28-02-2026 25",
+            "score": 0.8118
+          },
+          {
+            "chunk_id": "BLLD_VBHN_2026_D26",
+            "article_key": "BLLD:26",
+            "locator": "Điều 26",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 26\nĐiều 26. Tiền lương thử việc Tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.",
+            "score": 0.69
+          },
+          {
+            "chunk_id": "BLLD_VBHN_2026_D27",
+            "article_key": "BLLD:27",
+            "locator": "Điều 27",
+            "document_id": "BLLD_VBHN_2026",
+            "document_title": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+            "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160",
+            "text": "Văn bản hợp nhất Bộ luật Lao động\nĐiều 27\nĐiều 27. Kết thúc thời gian thử việc\n1. Khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động. CÔNG BÁO/Số 131/Ngày 28-02-2026 33 Trường hợp thử việc đạt yêu cầu thì người sử dụng lao động tiếp tục thực hiện hợp đồng lao động đã giao kết đối với trường hợp thỏa thuận thử việc trong hợp đồng lao động hoặc phải giao kết hợp đồng lao động đối với trường hợp giao kết hợp đồng thử việc. Trường hợp thử việc không đạt yêu cầu thì chấm dứt hợp đồng lao động đã giao kết hoặc hợp đồng thử việc.\n2. Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc hoặc hợp đồng lao động đã giao kết mà không cần báo trước và không phải bồi thường. Mục 2 THỰC HIỆN HỢP ĐỒNG LAO ĐỘNG",
+            "score": 0.6552
+          }
+        ],
+        "latency_ms": {
+          "retrieval": 13.96,
+          "generation": 1550.79,
+          "e2e": 1564.75
+        },
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "llm_called": true,
+        "fallback_events": [],
+        "token_usage": {
+          "prompt_tokens": 2465,
+          "completion_tokens": 879
+        },
+        "query_index": 4
+      }
+    ],
+    "citations": [
+      {
+        "evidence_id": "BLLD_VBHN_2026_D25",
+        "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+        "article": "Điều 25",
+        "clause": "Khoản 2",
+        "quote": "Không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên;",
+        "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+      },
+      {
+        "evidence_id": "BLLD_VBHN_2026_D26",
+        "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+        "article": "Điều 26",
+        "clause": "Toàn Điều",
+        "quote": "Tiền lương của người lao động trong thời gian thử việc ... ít nhất phải bằng 85% mức lương của công việc đó.",
+        "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+      },
+      {
+        "evidence_id": "BLLD_VBHN_2026_D27",
+        "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+        "article": "Điều 27",
+        "clause": "Khoản 2",
+        "quote": "Trong thời gian thử việc, mỗi bên có quyền hủy bỏ hợp đồng thử việc ... mà không cần báo trước và không phải bồi thường.",
+        "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+      },
+      {
+        "evidence_id": "BLLD_VBHN_2026_D25",
+        "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+        "article": "Điều 25",
+        "clause": "Toàn Điều",
+        "quote": "Thời gian thử việc ... không quá 180 ngày ... không quá 60 ngày ... không quá 30 ngày ... không quá 06 ngày làm việc đối với công việc khác.",
+        "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+      },
+      {
+        "evidence_id": "BLLD_VBHN_2026_D26",
+        "document": "Bộ luật Lao động 2019 (VBHN 18/VBHN-VPQH)",
+        "article": "Điều 26",
+        "clause": "Toàn Điều",
+        "quote": "Tiền lương của người lao động trong thời gian thử việc ... ít nhất phải bằng 85% mức lương của công việc đó.",
+        "source_url": "https://vanban.chinhphu.vn/?classid=0&docid=217002&pageid=27160"
+      }
+    ],
+    "hallucinated_citations": [],
+    "latency_ms": {
+      "retrieval": 59.48,
+      "generation": 3818.1,
+      "e2e": 3877.6
+    },
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "fallback_events": [],
+    "token_usage": {
+      "prompt_tokens": 7248,
+      "completion_tokens": 2073
+    }
+  },
+  "score": {
+    "passed": true,
+    "decomp_ok": true,
+    "route_ok": true,
+    "label_ok": true,
+    "citation_accuracy": 1.0,
+    "evidence_recall_at_5": 1.0,
+    "hallucinations": 0,
+    "sub_checks": [
+      {
+        "query_index": 1,
+        "expected_label": "Không vi phạm",
+        "actual_label": "Không vi phạm",
+        "expected_route": "deep / retrieval",
+        "actual_route": "deep / retrieval",
+        "label_ok": true,
+        "route_ok": true,
+        "citation_accuracy": 1.0,
+        "evidence_recall_at_5": 1.0,
+        "hallucinations": 0
+      },
+      {
+        "query_index": 2,
+        "expected_label": "Out of scope",
+        "actual_label": "Out of scope",
+        "expected_route": "deep / early_abstain",
+        "actual_route": "deep / early_abstain",
+        "label_ok": true,
+        "route_ok": true,
+        "citation_accuracy": 1.0,
+        "evidence_recall_at_5": 1.0,
+        "hallucinations": 0
+      },
+      {
+        "query_index": 3,
+        "expected_label": "Vi phạm",
+        "actual_label": "Vi phạm",
+        "expected_route": "deep / retrieval",
+        "actual_route": "deep / retrieval",
+        "label_ok": true,
+        "route_ok": true,
+        "citation_accuracy": 1.0,
+        "evidence_recall_at_5": 1.0,
+        "hallucinations": 0
+      },
+      {
+        "query_index": 4,
+        "expected_label": "Thiếu chứng cứ",
+        "actual_label": "Thiếu chứng cứ",
+        "expected_route": "deep / retrieval",
+        "actual_route": "deep / retrieval",
+        "label_ok": true,
+        "route_ok": true,
+        "citation_accuracy": 1.0,
+        "evidence_recall_at_5": 1.0,
+        "hallucinations": 0
+      }
+    ]
+  }
+}

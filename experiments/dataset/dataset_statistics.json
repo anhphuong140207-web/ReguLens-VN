@@ -1,0 +1,337 @@
+{
+  "gate": "GATE_1_DATASET_AUDIT_AND_CODEBASE_SURVEY",
+  "benchmark_executed": false,
+  "models_loaded": false,
+  "paid_api_called": false,
+  "dataset_audit": {
+    "source_dir": "Datasat_in_my_RAG",
+    "requested_dir_dataset_in_my_RAG_exists": false,
+    "file_sha256": {
+      "Datasat_in_my_RAG/ReguLens_all_120_questions.txt": "514715ee0402bf06ebd0af42b0fdbf8ef1f3a5f27e86622a77ca8b72fe7dde8f",
+      "Datasat_in_my_RAG/ReguLens_dev_questions.txt": "87d7771b9366931db8fb3c02bf01c2be8b6dc5ab12813bfc7d15e69c0a28b441",
+      "Datasat_in_my_RAG/ReguLens_test_questions.txt": "6b03242a67000bebde902cf6b338d8900c00668b12cd2c7c59a4ead745360cca",
+      "Datasat_in_my_RAG/ReguLens_expected_evidence.txt": "b44b4009a9a47297f67000886d807d3c59aa4b35be2fcee97e459991831d1201"
+    },
+    "utf8_decode_errors": [],
+    "mojibake_files_detected": 0,
+    "all_120_lines": 120,
+    "dev_lines": 30,
+    "test_lines": 90,
+    "parsed_items": 120,
+    "dev_plus_test_exact_match_all120": true,
+    "exact_duplicates_all120": 0,
+    "dev_test_exact_overlap": 0,
+    "near_duplicates_within_split_ge_070": [
+      {
+        "q1": "TEST_C1_003",
+        "q2": "TEST_C1_004",
+        "jaccard": 0.867
+      },
+      {
+        "q1": "TEST_C1_008",
+        "q2": "TEST_C1_009",
+        "jaccard": 0.882
+      },
+      {
+        "q1": "TEST_C1_008",
+        "q2": "TEST_C1_010",
+        "jaccard": 0.778
+      },
+      {
+        "q1": "TEST_C1_009",
+        "q2": "TEST_C1_010",
+        "jaccard": 0.778
+      },
+      {
+        "q1": "TEST_C1_013",
+        "q2": "TEST_C1_014",
+        "jaccard": 0.857
+      }
+    ],
+    "near_duplicates_cross_split_ge_070": [],
+    "reference_answers_populated": 0,
+    "temporal_or_conflicting_questions_detected": 0,
+    "split_breakdown": {
+      "dev": {
+        "total": 30,
+        "single_hop": 25,
+        "multi_hop": 2,
+        "multi_article": 1,
+        "cross_document": 0,
+        "unanswerable_out_of_scope": 3,
+        "conditional_ambiguous_c3": 5,
+        "temporal_or_conflicting": 0,
+        "categories": {
+          "C1": 10,
+          "C2": 12,
+          "C3": 5,
+          "C4": 3
+        },
+        "avg_tokens": 24.3,
+        "min_tokens": 14,
+        "max_tokens": 38
+      },
+      "test": {
+        "total": 90,
+        "single_hop": 57,
+        "multi_hop": 24,
+        "multi_article": 17,
+        "cross_document": 9,
+        "unanswerable_out_of_scope": 9,
+        "conditional_ambiguous_c3": 15,
+        "temporal_or_conflicting": 0,
+        "categories": {
+          "C1": 30,
+          "C2": 36,
+          "C3": 15,
+          "C4": 9
+        },
+        "avg_tokens": 28.7,
+        "min_tokens": 12,
+        "max_tokens": 44
+      },
+      "all": {
+        "total": 120,
+        "single_hop": 82,
+        "multi_hop": 26,
+        "multi_article": 18,
+        "cross_document": 9,
+        "unanswerable_out_of_scope": 12,
+        "conditional_ambiguous_c3": 20,
+        "temporal_or_conflicting": 0,
+        "categories": {
+          "C1": 40,
+          "C2": 48,
+          "C3": 20,
+          "C4": 12
+        },
+        "avg_tokens": 27.6,
+        "min_tokens": 12,
+        "max_tokens": 44
+      }
+    }
+  },
+  "corpus_audit": {
+    "file_sha256": {
+      "data/legal_corpus.jsonl": "c05eddf7dfda6dace75e2f6f4ccd52fb328e8f899f12f962031d678558359a4c",
+      "data/review/legal_clause_candidates.jsonl": "8764a9d3cb69cd7301e52ca184ae98d83f13bbbe88ac8c3c24d680a5c676dc88",
+      "data/review/legal_clause_candidates_32.jsonl": "ca0ede17c48882b38c29e9ce45ff7523e58d3136be0f57577d75d07eddb4b93f"
+    },
+    "canonical_corpus": {
+      "path": "data/legal_corpus.jsonl",
+      "total_records": 7,
+      "full_production_gate_eligible": 0,
+      "retrieval_role_records": 6,
+      "duplicates": 0,
+      "missing_source_urls": 0,
+      "missing_source_pdf_hashes": 0,
+      "mojibake_records": 0,
+      "gate_errors_sample": [
+        "record 1: missing source_page traceability",
+        "record 2: missing source_page traceability",
+        "record 3: missing source_page traceability",
+        "record 4: missing source_page traceability",
+        "record 5: missing source_page traceability",
+        "record 6: missing source_page traceability",
+        "record 7: missing source_page traceability"
+      ],
+      "validity_status_counts": {
+        "effective": 7
+      },
+      "review_state_counts": {
+        "approved": 7
+      },
+      "evidence_role_counts": {
+        "provenance_only": 1,
+        "current_reference": 6
+      },
+      "avg_tokens": 306.1,
+      "articles_present": [
+        "BLLD:107",
+        "BLLD:113",
+        "BLLD:25",
+        "ND145:60",
+        "ND145:61",
+        "ND145:66"
+      ]
+    },
+    "candidate_pool_unverified": {
+      "paths": [
+        "data/review/legal_clause_candidates.jsonl",
+        "data/review/legal_clause_candidates_32.jsonl"
+      ],
+      "total_records": 16774,
+      "unique_documents": 41,
+      "duplicates": 0,
+      "missing_source_urls": 12165,
+      "missing_source_pdf_hashes": 16774,
+      "records_with_source_page": 0,
+      "mojibake_records": 0,
+      "validity_status_counts": {
+        "effective": 5713,
+        "needs_human_verification": 11061
+      },
+      "review_state_counts": {
+        "approved": 5713,
+        "needs_human_verification": 11061
+      },
+      "avg_tokens": 78.9,
+      "median_tokens": 51.0
+    },
+    "qa_to_corpus_coverage": {
+      "in_scope_questions": 108,
+      "distinct_gold_articles_required": 15,
+      "required_articles_frequency": {
+        "BLLD:105": 7,
+        "BLLD:107": 20,
+        "BLLD:108": 7,
+        "BLLD:113": 34,
+        "BLLD:114": 8,
+        "BLLD:24": 6,
+        "BLLD:25": 14,
+        "BLLD:26": 3,
+        "BLLD:27": 6,
+        "ND145:59": 3,
+        "ND145:60": 3,
+        "ND145:61": 3,
+        "ND145:62": 3,
+        "ND145:65": 3,
+        "ND145:66": 6
+      },
+      "fully_covered_by_canonical_corpus": 63,
+      "uncovered_by_canonical_corpus": 45,
+      "missing_articles_from_canonical": {
+        "BLLD:105": 7,
+        "BLLD:108": 7,
+        "BLLD:114": 8,
+        "BLLD:24": 6,
+        "BLLD:26": 3,
+        "BLLD:27": 6,
+        "ND145:59": 3,
+        "ND145:62": 3,
+        "ND145:65": 3
+      },
+      "missing_articles_from_candidate_pool": {}
+    }
+  },
+  "environment_and_codebase": {
+    "timestamp_utc": "2026-12-11T16:04:48.142263+00:00",
+    "git": {
+      "branch": "data",
+      "commit": "a6f34dda509ddbf18e90e81910aa0441b54f6488",
+      "dirty_working_tree": "true"
+    },
+    "hardware": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "python": "3.11.9",
+      "cpu": "Intel64 Family 6 Model 69 Stepping 1, GenuineIntel",
+      "logical_cores": 4,
+      "ram_total_gb": 3.91,
+      "ram_available_gb": 0.41,
+      "idle_process_rss_mb": 32.1,
+      "cuda_available": false,
+      "disk_c_free_gb": 1.54,
+      "disk_d_free_gb": 16.24
+    },
+    "core_packages": {
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "6.2.0",
+      "transformers": "5.20.2",
+      "torch": "2.14.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.9.1",
+      "networkx": "3.6.1",
+      "pypdf": "6.21.1",
+      "PyMuPDF": "2.0",
+      "easyocr": "1.7.2",
+      "rapidocr-onnxruntime": "1.4.4",
+      "docling": "2.156.0",
+      "openai": "3.35.1",
+      "google-genai": "2.33.0",
+      "httpx": "0.28.1",
+      "streamlit": "1.66.0",
+      "psutil": "7.2.2",
+      "pytest": "9.1.1",
+      "pyarrow": "26.0.0"
+    },
+    "official_sota_packages": {
+      "graphrag": {
+        "installed": false,
+        "version": null
+      },
+      "lightrag-hku": {
+        "installed": false,
+        "version": null
+      },
+      "minirag": {
+        "installed": false,
+        "version": null
+      },
+      "rap-rag": {
+        "installed": false,
+        "version": null
+      },
+      "faiss-cpu": {
+        "installed": false,
+        "version": null
+      },
+      "chromadb": {
+        "installed": false,
+        "version": null
+      },
+      "qdrant-client": {
+        "installed": false,
+        "version": null
+      },
+      "ollama": {
+        "installed": false,
+        "version": null
+      },
+      "llama-cpp-python": {
+        "installed": false,
+        "version": null
+      }
+    },
+    "cached_hf_assets": [
+      "datasets--5CD-AI--Vietnamese-Multi-turn-Chat-Alpaca",
+      "datasets--taidng--UIT-ViQuAD2.0",
+      "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2"
+    ],
+    "env_non_secret": {
+      "GROQ_MODEL": "openai/gpt-oss-20b",
+      "LLM_PROVIDER": "groq",
+      "KAGGLE_MODEL": "google/gemini-3.1-flash-lite-preview",
+      "LLM_DEFAULT": "google/gemini-3.1-flash-lite-preview",
+      "LLM_DEFAULT_EVAL": "google/gemini-3.1-flash-lite-preview",
+      "GROQ_MAX_OUTPUT_TOKENS": "1400",
+      "GROQ_REASONING_EFFORT": "low"
+    },
+    "env_api_key_flags": {
+      "GROQ_API_KEY": true,
+      "MODEL_PROXY_API_KEY": true
+    },
+    "my_rag_codebase_entrypoints": {
+      "ui_app": "app.py",
+      "corpus_and_scope": "src/legal_corpus.py (load_legal_corpus, is_legal_scope_query, filter_results_for_query)",
+      "integrity_gates": "src/integrity.py (require_eligible_corpus, validate_production_record, validate_active_index)",
+      "retriever": "src/retrieval.py (Retriever: bm25, dense, hybrid, expand_context)",
+      "analysis_and_prompt": "src/analysis.py (generate_review, retrieval_only_review, legal-review-json-v4-vi)",
+      "citation_contract": "src/review_contract.py (validate_report, map_claims_to_evidence)",
+      "providers": "src/providers/groq_provider.py, src/providers/kaggle_provider.py",
+      "config": "configs/default.json"
+    }
+  },
+  "generated_dataset_sha256": {
+    "experiments/dataset/golden_qa.json": "8e753d4935691e67fbe28b6e4dcfe6270e3ea4cd9b4d5a07b55616af9c345a28",
+    "experiments/dataset/dev_set.json": "b7309acff253cba4412cbb3232b4a5f52bb08abfa38be098ea60d8fa5935debc",
+    "experiments/dataset/test_set.json": "ad3f813b0700d76c3f0e5845b1f248f2817bb3690d10260637aa548c1744867f"
+  },
+  "gate1_blockers_for_gate2": [
+    "GOLDEN_QA_APPROVAL_REQUIRED: experiments/dataset/golden_qa.json has approval_status=PENDING_USER_APPROVAL and 0/120 reference_answer strings populated (only draft gold_provisions + expected_rubric).",
+    "CORPUS_COVERAGE_AND_PROVENANCE_GAP: data/legal_corpus.jsonl has 0/7 full-gate eligible records (missing source_page) and covers only 63/108 in-scope questions (missing 9 of 15 required articles). Candidate pool covers 15/15 articles but is unverified (needs_human_verification).",
+    "OFFICIAL_BASELINE_PACKAGES_MISSING: graphrag, lightrag-hku, minirag, rap-rag are NOT installed; must either install official packages (check 4GB RAM compatibility) or explicitly label lightweight reproductions as *Inspired / *Approximate.",
+    "LLM_EXECUTION_POLICY_CONFIRMATION: 4.2GB RAM / CPU-only cannot run 3B+ local models reliably; no local ollama/llama-cpp installed; external API (Groq) requires explicit user permission before Gate 3 Smoke Test.",
+    "TEMPORAL_CONFLICTING_LAW_COVERAGE: 0/120 questions explicitly test repealed/conflicting-law temporal overrides unless added during Gate 2 QA approval."
+  ]
+}

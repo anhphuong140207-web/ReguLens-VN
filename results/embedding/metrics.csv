@@ -1,0 +1,3 @@
+run_id,model_id,status,indexing_time_s,dimension,peak_ram_mb,peak_vram_mb,reason
+eval-audit-2026-12-06-v1,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,NOT_RUN,,,,,sentence-transformers unavailable and legal corpus gate blocked
+eval-audit-2026-12-06-v1,BAAI/bge-m3,NOT_RUN,,,,,model download not performed; legal corpus gate blocked and disk constraints
