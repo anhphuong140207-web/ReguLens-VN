@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use ReguLens VN or its benchmark artifacts in your research, please cite it using the metadata below."
+title: "ReguLens VN: Evidence-Grounded Vietnamese Labour-Law Adaptive GraphRAG System"
+version: "0.2.0"
+date-released: "2026-12-20"
+license: "MIT"
+repository-code: "https://github.com/anhphuong140207-web/ReguLens-VN"
+url: "https://github.com/anhphuong140207-web/ReguLens-VN"
+abstract: >-
+  ReguLens VN is a CPU-only, low-RAM (~4.2 GB) Retrieval-Augmented Generation
+  research framework for Vietnamese labour-law compliance analysis. It combines
+  article-level Vietnamese legal structuring, weighted BM25 + dense hybrid
+  retrieval, statutory cross-provision graph expansion, a 4-action Adaptive
+  Complexity Planner (early_abstain, fast_single_hop_locator, balanced_hybrid,
+  deep_multi_hop), strict citation verification, and fail-closed corpus
+  provenance governance.
+keywords:
+  - retrieval-augmented-generation
+  - graphrag
+  - vietnamese-nlp
+  - legal-ai
+  - labour-law
+  - adaptive-rag
+  - citation-grounding
+authors:
+  - alias: "anhphuong140207"
+    email: "anhphuong140207@gmail.com"
+    website: "https://github.com/anhphuong140207-web"
