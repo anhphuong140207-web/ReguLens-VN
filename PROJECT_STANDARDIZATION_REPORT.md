@@ -110,21 +110,17 @@ Executed via `uv` (`Python 3.11.9`, `torch 2.16.0+cpu`, `NODE_OPTIONS="--max-old
 ## 7. Git Commits & GitHub Publication Status
 
 - **Backup Branch:** `backup/pre-standardization-2026-12-20` → `a6f34dd`
-- **Standardized Commits on branch `data`:**
+- **Standardized Commits on branch `data` (pushed to `regulens/main`):**
   1. `0a4c230` — `feat(rag): add adaptive legal RAG engine, multi-provider router, and integrity governance`
   2. `d009c6c` — `feat(experiments): add Audited v2 benchmark suite, 15+6 compliance tests, and verified reports`
   3. `fdbc0ca` — `chore(toolchain): integrate uv, basedpyright, ruff, CI workflow, and GitHub hygiene`
-  4. *(Commit 4 — this documentation & standardization acceptance commit)*
-- **GitHub Publication Status (`BLOCKED_REMOTE_NOT_CREATED`):**
-  - Verified `https://github.com/anhphuong140207-web` exists (`200 OK`), while `https://github.com/anhphuong140207-web/ReguLens-VN` currently returns **`404 Not Found`**, and `gh` CLI is not installed on the host.
-  - Per Section 12 safety policy (no force-push, no overwriting unrelated remote `origin` `PhiDucTung/EGG5-RAG.git`), remote **`regulens`** is pre-configured to `https://github.com/anhphuong140207-web/ReguLens-VN.git`.
-  - **Exact 2-step publication procedure:**
-    1. Create an empty **public** repository named **`ReguLens-VN`** (do *not* initialize with README/License) at https://github.com/new under account **`anhphuong140207-web`** with description: *"Evidence-Grounded Vietnamese Labour-Law Adaptive GraphRAG System (CPU-Only, ~4.2 GB RAM)"* and topics: `rag`, `graphrag`, `vietnamese-nlp`, `legal-ai`, `adaptive-rag`, `python`, `uv`, `streamlit`.
-    2. Push the verified history cleanly (no force push):
-       ```powershell
-       git push -u regulens data:main
-       ```
-       *(Optionally also push the `data` branch: `git push -u regulens data`.)*
+  4. `d84a9fc` — `docs(oss): add MIT license, bilingual READMEs, architecture/dataset/experiment docs, and file registry`
+  5. `7dd6d32` — `docs(readme): add product demo video link to README.md and README.vi.md`
+- **GitHub Publication Status (`VERIFIED_PUBLIC`):**
+  - Live Public URL: **https://github.com/anhphuong140207-web/ReguLens-VN** (`private: false`, `default_branch: main`)
+  - Verified clean fast-forward push via `git push -u regulens data:main` (zero force-push; old private `ReguLens` repo untouched as archive).
+  - Pure standard `LICENSE` (MIT) separated from `NOTICE.md` so GitHub auto-detects `MIT` license cleanly.
+  - Optional GitHub UI polish: add repository topics (`rag`, `graphrag`, `vietnamese-nlp`, `legal-ai`, `adaptive-rag`, `python`, `uv`, `streamlit`) in the About gear icon.
 
 ---
 
