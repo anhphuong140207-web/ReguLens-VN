@@ -1,8 +1,8 @@
 """Build a lightweight PDF copy of the ReguLens method note."""
+
 from pathlib import Path
 
 import fitz
-
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "REGULENS_METHOD.md"

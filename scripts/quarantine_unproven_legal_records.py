@@ -1,4 +1,5 @@
 """Move legal-corpus rows that cannot be current evidence into review storage."""
+
 from __future__ import annotations
 
 import argparse
@@ -46,7 +47,9 @@ def main() -> int:
         args.quarantine.parent.mkdir(parents=True, exist_ok=True)
         existing = []
         if args.quarantine.exists():
-            existing = [json.loads(line) for line in args.quarantine.read_text(encoding="utf-8").splitlines() if line.strip()]
+            existing = [
+                json.loads(line) for line in args.quarantine.read_text(encoding="utf-8").splitlines() if line.strip()
+            ]
         existing_ids = {row.get("chunk_id") for row in existing}
         existing.extend(row for row in quarantined if row.get("chunk_id") not in existing_ids)
         args.quarantine.write_text(

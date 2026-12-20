@@ -1,4 +1,5 @@
 """Bounded Gemini request policy shared by analysis and pre-evaluation."""
+
 from __future__ import annotations
 
 import os
@@ -19,7 +20,7 @@ class GeminiRequestError(RuntimeError):
         return self.user_message
 
     def as_dict(self) -> dict[str, Any]:
-        value = {
+        value: dict[str, Any] = {
             "error_code": self.error_code,
             "provider": self.provider,
             "model": self.model,
@@ -87,7 +88,11 @@ def create_client(genai_module: Any, api_key: str) -> Any:
 
 
 def _status_code(exc: BaseException) -> int | None:
-    for value in (getattr(exc, "status_code", None), getattr(exc, "code", None), getattr(getattr(exc, "response", None), "status_code", None)):
+    for value in (
+        getattr(exc, "status_code", None),
+        getattr(exc, "code", None),
+        getattr(getattr(exc, "response", None), "status_code", None),
+    ):
         try:
             if value is not None:
                 return int(value)
@@ -110,40 +115,65 @@ def classify_error(exc: BaseException, model: str) -> GeminiRequestError:
     text = f"{type(exc).__name__}: {exc}".lower()
     code = _status_code(exc)
     is_429 = code == 429 or "429" in text or "resource_exhausted" in text or "resource exhausted" in text
-    daily = any(marker in text for marker in (
-        "perday", "per_day", "per day", "daily", "requestsperday", "quota exhausted", "quota_exhausted",
-    ))
+    daily = any(
+        marker in text
+        for marker in (
+            "perday",
+            "per_day",
+            "per day",
+            "daily",
+            "requestsperday",
+            "quota exhausted",
+            "quota_exhausted",
+        )
+    )
     retry_after = retry_after_seconds(exc)
     if is_429 and daily:
         return GeminiRequestError(
-            "QUOTA_EXHAUSTED", "gemini", model,
+            "QUOTA_EXHAUSTED",
+            "gemini",
+            model,
             "Gemini đã hết quota theo ngày. Hãy thử lại sau khi quota được cấp lại.",
             retry_after,
         )
     if is_429:
         return GeminiRequestError(
-            "RATE_LIMITED", "gemini", model,
+            "RATE_LIMITED",
+            "gemini",
+            model,
             "Gemini đang giới hạn tần suất tạm thời. Hệ thống sẽ thử lại trong thời gian ngắn.",
             retry_after,
         )
-    if code in {401, 403} or any(marker in text for marker in ("unauthorized", "authentication", "invalid api key", "api key not valid")):
+    if code in {401, 403} or any(
+        marker in text for marker in ("unauthorized", "authentication", "invalid api key", "api key not valid")
+    ):
         return GeminiRequestError(
-            "AUTH_ERROR", "gemini", model,
+            "AUTH_ERROR",
+            "gemini",
+            model,
             "Gemini chưa được xác thực hoặc không có quyền truy cập model.",
         )
-    if code in {408, 500, 502, 503, 504} or any(marker in text for marker in ("unavailable", "temporarily", "server error")):
+    if code in {408, 500, 502, 503, 504} or any(
+        marker in text for marker in ("unavailable", "temporarily", "server error")
+    ):
         return GeminiRequestError(
-            "TRANSIENT_PROVIDER_ERROR", "gemini", model,
+            "TRANSIENT_PROVIDER_ERROR",
+            "gemini",
+            model,
             "Gemini đang tạm thời không khả dụng. Hệ thống sẽ thử lại trong thời gian ngắn.",
             retry_after,
         )
     if isinstance(exc, TimeoutError) or "timeout" in text or "timed out" in text:
         return GeminiRequestError(
-            "TIMEOUT", "gemini", model,
+            "TIMEOUT",
+            "gemini",
+            model,
             "Gemini phản hồi quá thời gian cho phép. Bạn có thể thử lại.",
         )
     return GeminiRequestError(
-        "PROVIDER_ERROR", "gemini", model,
+        "PROVIDER_ERROR",
+        "gemini",
+        model,
         "Gemini không thể hoàn tất yêu cầu. Bạn có thể thử lại.",
     )
 

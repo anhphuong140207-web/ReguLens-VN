@@ -1,12 +1,12 @@
-from pathlib import Path
 import hashlib
-from html import escape
 import importlib
 import inspect
 import json
 import os
 import re
 import sys
+from html import escape
+from pathlib import Path
 from time import perf_counter
 
 ROOT = Path(__file__).resolve().parent
@@ -26,15 +26,21 @@ if "idempotency_key" not in inspect.signature(_analysis.generate_review).paramet
 expand_context = _analysis.expand_context
 generate_review = _analysis.generate_review
 retrieval_only_review = _analysis.retrieval_only_review
-from src.config import dense_batch_size, dense_device, dense_model_name, default_top_k, file_fingerprint
 from src import ingest as _ingest
+from src.config import default_top_k, dense_batch_size, dense_device, dense_model_name, file_fingerprint
 
 # Streamlit can retain an older module object during hot reload. Resolve the
 # backend module once and refresh it only when the current app API is missing.
 _INGEST_API = (
-    "append_approved_record", "can_approve", "chunk_text", "evaluate_chunk",
-    "load_review_record", "make_candidate_record", "remove_pending_record",
-    "save_review_record", "validate_and_rebuild",
+    "append_approved_record",
+    "can_approve",
+    "chunk_text",
+    "evaluate_chunk",
+    "load_review_record",
+    "make_candidate_record",
+    "remove_pending_record",
+    "save_review_record",
+    "validate_and_rebuild",
 )
 if any(not hasattr(_ingest, name) for name in _INGEST_API):
     _ingest = importlib.reload(_ingest)
@@ -48,21 +54,37 @@ make_candidate_record = _ingest.make_candidate_record
 remove_pending_record = _ingest.remove_pending_record
 save_review_record = _ingest.save_review_record
 validate_and_rebuild = _ingest.validate_and_rebuild
-from src.review_contract import map_claims_to_evidence, normalize_report_markdown, validate_report
-from src.prepare import load_corpus
+from src.adaptive_rag import RESEARCH_CORPUS_PATH, AdaptiveLegalEngine
+from src.document_parser import article_units_for_analysis
+from src.integrity import validate_active_index
 from src.legal_corpus import filter_results_for_query, load_legal_corpus
 from src.observability import log_stage, new_trace_context
-from src.document_parser import article_units_for_analysis, parse_document
+from src.prepare import load_corpus
+from src.providers.llm_router import MultiProviderLLMRouter
+from src.review_contract import map_claims_to_evidence, normalize_report_markdown, validate_report
 
 try:
     from src.legal_corpus import is_legal_scope_query
 except ImportError:
     # Compatibility fallback for a stale Streamlit module cache.
     def is_legal_scope_query(query: str) -> bool:
-        phrases = ("thử việc", "hợp đồng lao động", "làm thêm", "thời giờ", "giờ làm việc", "nghỉ hằng năm", "nghỉ phép", "ngày nghỉ", "tiền lương", "lao động")
+        phrases = (
+            "thử việc",
+            "hợp đồng lao động",
+            "làm thêm",
+            "thời giờ",
+            "giờ làm việc",
+            "nghỉ hằng năm",
+            "nghỉ phép",
+            "ngày nghỉ",
+            "tiền lương",
+            "lao động",
+        )
         normalized = " ".join(query.lower().split())
         return any(phrase in normalized for phrase in phrases)
-from src.retrieval import Retriever
+
+
+from src.retrieval import RetrievalResult, Retriever
 
 load_dotenv(ROOT / ".env.kaggle", override=False)
 load_dotenv(ROOT / ".env", override=True)
@@ -196,38 +218,64 @@ st.markdown(
 )
 st.title("ReguLens VN")
 st.caption("Evidence-grounded review · corpus version: corpus_2026-10-06_core_v1")
-st.warning("Đây là công cụ nghiên cứu, không phải tư vấn pháp lý. Chỉ sử dụng kết quả kèm nguồn và trạng thái kiểm duyệt.")
+st.warning(
+    "Đây là công cụ nghiên cứu, không phải tư vấn pháp lý. Chỉ sử dụng kết quả kèm nguồn và trạng thái kiểm duyệt."
+)
+
 
 @st.cache_resource
 def resources(enable_dense: bool, corpus_fingerprint: str):
-    legal_chunks = load_legal_corpus(ROOT / "data" / "legal_corpus.jsonl")
-    if os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}:
-        draft_path = ROOT / "data" / "survey" / "survey_draft_corpus.jsonl"
-        if draft_path.exists():
-            legal_chunks.extend(load_legal_corpus(draft_path, include_unapproved=True, include_unknown_status=True))
-        for ocr_path in sorted((ROOT / "data" / "survey").glob("ocr_draft_corpus*.jsonl")):
-            legal_chunks.extend(load_legal_corpus(ocr_path, include_unapproved=True, include_unknown_status=True))
-    if legal_chunks:
-        return legal_chunks, Retriever(legal_chunks, dense_model=DENSE_MODEL if enable_dense else None, dense_device=DENSE_DEVICE, dense_batch_size=DENSE_BATCH_SIZE), True
-    demo_chunks = load_corpus(ROOT / "data" / "corpus")
-    return demo_chunks, Retriever(demo_chunks, dense_model=DENSE_MODEL if enable_dense else None, dense_device=DENSE_DEVICE, dense_batch_size=DENSE_BATCH_SIZE), False
+    try:
+        validate_active_index(ROOT)
+        legal_chunks = load_legal_corpus(ROOT / "data" / "legal_corpus.jsonl")
+        if not legal_chunks:
+            raise RuntimeError("Production corpus contains no eligible approved records.")
+        retriever = Retriever(
+            legal_chunks,
+            dense_model=DENSE_MODEL if enable_dense else None,
+            dense_device=DENSE_DEVICE,
+            dense_batch_size=DENSE_BATCH_SIZE,
+        )
+        return legal_chunks, retriever, True, None
+    except Exception as exc:
+        # Show the app in demo mode when legal integrity gates block production.
+        # Demo evidence must remain visibly separate from legal answers.
+        demo_chunks = load_corpus(ROOT / "data" / "corpus")
+        retriever = Retriever(
+            demo_chunks,
+            dense_model=DENSE_MODEL if enable_dense else None,
+            dense_device=DENSE_DEVICE,
+            dense_batch_size=DENSE_BATCH_SIZE,
+        )
+        return demo_chunks, retriever, False, f"{type(exc).__name__}: {exc}"
+
+
+@st.cache_resource
+def adaptive_research_engine():
+    return AdaptiveLegalEngine(use_dense=True)
+
 
 with st.sidebar:
     st.markdown("### Điều khiển phiên làm việc")
-    method = st.selectbox("Phương pháp truy xuất", ["bm25", "dense", "hybrid"])
+    method = st.selectbox("Phương pháp truy xuất", ["adaptive", "hybrid", "bm25", "dense"])
     top_k = st.slider("Top-K", 1, 10, min(10, default_top_k()))
     include_parent = st.checkbox("Mở parent context", True)
-    enable_generation = st.checkbox("Bật LLM generation (phân tích đúng/sai)", bool(os.getenv("KAGGLE_MODEL") or os.getenv("GROQ_API_KEY")))
+    enable_generation = st.checkbox(
+        "Bật LLM generation (phân tích đúng/sai)", bool(os.getenv("KAGGLE_MODEL") or os.getenv("GROQ_API_KEY"))
+    )
+    use_research_corpus = st.checkbox(
+        "Dùng Research Benchmark Corpus (250 điều luật, non-production)",
+        value=os.getenv("REGULENS_USE_RESEARCH_CORPUS", "true").strip().lower() in {"1", "true", "yes"}
+        and RESEARCH_CORPUS_PATH.exists(),
+    )
     known_facts_raw = st.text_area("Known facts (JSON tùy chọn)", '{"job_category": null}')
     st.caption(f"Dense device: {DENSE_DEVICE} · batch: {DENSE_BATCH_SIZE}")
 
 LEGAL_CORPUS_PATH = ROOT / "data" / "legal_corpus.jsonl"
 _corpus_files = [LEGAL_CORPUS_PATH]
-if os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}:
-    _corpus_files.extend((ROOT / "data" / "survey").glob("*draft_corpus*.jsonl"))
 _corpus_fingerprint = "|".join(file_fingerprint(path) for path in sorted(_corpus_files) if path.exists())
-chunks, retriever, using_legal_corpus = resources(method in {"dense", "hybrid"}, _corpus_fingerprint)
-include_survey_drafts = os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}
+chunks, retriever, using_legal_corpus, corpus_gate_error = resources(method in {"dense", "hybrid"}, _corpus_fingerprint)
+include_survey_drafts = False
 metric_a, metric_b, metric_c, metric_d = st.columns(4)
 with metric_a:
     st.metric("Chunks đang index", len(chunks))
@@ -236,14 +284,23 @@ with metric_b:
 with metric_c:
     st.metric("Retriever", method.upper())
 with metric_d:
-    st.metric("LLM", "Kaggle" if os.getenv("LLM_PROVIDER", "kaggle").lower() == "kaggle" else os.getenv("LLM_PROVIDER", "off").upper())
+    st.metric(
+        "LLM",
+        "Kaggle"
+        if os.getenv("LLM_PROVIDER", "kaggle").lower() == "kaggle"
+        else os.getenv("LLM_PROVIDER", "off").upper(),
+    )
 st.divider()
-if include_survey_drafts and using_legal_corpus:
-    st.warning("Dang dung corpus approved kem survey draft chua kiem duyet — chi dung de test retrieval, khong dung lam ket luan phap ly.")
+if os.getenv("REGULENS_INCLUDE_SURVEY_DRAFTS", "false").strip().lower() in {"1", "true", "yes"}:
+    st.error("Survey/OCR drafts are isolated from production retrieval and cannot be enabled in the answer path.")
 if using_legal_corpus and not include_survey_drafts:
     st.success("Đang dùng corpus pháp lý đã approved.")
 else:
     st.warning("Chưa có chunk pháp lý approved; hệ thống đang dùng corpus DEMO.")
+    st.error("Legal corpus/index bị chặn; nội dung DEMO không phải căn cứ pháp lý.")
+    if corpus_gate_error:
+        with st.expander("Chi tiết lỗi corpus/index"):
+            st.code(corpus_gate_error)
 st.subheader("Nhập liệu và kiểm duyệt corpus")
 st.caption("Tài liệu mới chỉ trở thành evidence sau khi người dùng bấm Approve.")
 if "upload_reviews" not in st.session_state:
@@ -304,9 +361,7 @@ def render_chunk_metadata(record: dict) -> None:
         (record[key] for key in ("uploaded_at", "upload_time") if record.get(key) is not None),
         None,
     )
-    fields = [
-        (label, record.get(key)) for label, key in metadata_fields
-    ]
+    fields = [(label, record.get(key)) for label, key in metadata_fields]
     fields.append(("thời điểm upload", upload_time))
 
     columns = st.columns(2)
@@ -338,8 +393,8 @@ REVIEW_STATUS_LABELS = {
 def render_review_status_badge(record: dict) -> None:
     """Render the persisted review status without inventing a fallback status."""
     status = record.get("approval_status")
-    label = REVIEW_STATUS_LABELS.get(status, "Chưa có trạng thái")
-    css_status = status if status in REVIEW_STATUS_LABELS else "unknown"
+    label = REVIEW_STATUS_LABELS.get(status, "Chưa có trạng thái") if isinstance(status, str) else "Chưa có trạng thái"
+    css_status = status if isinstance(status, str) and status in REVIEW_STATUS_LABELS else "unknown"
     st.markdown(
         f'<span class="review-status-badge review-status-{css_status}">{escape(label)}</span>',
         unsafe_allow_html=True,
@@ -516,7 +571,7 @@ if upload_text and st.button(
         action="pre_evaluate_upload",
         file_chars=len(upload_text),
     )
-    document_id = Path(primary_upload["name"]).stem.replace(" ", "_")
+    document_id = Path(primary_upload["name"]).stem.replace(" ", "_") if primary_upload else "uploaded_document"
     evaluated_records = []
     new_records_to_persist = []
     evaluation_status = None
@@ -565,17 +620,16 @@ if upload_text and st.button(
         if evaluation_status is not None:
             evaluation_status.update(label="Phân tích thất bại", state="error")
         st.session_state.upload_reviews = []
-        st.error(
-            f"Đánh giá tài liệu thất bại ({type(exc).__name__}). "
-            f"File vẫn được giữ lại để thử lại: {exc}"
-        )
+        st.error(f"Đánh giá tài liệu thất bại ({type(exc).__name__}). File vẫn được giữ lại để thử lại: {exc}")
     finally:
         st.session_state.upload_evaluation_running = False
 
     for index, record in enumerate(st.session_state.upload_reviews):
         evaluation = record.get("pre_evaluation", {})
         status_label = REVIEW_STATUS_LABELS.get(record.get("approval_status"), "Chưa có trạng thái")
-        with st.expander(f"{record['chunk_id']} · {evaluation.get('classification', 'unknown')} · {status_label}", expanded=True):
+        with st.expander(
+            f"{record['chunk_id']} · {evaluation.get('classification', 'unknown')} · {status_label}", expanded=True
+        ):
             render_review_status_badge(record)
             render_chunk_view(record)
             st.json(evaluation)
@@ -615,7 +669,9 @@ if upload_text and st.button(
                     except Exception as exc:
                         st.session_state[action_key] = False
                         st.error(f"Reject thất bại: {type(exc).__name__}: {exc}")
-            if request_review.button("Request Review", key=f"request_review_{record['chunk_id']}", disabled=buttons_disabled):
+            if request_review.button(
+                "Request Review", key=f"request_review_{record['chunk_id']}", disabled=buttons_disabled
+            ):
                 st.session_state[action_key] = True
                 try:
                     updated = save_review_record(record, "needs_review")
@@ -653,16 +709,17 @@ if upload_text and st.button(
                         validation_log, rebuild_log = validate_and_rebuild()
                         feedback = "Đã Approve, validate và rebuild BM25/Dense index." + (cleanup_error or "")
                     except Exception as exc:
-                        feedback = f"Đã Approve; backend đã cập nhật nhưng rebuild thất bại: {type(exc).__name__}: {exc}." + (cleanup_error or "")
+                        feedback = (
+                            f"Đã Approve; backend đã cập nhật nhưng rebuild thất bại: {type(exc).__name__}: {exc}."
+                            + (cleanup_error or "")
+                        )
                     st.session_state["review_feedback"] = ("success", feedback)
                     st.rerun()
                 except Exception as exc:
                     st.session_state[action_key] = False
                     st.error(f"Approve thất bại: {type(exc).__name__}: {exc}")
 
-REVIEW_PROPOSITION_RE = re.compile(
-    r"(?<!\S)(?=Điều\s+\d+\s*[.:)])", re.IGNORECASE
-)
+REVIEW_PROPOSITION_RE = re.compile(r"(?<!\S)(?=Điều\s+\d+\s*[.:)])", re.IGNORECASE)
 
 
 def split_review_propositions(text: str) -> list[str]:
@@ -676,9 +733,15 @@ LLM_H2_RE = re.compile(r"^## ", flags=re.MULTILINE)
 def validate_llm_report(assessment: object) -> tuple[bool, dict[str, object]]:
     """Accept only a non-empty LLM report with exactly five H2 headings."""
     if not isinstance(assessment, str) or not assessment.strip():
-        return False, {"status": "invalid_report", "errors": ["assessment does not contain the required five Markdown sections"]}
+        return False, {
+            "status": "invalid_report",
+            "errors": ["assessment does not contain the required five Markdown sections"],
+        }
     if len(LLM_H2_RE.findall(assessment)) != 5:
-        return False, {"status": "invalid_report", "errors": ["assessment does not contain the required five Markdown sections"]}
+        return False, {
+            "status": "invalid_report",
+            "errors": ["assessment does not contain the required five Markdown sections"],
+        }
     return True, {}
 
 
@@ -689,7 +752,7 @@ def report_section(markdown: str, section_number: int) -> str:
     for index, match in enumerate(matches):
         if match.group(0).startswith(f"## {section_number}."):
             end = matches[index + 1].start() if index + 1 < len(matches) else len(markdown)
-            return markdown[match.end():end].strip()
+            return markdown[match.end() : end].strip()
     return ""
 
 
@@ -728,9 +791,7 @@ def render_review_result(
         evidence_count=len(evidence),
         proposition_count=len(review.get("propositions") or []),
         proposition_comment_count=sum(
-            bool(item.get("comment"))
-            for item in (review.get("propositions") or [])
-            if isinstance(item, dict)
+            bool(item.get("comment")) for item in (review.get("propositions") or []) if isinstance(item, dict)
         ),
     )
     status = review_status_label(review, evidence)
@@ -748,7 +809,8 @@ def render_review_result(
     if analysis is None:
         if review.get("analysis_status") in {"failed", "partial"}:
             st.error("Đã truy xuất evidence nhưng LLM chưa tạo được đánh giá hợp lệ.")
-            error_info = review.get("error") if isinstance(review.get("error"), dict) else {}
+            raw_error = review.get("error")
+            error_info: dict = raw_error if isinstance(raw_error, dict) else {}
             error_code = error_info.get("error_code")
             retry_after = error_info.get("retry_after_seconds")
             error_provider = error_info.get("provider") or review.get("provider") or "LLM"
@@ -762,18 +824,22 @@ def render_review_result(
                 "TRANSIENT_PROVIDER_ERROR": "Gemini đang tạm thời không khả dụng. Hãy thử lại sau.",
                 "PROVIDER_ERROR": "Gemini trả về lỗi nhà cung cấp. Hãy kiểm tra cấu hình model/API và thử lại.",
             }
-            user_message = code_messages.get(error_code) or error_info.get("user_message")
+            user_message = (code_messages.get(error_code) if isinstance(error_code, str) else None) or error_info.get(
+                "user_message"
+            )
             if user_message:
                 suffix = f" Thời gian dự kiến: {retry_after} giây." if retry_after else ""
                 st.caption(f"[{error_provider}] {user_message}{suffix}")
             if error_info:
                 with st.expander("Chi tiết lỗi kỹ thuật", expanded=False):
-                    st.json({
-                        "error_code": error_info.get("error_code"),
-                        "provider": error_info.get("provider"),
-                        "model": error_info.get("model"),
-                        "message": error_info.get("user_message"),
-                    })
+                    st.json(
+                        {
+                            "error_code": error_info.get("error_code"),
+                            "provider": error_info.get("provider"),
+                            "model": error_info.get("model"),
+                            "message": error_info.get("user_message"),
+                        }
+                    )
             elif review.get("missing_context"):
                 st.caption("Gemini không thể hoàn tất yêu cầu. Bạn có thể thử lại.")
         else:
@@ -798,17 +864,18 @@ def render_review_result(
         # A legacy response without structured propositions is rendered as one
         # explicit claim. Never split details and zip them by array index.
         claim_id = "claim_" + hashlib.sha256(selected_text.strip().encode("utf-8")).hexdigest()[:16]
-        propositions = [{
-            "claim_id": claim_id,
-            "title": "Toàn bộ mệnh đề đang đánh giá",
-            "claim": selected_text,
-            "text": selected_text,
-            "status": status,
-            "comment": report_section(analysis.get("assessment", ""), 2),
-            "evidence_ids": [],
-        }]
+        propositions = [
+            {
+                "claim_id": claim_id,
+                "title": "Toàn bộ mệnh đề đang đánh giá",
+                "claim": selected_text,
+                "text": selected_text,
+                "status": status,
+                "comment": report_section(analysis.get("assessment", ""), 2),
+                "evidence_ids": [],
+            }
+        ]
 
-    evidence_by_id = {item.get("chunk_id"): item for item in evidence}
     citation_by_id = {
         citation.get("chunk_id"): citation
         for citation in analysis.get("citations", [])
@@ -825,7 +892,9 @@ def render_review_result(
         )
     for index, proposition in enumerate(propositions, 1):
         claim_id = proposition.get("claim_id")
-        proposition_text = proposition.get("text") or proposition.get("content") or proposition.get("claim") or selected_text
+        proposition_text = (
+            proposition.get("text") or proposition.get("content") or proposition.get("claim") or selected_text
+        )
         proposition_status = proposition.get("status") or proposition.get("compliance_status") or status
         article_match = re.search(r"\bĐiều\s+(\d+)\b", proposition_text, flags=re.IGNORECASE)
         article_label = f"Điều {article_match.group(1)}" if article_match else f"Mệnh đề {index}"
@@ -863,7 +932,11 @@ def render_review_result(
                         for item in related:
                             evidence_id = item.get("chunk_id") or "Không rõ chunk"
                             source = item.get("source") or {}
-                            source_url = source.get("source_url") or source.get("url") or citation_by_id.get(evidence_id, {}).get("url")
+                            source_url = (
+                                source.get("source_url")
+                                or source.get("url")
+                                or citation_by_id.get(evidence_id, {}).get("url")
+                            )
                             st.markdown(f"**Evidence ID:** `{evidence_id}`")
                             if source_url:
                                 st.caption(f"URL: {source_url}")
@@ -890,6 +963,78 @@ def render_review_result(
         latency_ms=round((perf_counter() - render_started) * 1000, 2),
         status=review.get("status"),
     )
+
+
+def render_adaptive_result(adaptive_res: dict) -> None:
+    """Render all 7 required compliance sections for Adaptive FAST / BALANCED / DEEP runs."""
+    st.subheader("Kết quả đánh giá tài liệu (Adaptive RAG)")
+    label = adaptive_res.get("compliance_label", "Chưa xác định")
+    route = adaptive_res.get("actual_route", "unknown")
+    lat = adaptive_res.get("latency_ms", {})
+    prov = adaptive_res.get("provider", "none")
+    model = adaptive_res.get("model", "none")
+
+    st.markdown(
+        f'<div class="review-result-status" title="{escape(str(label))}">{escape(str(label))}</div>',
+        unsafe_allow_html=True,
+    )
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Actual Route", str(route))
+    c2.metric("Retrieval (ms)", f"{lat.get('retrieval', 0.0):.1f}")
+    c3.metric("Generation (ms)", f"{lat.get('generation', 0.0):.1f}")
+    c4.metric("E2E (ms)", f"{lat.get('e2e', 0.0):.1f}")
+    st.caption(
+        f"Provider/Model: {prov} / {model} · Sub-queries: {adaptive_res.get('decomposed_count', 1)} · "
+        f"Citations: {len(adaptive_res.get('citations') or [])} · Hallucinated stripped: {len(adaptive_res.get('hallucinated_citations') or [])}"
+    )
+    st.markdown(f"**1. Kết luận tuân thủ:** {adaptive_res.get('summary_conclusion', '')}")
+
+    for sub in adaptive_res.get("sub_results") or []:
+        q_idx = sub.get("query_index", 1)
+        sub_label = sub.get("compliance_label", "")
+        sub_route = sub.get("actual_route", route)
+        with st.container(border=True):
+            st.markdown(f"### Yêu cầu {q_idx} — `{sub_label}` · Route: `{sub_route}`")
+            st.text(sub.get("input_text", ""))
+            st.markdown(f"**Kết luận:** {sub.get('summary_conclusion', '')}")
+            if sub_label == "Out of scope":
+                st.info(
+                    f"Lý do từ chối sớm (Early Abstention): `{sub.get('scope_reason', '')}` — không truy xuất, không gọi LLM."
+                )
+                continue
+            clauses = sub.get("clause_analyses") or []
+            if clauses:
+                st.markdown("**2. Phân tích chi tiết từng điều khoản:**")
+                for cl in clauses:
+                    st.markdown(
+                        f"- **{cl.get('clause_ref', '')} (`{cl.get('status', '')}`):** {cl.get('analysis', '')}"
+                    )
+            cits = sub.get("citations") or []
+            if cits:
+                st.markdown("**3. Căn cứ pháp lý chính xác:**")
+                for cit in cits:
+                    url_part = f" · [Nguồn]({cit['source_url']})" if cit.get("source_url") else ""
+                    st.markdown(
+                        f"- `{cit.get('evidence_id', '')}` — **{cit.get('document', '')}**, {cit.get('article', '')} {cit.get('clause', '')}{url_part}\n  > {cit.get('quote', '')}"
+                    )
+            if sub.get("risks"):
+                st.markdown("**4. Rủi ro và hậu quả pháp lý:**")
+                for rk in sub["risks"]:
+                    st.markdown(f"- {rk}")
+            if sub.get("missing_or_ungrounded_points"):
+                st.markdown("**5. Điểm không có cơ sở pháp lý / thiếu chứng cứ:**")
+                for mp in sub["missing_or_ungrounded_points"]:
+                    st.markdown(f"- {mp}")
+            if sub.get("recommendations"):
+                st.markdown("**6. Hành động đề xuất:**")
+                for rec in sub["recommendations"]:
+                    st.markdown(f"- {rec}")
+            with st.expander(
+                f"7. Retrieval Evidence & Scores ({len(sub.get('evidence') or [])} chunks)", expanded=False
+            ):
+                for ev in sub.get("evidence") or []:
+                    st.markdown(f"**`{ev.get('chunk_id')}`** · `{ev.get('locator')}` · score=`{ev.get('score')}`")
+                    st.text(ev.get("text", "")[:600])
 
 
 default_text = "Thời gian thử việc cần được xác định theo loại công việc và thỏa thuận."
@@ -920,103 +1065,135 @@ if st.button(
     if not selected_text.strip():
         st.error("Hãy nhập một đoạn chính sách.")
         st.stop()
-    if not is_legal_scope_query(selected_text) and using_legal_corpus:
-        result = type("EmptyResult", (), {"results": [], "latency_ms": 0.0})()
-    else:
-        if using_legal_corpus and len(selected_text) > 400:
-            blocks = [block.strip() for block in re.split(r"(?=Điều\s+\d+\b)", selected_text, flags=re.IGNORECASE) if block.strip()]
-            blocks = list(dict.fromkeys(blocks))
-            blocks = blocks[:12] or [selected_text]
-            merged = {}
-            total_latency = 0.0
-            for block in blocks:
-                part = getattr(retriever, method)(block, top_k)
-                total_latency += part.latency_ms
-                for item in filter_results_for_query(block, part.results):
-                    previous = merged.get(item["chunk_id"])
-                    if previous is None or item["score"] > previous["score"]:
-                        merged[item["chunk_id"]] = item
-            result = type("MergedResult", (), {"results": list(merged.values()), "latency_ms": total_latency})()
-        else:
-            result = getattr(retriever, method)(selected_text, top_k)
-            if using_legal_corpus:
-                result.results = filter_results_for_query(selected_text, result.results)
-    evidence = expand_context(result.results, chunks, include_parent)
-    log_stage(
-        "retrieval_evidence_bundle",
-        trace_id=trace_id,
-        request_id=request_id,
-        method=method,
-        retrieved_count=len(result.results),
-        evidence_count=len(evidence),
-        retrieval_latency_ms=round(result.latency_ms, 2),
-        evidence_ids=[item.get("chunk_id") for item in evidence],
-    )
-    review_document_id = Path(primary_upload["name"]).stem if primary_upload else "ad_hoc_query"
-    idempotency_key = hashlib.sha256(
-        json.dumps(
-            {
-                "document_id": review_document_id,
-                "selected_text": selected_text,
-                "evidence_ids": sorted(item.get("chunk_id", "") for item in evidence),
-                "model": os.getenv("GEMINI_MODEL", "gemini-flash-latest"),
-            },
-            ensure_ascii=False,
-            sort_keys=True,
-        ).encode("utf-8")
-    ).hexdigest()
-    if enable_generation:
-        with st.status("Đang sinh nhận xét bằng LLM...", expanded=False) as generation_status:
-            review = generate_review(
-                selected_text,
-                known_facts,
-                evidence,
-                document_id=review_document_id,
-                trace_id=trace_id,
-                request_id=request_id,
-                idempotency_key=idempotency_key,
-            )
-            generation_status.update(
-                label="Đã nhận phản hồi LLM" if review.get("analysis_status") == "success" else "LLM không hoàn tất",
-                state="complete" if review.get("analysis_status") == "success" else "error",
-            )
-    else:
-        review = retrieval_only_review(evidence)
-    log_stage(
-        "api_response",
-        trace_id=trace_id,
-        request_id=request_id,
-        status=review.get("status"),
-        error_code=(review.get("error") or {}).get("error_code") if isinstance(review.get("error"), dict) else None,
-        has_assessment=isinstance(review.get("assessment"), str) and bool(review.get("assessment")),
-        proposition_count=len(review.get("propositions") or []),
-        citation_count=len(review.get("citations") or []),
-    )
-    if enable_generation and review.get("analysis_status") == "success" and review.get("provider") != "kaggle":
-        review["assessment"] = normalize_report_markdown(review.get("assessment", ""))
-        report_errors = validate_report(
-            review["assessment"],
-            evidence,
-            proposition_results=review.get("propositions"),
-            mode="production",
+    if method == "adaptive" and (using_legal_corpus or use_research_corpus):
+        eng = adaptive_research_engine()
+        router = MultiProviderLLMRouter(
+            groq_model=os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b"),
+            timeout_seconds=30.0,
         )
-        if report_errors:
-            review["analysis_status"] = "failed"
-            review["llm_analysis"] = None
-            review["missing_context"] = report_errors
-    st.session_state.review_result = {
-        "review": review,
-        "selected_text": selected_text,
-        "evidence": evidence,
-        "raw_top_k": list(result.results),
-        "method": method,
-        "latency_ms": result.latency_ms,
-        "trace_id": trace_id,
-        "request_id": request_id,
-    }
-    st.session_state.llm_request_running = False
+        with st.status(
+            "Đang chạy Adaptive RAG (Scope Gate -> Decomposition -> Retrieval -> LLM)...", expanded=False
+        ) as adaptive_status:
+            adaptive_out = eng.evaluate_document(
+                selected_text,
+                llm_router=router,
+                top_k=top_k,
+                retrieval_mode="adaptive",
+            )
+            router.close()
+            adaptive_status.update(
+                label=f"Hoàn tất ({adaptive_out['actual_route']} -> {adaptive_out['compliance_label']})",
+                state="complete",
+            )
+        st.session_state.adaptive_result = adaptive_out
+        st.session_state.llm_request_running = False
+    else:
+        st.session_state.pop("adaptive_result", None)
+        if not is_legal_scope_query(selected_text) and using_legal_corpus:
+            result = RetrievalResult(method, [], 0.0)
+        else:
+            if using_legal_corpus and len(selected_text) > 400:
+                blocks = [
+                    block.strip()
+                    for block in re.split(r"(?=Điều\s+\d+\b)", selected_text, flags=re.IGNORECASE)
+                    if block.strip()
+                ]
+                blocks = list(dict.fromkeys(blocks))
+                blocks = blocks[:12] or [selected_text]
+                merged = {}
+                total_latency = 0.0
+                for block in blocks:
+                    part = getattr(retriever, method)(block, top_k)
+                    total_latency += part.latency_ms
+                    for item in filter_results_for_query(block, part.results):
+                        previous = merged.get(item["chunk_id"])
+                        if previous is None or item["score"] > previous["score"]:
+                            merged[item["chunk_id"]] = item
+                result = RetrievalResult(method, list(merged.values()), total_latency)
+            else:
+                result = getattr(retriever, method)(selected_text, top_k)
+                if using_legal_corpus:
+                    result.results = filter_results_for_query(selected_text, result.results)
+        evidence = expand_context(result.results, chunks, include_parent)
+        log_stage(
+            "retrieval_evidence_bundle",
+            trace_id=trace_id,
+            request_id=request_id,
+            method=method,
+            retrieved_count=len(result.results),
+            evidence_count=len(evidence),
+            retrieval_latency_ms=round(result.latency_ms, 2),
+            evidence_ids=[item.get("chunk_id") for item in evidence],
+        )
+        review_document_id = Path(primary_upload["name"]).stem if primary_upload else "ad_hoc_query"
+        idempotency_key = hashlib.sha256(
+            json.dumps(
+                {
+                    "document_id": review_document_id,
+                    "selected_text": selected_text,
+                    "evidence_ids": sorted(item.get("chunk_id", "") for item in evidence),
+                    "model": os.getenv("GEMINI_MODEL", "gemini-flash-latest"),
+                },
+                ensure_ascii=False,
+                sort_keys=True,
+            ).encode("utf-8")
+        ).hexdigest()
+        if enable_generation:
+            with st.status("Đang sinh nhận xét bằng LLM...", expanded=False) as generation_status:
+                review = generate_review(
+                    selected_text,
+                    known_facts,
+                    evidence,
+                    document_id=review_document_id,
+                    trace_id=trace_id,
+                    request_id=request_id,
+                    idempotency_key=idempotency_key,
+                )
+                generation_status.update(
+                    label="Đã nhận phản hồi LLM"
+                    if review.get("analysis_status") == "success"
+                    else "LLM không hoàn tất",
+                    state="complete" if review.get("analysis_status") == "success" else "error",
+                )
+        else:
+            review = retrieval_only_review(evidence)
+        log_stage(
+            "api_response",
+            trace_id=trace_id,
+            request_id=request_id,
+            status=review.get("status"),
+            error_code=(review.get("error") or {}).get("error_code") if isinstance(review.get("error"), dict) else None,
+            has_assessment=isinstance(review.get("assessment"), str) and bool(review.get("assessment")),
+            proposition_count=len(review.get("propositions") or []),
+            citation_count=len(review.get("citations") or []),
+        )
+        if enable_generation and review.get("analysis_status") == "success" and review.get("provider") != "kaggle":
+            review["assessment"] = normalize_report_markdown(review.get("assessment", ""))
+            report_errors = validate_report(
+                review["assessment"],
+                evidence,
+                proposition_results=review.get("propositions"),
+                mode="production",
+            )
+            if report_errors:
+                review["analysis_status"] = "failed"
+                review["llm_analysis"] = None
+                review["missing_context"] = report_errors
+        st.session_state.review_result = {
+            "review": review,
+            "selected_text": selected_text,
+            "evidence": evidence,
+            "raw_top_k": list(result.results),
+            "method": method,
+            "latency_ms": result.latency_ms,
+            "trace_id": trace_id,
+            "request_id": request_id,
+        }
+        st.session_state.llm_request_running = False
 
-if "review_result" in st.session_state:
+if "adaptive_result" in st.session_state:
+    render_adaptive_result(st.session_state.adaptive_result)
+elif "review_result" in st.session_state:
     saved_review = st.session_state.review_result
     render_review_result(
         saved_review["review"],
@@ -1027,4 +1204,3 @@ if "review_result" in st.session_state:
         trace_id=saved_review.get("trace_id", "unknown"),
         request_id=saved_review.get("request_id", "unknown"),
     )
-

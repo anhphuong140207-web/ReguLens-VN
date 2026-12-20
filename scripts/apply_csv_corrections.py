@@ -1,4 +1,5 @@
 """Apply explicit CSV text corrections to the review candidate corpus."""
+
 from __future__ import annotations
 
 import csv
@@ -51,7 +52,9 @@ def main() -> None:
             row["text_hash"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
             changed_chunks += 1
 
-    TARGET.write_text("\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n", encoding="utf-8")
+    TARGET.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n", encoding="utf-8"
+    )
     print(f"CHUNKS={len(rows)}")
     print(f"CHANGED_CHUNKS={changed_chunks}")
     print(f"REPLACEMENTS={replacements}")

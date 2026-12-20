@@ -1,10 +1,10 @@
 """Measured BM25/dense/hybrid retrieval benchmark on approved legal queries."""
+
 from __future__ import annotations
 
 import json
 import sys
 from pathlib import Path
-
 from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +26,11 @@ def hit_and_rr(results: list[dict], gold: set[str], k: int) -> tuple[float, floa
 def main() -> None:
     chunks = load_legal_corpus(ROOT / "data" / "legal_corpus.jsonl")
     retriever = Retriever(chunks, dense_model=dense_model_name())
-    queries = [json.loads(line) for line in (ROOT / "data" / "eval" / "legal_queries.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    queries = [
+        json.loads(line)
+        for line in (ROOT / "data" / "eval" / "legal_queries.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
     methods = ("bm25", "dense", "hybrid")
     ks = (1, 3, 5)
     rows: list[dict] = []
@@ -39,32 +43,60 @@ def main() -> None:
             result = getattr(retriever, method)(query["selected_text"], max(ks))
             per_method[method] = result.results
             expanded = retriever.expand_context(result.results)
-            rows.append({
-                "query_id": query["query_id"],
-                "method": method,
-                "latency_ms": round(result.latency_ms or (perf_counter() - started) * 1000, 3),
-                **{f"hit_at_{k}": hit_and_rr(result.results, gold, k)[0] for k in ks},
-                "mrr_at_5": hit_and_rr(result.results, gold, 5)[1],
-                "raw_top_k": result.results,
-                "expanded_evidence_bundle": expanded,
-            })
+            rows.append(
+                {
+                    "query_id": query["query_id"],
+                    "method": method,
+                    "latency_ms": round(result.latency_ms or (perf_counter() - started) * 1000, 3),
+                    **{f"hit_at_{k}": hit_and_rr(result.results, gold, k)[0] for k in ks},
+                    "mrr_at_5": hit_and_rr(result.results, gold, 5)[1],
+                    "raw_top_k": result.results,
+                    "expanded_evidence_bundle": expanded,
+                }
+            )
             provisions = [item.get("provision_id") or item.get("chunk_id") for item in result.results]
             if len(provisions) != len(set(provisions)):
-                failures.append({"query_id": query["query_id"], "method": method, "type": "duplicate_result", "ids": provisions})
+                failures.append(
+                    {"query_id": query["query_id"], "method": method, "type": "duplicate_result", "ids": provisions}
+                )
             for k in ks:
                 if gold and not set(provisions[:k]) & gold:
-                    failures.append({"query_id": query["query_id"], "method": method, "type": "gold_not_in_top_k", "k": k, "gold": sorted(gold), "raw_ids": provisions[:k]})
+                    failures.append(
+                        {
+                            "query_id": query["query_id"],
+                            "method": method,
+                            "type": "gold_not_in_top_k",
+                            "k": k,
+                            "gold": sorted(gold),
+                            "raw_ids": provisions[:k],
+                        }
+                    )
             if not gold and result.results:
-                failures.append({"query_id": query["query_id"], "method": method, "type": "unsupported_query_returned_results", "raw_ids": provisions})
+                failures.append(
+                    {
+                        "query_id": query["query_id"],
+                        "method": method,
+                        "type": "unsupported_query_returned_results",
+                        "raw_ids": provisions,
+                    }
+                )
             context_ids = {item.get("chunk_id") for item in expanded}
             missing_context = []
             for item in result.results:
                 missing_context.extend(
-                    context_id for context_id in [item.get("parent_id"), *(item.get("related_ids") or [])]
+                    context_id
+                    for context_id in [item.get("parent_id"), *(item.get("related_ids") or [])]
                     if context_id and context_id not in context_ids
                 )
             if missing_context:
-                failures.append({"query_id": query["query_id"], "method": method, "type": "missing_parent_or_related_context", "ids": sorted(set(missing_context))})
+                failures.append(
+                    {
+                        "query_id": query["query_id"],
+                        "method": method,
+                        "type": "missing_parent_or_related_context",
+                        "ids": sorted(set(missing_context)),
+                    }
+                )
         for k in ks:
             bm25_ids = {x.get("provision_id") or x.get("chunk_id") for x in per_method["bm25"][:k]}
             dense_ids = {x.get("provision_id") or x.get("chunk_id") for x in per_method["dense"][:k]}
@@ -82,7 +114,8 @@ def main() -> None:
         summary[method] = {
             **{f"hit_at_{k}": sum(row[f"hit_at_{k}"] for row in supported_rows) / len(supported_rows) for k in ks},
             "mrr_at_5": sum(row["mrr_at_5"] for row in supported_rows) / len(supported_rows),
-            "unsupported_abstain_rate": sum(not row["raw_top_k"] for row in unsupported_rows) / max(1, len(unsupported_rows)),
+            "unsupported_abstain_rate": sum(not row["raw_top_k"] for row in unsupported_rows)
+            / max(1, len(unsupported_rows)),
             "mean_latency_ms": sum(row["latency_ms"] for row in method_rows) / len(method_rows),
         }
     print(json.dumps({"summary": summary, "failures": failures, "rows": rows}, ensure_ascii=False, indent=2))

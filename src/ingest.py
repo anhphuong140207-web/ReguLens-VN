@@ -1,4 +1,5 @@
 """Upload, chunking, Gemini pre-evaluation, and corpus approval helpers."""
+
 from __future__ import annotations
 
 import hashlib
@@ -13,9 +14,9 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from .observability import log_stage
-from .gemini_runtime import classify_error, create_client, retry_base_seconds, retry_max_delay_seconds
 
+from .gemini_runtime import classify_error, create_client, retry_max_delay_seconds
+from .observability import log_stage
 
 SCHEMA_KEYS = ("classification", "summary", "claims", "risk_flags", "recommended_action", "confidence")
 REVIEW_STATUSES = frozenset(("pending", "approved", "rejected", "needs_review"))
@@ -43,7 +44,9 @@ def chunk_text(text: str, target_tokens: int = 750, overlap_tokens: int = 60) ->
 
 
 def _mock_evaluation(text: str) -> dict[str, Any]:
-    relevant = any(term in text.lower() for term in ("lao động", "hợp đồng", "làm thêm", "nghỉ", "tiền lương", "thử việc"))
+    relevant = any(
+        term in text.lower() for term in ("lao động", "hợp đồng", "làm thêm", "nghỉ", "tiền lương", "thử việc")
+    )
     return {
         "classification": "relevant_labor_policy" if relevant else "needs_review",
         "summary": "Đoạn văn có thể liên quan chính sách lao động; cần đối chiếu nguồn chính thức.",
@@ -122,8 +125,7 @@ def _evaluate_kaggle(text: str) -> dict[str, Any]:
         "Perform a preliminary triage of this Vietnamese employment-policy text. "
         "Do not conclude that it is current law. Return ONLY valid JSON with keys: "
         "classification, summary, claims, risk_flags, recommended_action, confidence. "
-        "Always require human review when an official source is missing.\n\nTEXT:\n"
-        + text
+        "Always require human review when an official source is missing.\n\nTEXT:\n" + text
     )
     return _parse_evaluation(KaggleProvider().generate(prompt))
 
@@ -133,8 +135,16 @@ def _is_transient_gemini_error(exc: Exception) -> bool:
     return any(
         marker in message
         for marker in (
-            "429", "500", "502", "503", "504", "unavailable",
-            "resource exhausted", "rate limit", "timeout", "timed out",
+            "429",
+            "500",
+            "502",
+            "503",
+            "504",
+            "unavailable",
+            "resource exhausted",
+            "rate limit",
+            "timeout",
+            "timed out",
         )
     )
 
@@ -145,8 +155,13 @@ def _is_non_retryable_kaggle_error(exc: Exception) -> bool:
     return any(
         marker in message
         for marker in (
-            "401", "authenticationerror", "authorization failed", "expired token",
-            "invalid api key", "unauthorized", "authentication failed",
+            "401",
+            "authenticationerror",
+            "authorization failed",
+            "expired token",
+            "invalid api key",
+            "unauthorized",
+            "authentication failed",
         )
     )
 
@@ -174,18 +189,32 @@ def evaluate_chunk(
     if provider == "mock":
         return _mock_evaluation(text), "mock", []
     if provider in {"kaggle", "model_proxy"}:
-        errors: list[str] = []
+        kaggle_errors: list[str] = []
         for attempt in range(1, 3):
             try:
-                log_stage("pre_eval_llm_request", trace_id=trace_id, request_id=request_id, provider="kaggle", attempt=attempt, text_chars=len(text))
+                log_stage(
+                    "pre_eval_llm_request",
+                    trace_id=trace_id,
+                    request_id=request_id,
+                    provider="kaggle",
+                    attempt=attempt,
+                    text_chars=len(text),
+                )
                 evaluation = _evaluate_kaggle(text)
-                log_stage("pre_eval_parser", trace_id=trace_id, request_id=request_id, provider="kaggle", fields=sorted(evaluation), has_summary=bool(evaluation.get("summary")))
+                log_stage(
+                    "pre_eval_parser",
+                    trace_id=trace_id,
+                    request_id=request_id,
+                    provider="kaggle",
+                    fields=sorted(evaluation),
+                    has_summary=bool(evaluation.get("summary")),
+                )
                 return evaluation, "kaggle", []
             except Exception as exc:
-                errors.append(f"kaggle attempt {attempt}/2: {type(exc).__name__}: {exc}")
+                kaggle_errors.append(f"kaggle attempt {attempt}/2: {type(exc).__name__}: {exc}")
                 if _is_non_retryable_kaggle_error(exc):
                     break
-        return _unavailable_evaluation(), "kaggle", errors
+        return _unavailable_evaluation(), "kaggle", kaggle_errors
     if not os.getenv("GEMINI_API_KEY"):
         return _mock_evaluation(text), "mock", []
     max_attempts = _retry_setting("GEMINI_PRE_EVAL_RETRY_ATTEMPTS", 3, 1, 4)
@@ -225,7 +254,11 @@ def evaluate_chunk(
                 error_type=type(exc).__name__,
                 retryable=classified.error_code in {"RATE_LIMITED", "TRANSIENT_PROVIDER_ERROR", "TIMEOUT"},
             )
-            if classified.error_code == "QUOTA_EXHAUSTED" or classified.error_code not in {"RATE_LIMITED", "TRANSIENT_PROVIDER_ERROR", "TIMEOUT"} or attempt >= max_attempts:
+            if (
+                classified.error_code == "QUOTA_EXHAUSTED"
+                or classified.error_code not in {"RATE_LIMITED", "TRANSIENT_PROVIDER_ERROR", "TIMEOUT"}
+                or attempt >= max_attempts
+            ):
                 break
             time.sleep(min(base_delay * (2 ** (attempt - 1)), retry_max_delay_seconds()))
     # Do not present a keyword-based mock as a legal conclusion. A neutral
@@ -237,15 +270,29 @@ def evaluate_chunk(
 def make_candidate_record(text: str, evaluation: dict[str, Any], document_id: str, chunk_number: int) -> dict[str, Any]:
     chunk_id = f"{document_id}::CHUNK-{chunk_number:04d}"
     return {
-        "chunk_id": chunk_id, "provision_id": chunk_id, "document_id": document_id,
-        "document_number": "UPLOADED", "document_title": document_id, "article_number": chunk_number,
-        "locator": f"Uploaded chunk {chunk_number}", "citation_text": f"{document_id}, chunk {chunk_number}",
-        "raw_text": text, "embedding_text": text, "source_url": "",
-        "source_type": "user_uploaded_pending_verification", "parent_ids": [], "related_ids": [],
-        "validity_status": "unknown", "approval_status": "pending", "review_state": "pending",
+        "chunk_id": chunk_id,
+        "provision_id": chunk_id,
+        "document_id": document_id,
+        "document_number": "UPLOADED",
+        "document_title": document_id,
+        "article_number": chunk_number,
+        "locator": f"Uploaded chunk {chunk_number}",
+        "citation_text": f"{document_id}, chunk {chunk_number}",
+        "raw_text": text,
+        "embedding_text": text,
+        "source_url": "",
+        "source_type": "user_uploaded_pending_verification",
+        "parent_ids": [],
+        "related_ids": [],
+        "validity_status": "unknown",
+        "approval_status": "pending",
+        "review_state": "pending",
         "snapshot_id": f"upload_{date.today().isoformat()}",
-        "text_hash_algorithm": "sha256", "text_hash": hashlib.sha256(text.encode("utf-8")).hexdigest(),
-        "schema_version": "1.0", "evidence_role": "candidate", "pre_evaluation": evaluation,
+        "text_hash_algorithm": "sha256",
+        "text_hash": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "schema_version": "1.0",
+        "evidence_role": "candidate",
+        "pre_evaluation": evaluation,
     }
 
 
@@ -253,13 +300,14 @@ def save_review_record(record: dict[str, Any], status: str, reason: str | None =
     """Persist a review status consistently in the pending backend store."""
     if status not in REVIEW_STATUSES:
         raise ValueError(f"Unsupported review status: {status}")
-    if status == "rejected" and not (reason or "").strip():
+    clean_reason = (reason or "").strip()
+    if status == "rejected" and not clean_reason:
         raise ValueError("A rejection reason is required")
     updated = dict(record)
     updated["approval_status"] = status
     updated["review_state"] = status
     if status == "rejected":
-        updated["rejection_reason"] = reason.strip()
+        updated["rejection_reason"] = clean_reason
     save_pending_record(updated)
     return updated
 
@@ -287,10 +335,23 @@ def append_approved_record(record: dict[str, Any]) -> dict[str, Any]:
     if not can_approve():
         raise PermissionError("Approval permission is not enabled for this user/deployment")
     record = dict(record)
-    existing_ids = {json.loads(line).get("chunk_id") for line in CORPUS_PATH.read_text(encoding="utf-8").splitlines() if line.strip()}
+    existing_ids = {
+        json.loads(line).get("chunk_id")
+        for line in CORPUS_PATH.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    }
     if record.get("chunk_id") in existing_ids:
         raise ValueError(f"chunk_id already exists: {record.get('chunk_id')}")
-    record.update({"approval_status": "approved", "review_state": "approved", "validity_status": "effective", "evidence_role": "current_reference_candidate", "reviewer": "human_approved_after_gemini_pre_evaluation", "verification_date": date.today().isoformat()})
+    record.update(
+        {
+            "approval_status": "approved",
+            "review_state": "approved",
+            "validity_status": "effective",
+            "evidence_role": "current_reference_candidate",
+            "reviewer": "human_approved_after_gemini_pre_evaluation",
+            "verification_date": date.today().isoformat(),
+        }
+    )
     with CORPUS_PATH.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
     return record
@@ -298,7 +359,11 @@ def append_approved_record(record: dict[str, Any]) -> dict[str, Any]:
 
 def save_pending_record(record: dict[str, Any]) -> None:
     PENDING_PATH.parent.mkdir(parents=True, exist_ok=True)
-    rows = [json.loads(line) for line in PENDING_PATH.read_text(encoding="utf-8").splitlines() if line.strip()] if PENDING_PATH.exists() else []
+    rows = (
+        [json.loads(line) for line in PENDING_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if PENDING_PATH.exists()
+        else []
+    )
     rows = [row for row in rows if row.get("chunk_id") != record.get("chunk_id")]
     rows.append(record)
     PENDING_PATH.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n", encoding="utf-8")
@@ -307,7 +372,11 @@ def save_pending_record(record: dict[str, Any]) -> None:
 def remove_pending_record(chunk_id: str) -> None:
     if not PENDING_PATH.exists():
         return
-    rows = [json.loads(line) for line in PENDING_PATH.read_text(encoding="utf-8").splitlines() if line.strip() and json.loads(line).get("chunk_id") != chunk_id]
+    rows = [
+        json.loads(line)
+        for line in PENDING_PATH.read_text(encoding="utf-8").splitlines()
+        if line.strip() and json.loads(line).get("chunk_id") != chunk_id
+    ]
     if rows:
         PENDING_PATH.write_text("\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n", encoding="utf-8")
     else:
@@ -315,12 +384,25 @@ def remove_pending_record(chunk_id: str) -> None:
 
 
 def validate_and_rebuild() -> tuple[str, str]:
-    validation = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_legal_json.py"), str(CORPUS_PATH)], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    validation = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "validate_legal_json.py"), str(CORPUS_PATH)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
     if validation.returncode:
         raise RuntimeError(validation.stdout + validation.stderr)
     env = os.environ.copy()
     env["LLM_PROVIDER"] = "disabled"
-    rebuild = subprocess.run([sys.executable, str(ROOT / "scripts" / "run_rag_pipeline.py")], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", env=env)
+    rebuild = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "run_rag_pipeline.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        env=env,
+    )
     if rebuild.returncode:
         raise RuntimeError(rebuild.stdout + rebuild.stderr)
     return validation.stdout.strip(), rebuild.stdout[-1000:].strip()

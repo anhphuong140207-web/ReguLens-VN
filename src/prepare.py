@@ -1,8 +1,9 @@
 """Load and validate the small versioned Markdown corpus."""
+
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -43,17 +44,16 @@ def load_corpus(corpus_dir: str | Path) -> list[Chunk]:
             start = heading.end()
             end = headings[idx + 1].start() if idx + 1 < len(headings) else len(raw)
             body = raw[start:end].strip()
-            if heading.group(0).startswith("# "):
-                section_id = "0"
-            else:
-                section_id = str(idx)
+            section_id = "0" if heading.group(0).startswith("# ") else str(idx)
             source_id = meta.get("source_id", document_id).split()[0]
             chunk_id = f"{source_id}::{section_id}"
             title = heading.group(1).strip()
             chunks.append(Chunk(chunk_id, document_id, title, body, meta, related_ids=[]))
     for chunk in chunks:
         if chunk.chunk_id.endswith("::1"):
-            parent = next((c for c in chunks if c.document_id == chunk.document_id and c.chunk_id.endswith("::0")), None)
+            parent = next(
+                (c for c in chunks if c.document_id == chunk.document_id and c.chunk_id.endswith("::0")), None
+            )
             chunk.parent_id = parent.chunk_id if parent else None
     if not chunks:
         raise ValueError(f"No corpus Markdown files found in {corpus_dir}")

@@ -1,4 +1,5 @@
 """OCR the 32 remaining survey PDFs into a separate review directory."""
+
 from __future__ import annotations
 
 import subprocess
@@ -11,10 +12,15 @@ OUTPUT = ROOT / "data" / "survey" / "extracted_32"
 PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"
 SCRIPT = ROOT / "scripts" / "ocr_tesseract_pdf.py"
 DONE = {
-    "LUAT41_2024_BHXH", "LUAT50_2024_CONG_DOAN", "ND12_2022_PHU_LUC_199_200",
-    "ND145_2020_PHU_LUC_1203_1204", "ND145_2020_PHU_LUC_1205_1206",
-    "ND274_2025_PHU_LUC_1515_1516", "ND283_2026_PHU_LUC_448",
-    "VBHN15_2026_TRO_CAP_HUU_TRI", "VBHN18_2026_PHU_LUC_131",
+    "LUAT41_2024_BHXH",
+    "LUAT50_2024_CONG_DOAN",
+    "ND12_2022_PHU_LUC_199_200",
+    "ND145_2020_PHU_LUC_1203_1204",
+    "ND145_2020_PHU_LUC_1205_1206",
+    "ND274_2025_PHU_LUC_1515_1516",
+    "ND283_2026_PHU_LUC_448",
+    "VBHN15_2026_TRO_CAP_HUU_TRI",
+    "VBHN18_2026_PHU_LUC_131",
 }
 
 

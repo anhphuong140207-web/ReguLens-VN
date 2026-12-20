@@ -1,10 +1,10 @@
 """Export a portable review bundle for external/GPT verification."""
+
 from __future__ import annotations
 
 import json
 from datetime import date
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "data" / "legal_corpus.jsonl"
@@ -22,27 +22,29 @@ def main() -> None:
         "",
     ]
     for row in rows:
-        lines.extend([
-            f"## {row['chunk_id']}",
-            "",
-            f"- Document: {row.get('document_number')} — {row.get('document_title')}",
-            f"- Locator: {row.get('locator')}",
-            f"- Review state: `{row.get('review_state')}`",
-            f"- Validity status: `{row.get('validity_status')}`",
-            f"- Evidence role: `{row.get('evidence_role', '')}`",
-            f"- Snapshot: `{row.get('snapshot_id')}`",
-            f"- Verification date: `{row.get('verification_date', '')}`",
-            f"- SHA-256: `{row.get('text_hash', '')}`",
-            f"- Official source: {row.get('source_url')}",
-            f"- Transcription source: {row.get('transcription_source_url', '')}",
-            "",
-            "### raw_text",
-            "",
-            "```text",
-            row.get("raw_text", ""),
-            "```",
-            "",
-        ])
+        lines.extend(
+            [
+                f"## {row['chunk_id']}",
+                "",
+                f"- Document: {row.get('document_number')} — {row.get('document_title')}",
+                f"- Locator: {row.get('locator')}",
+                f"- Review state: `{row.get('review_state')}`",
+                f"- Validity status: `{row.get('validity_status')}`",
+                f"- Evidence role: `{row.get('evidence_role', '')}`",
+                f"- Snapshot: `{row.get('snapshot_id')}`",
+                f"- Verification date: `{row.get('verification_date', '')}`",
+                f"- SHA-256: `{row.get('text_hash', '')}`",
+                f"- Official source: {row.get('source_url')}",
+                f"- Transcription source: {row.get('transcription_source_url', '')}",
+                "",
+                "### raw_text",
+                "",
+                "```text",
+                row.get("raw_text", ""),
+                "```",
+                "",
+            ]
+        )
     OUTPUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {OUTPUT}")
 

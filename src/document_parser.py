@@ -4,11 +4,11 @@ All offsets are offsets into the original Python string. ``raw_text`` is an
 exact slice; ``structured_text`` is display/evaluation text and may only add
 spacing between recognized units.
 """
+
 from __future__ import annotations
 
 import re
 from typing import Any
-
 
 ARTICLE_RE = re.compile(r"(?<!\S)(Điều\s+(?P<number>\d+)\s*[.:)])", re.IGNORECASE)
 CLAUSE_RE = re.compile(r"(?<!\S)(Khoản\s+(?P<number>\d+)\s*[.:)])", re.IGNORECASE)
@@ -64,7 +64,7 @@ def _structured_article(raw_text: str) -> tuple[str, list[dict[str, Any]]]:
         end = boundaries[index + 2]
         kind = "clause" if match.group(0).lstrip().lower().startswith("khoản") else "point"
         clauses.append(_slice(raw_text, start, end, kind, marker=match.group(0)))
-    for start, end in zip(boundaries, boundaries[1:]):
+    for start, end in zip(boundaries, boundaries[1:], strict=False):
         parts.append(raw_text[start:end].strip())
     return "\n\n".join(part for part in parts if part), clauses
 

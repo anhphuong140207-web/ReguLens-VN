@@ -1,25 +1,71 @@
 """Validate ReguLens article-level JSONL records without approving legal content."""
+
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.integrity import require_eligible_corpus
+
 REQUIRED = {
-    "chunk_id", "provision_id", "document_id", "document_number", "document_title",
-    "article_number", "locator", "citation_text", "raw_text", "embedding_text",
-    "source_url", "source_type", "parent_ids", "related_ids", "validity_status",
-    "review_state", "snapshot_id", "text_hash", "text_hash_algorithm", "schema_version"
+    "chunk_id",
+    "provision_id",
+    "document_id",
+    "document_number",
+    "document_title",
+    "article_number",
+    "locator",
+    "citation_text",
+    "raw_text",
+    "embedding_text",
+    "source_url",
+    "source_type",
+    "parent_ids",
+    "related_ids",
+    "validity_status",
+    "review_state",
+    "snapshot_id",
+    "text_hash",
+    "text_hash_algorithm",
+    "schema_version",
 }
 REQUIRED_DRAFT = {
-    "chunk_id", "provision_id", "document_id", "document_number", "document_title",
-    "article_number", "locator", "citation_text", "raw_text", "source_url",
-    "source_type", "validity_status", "review_state", "snapshot_id", "schema_version"
+    "chunk_id",
+    "provision_id",
+    "document_id",
+    "document_number",
+    "document_title",
+    "article_number",
+    "locator",
+    "citation_text",
+    "raw_text",
+    "source_url",
+    "source_type",
+    "validity_status",
+    "review_state",
+    "snapshot_id",
+    "schema_version",
 }
 
 
-def main(path: str) -> int:
+def main(path: str, production: bool = False) -> int:
+    if production:
+        try:
+            records, audit = require_eligible_corpus(path, ROOT)
+        except Exception as exc:
+            print(f"PRODUCTION GATE FAILED: {exc}")
+            return 1
+        print(
+            f"Valid production corpus: {len(records)} record(s); eligible={audit.eligible}; candidates={audit.candidates}"
+        )
+        return 0
     errors: list[str] = []
     seen: set[str] = set()
     for line_no, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
@@ -65,5 +111,10 @@ def main(path: str) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1] if len(sys.argv) > 1 else "data/legal_corpus.jsonl"))
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", nargs="?", default="data/legal_corpus.jsonl")
+    parser.add_argument(
+        "--production", action="store_true", help="apply fail-closed source/hash/encoding/snapshot gates"
+    )
+    args = parser.parse_args()
+    raise SystemExit(main(args.path, args.production))

@@ -1,4 +1,5 @@
 """Create a page-preserving OCR draft with the local Tesseract engine."""
+
 from __future__ import annotations
 
 import argparse
@@ -24,7 +25,11 @@ def main() -> int:
             page.get_pixmap(matrix=pymupdf.Matrix(args.dpi / 72, args.dpi / 72), alpha=False).save(str(image))
             result = subprocess.run(
                 [args.tesseract, str(image), "stdout", "-l", "eng", "--psm", "6"],
-                check=True, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
             )
             out.write(f"\n===== PAGE {index} =====\n{result.stdout}\n")
             out.flush()

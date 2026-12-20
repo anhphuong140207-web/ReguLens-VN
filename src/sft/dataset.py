@@ -3,15 +3,17 @@
 The module intentionally keeps raw records separate from rendered/tokenized data.
 It can run without Hugging Face dependencies for inspection and split validation.
 """
+
 from __future__ import annotations
 
 import argparse
 import json
 import random
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 DATASET_ID = "5CD-AI/Vietnamese-Multi-turn-Chat-Alpaca"
 BASE_MODEL_ID = "unsloth/Llama-3.2-1B-Instruct-bnb-4bit"
@@ -52,7 +54,7 @@ def load_raw_records(source: str, raw_dir: str = "data/raw") -> tuple[list[dict[
         return records, f"local:{path.resolve()}"
 
     try:
-        from datasets import load_dataset
+        from datasets import load_dataset  # pyright: ignore[reportMissingImports]
     except ImportError as exc:
         raise RuntimeError("Install datasets to download the Hugging Face source, or pass a local JSON file") from exc
     dataset = load_dataset(source, split="train")
@@ -61,7 +63,9 @@ def load_raw_records(source: str, raw_dir: str = "data/raw") -> tuple[list[dict[
     return records, f"hf:{source}@{revision}"
 
 
-def normalize_record(record: dict[str, Any], system_prompt: str = SYSTEM_PROMPT) -> tuple[dict[str, Any] | None, str | None]:
+def normalize_record(
+    record: dict[str, Any], system_prompt: str = SYSTEM_PROMPT
+) -> tuple[dict[str, Any] | None, str | None]:
     turns = record.get("conversations")
     if not isinstance(turns, list) or not turns:
         return None, "missing_or_empty_conversations"
@@ -88,7 +92,11 @@ def split_records(records: list[dict[str, Any]], cfg: DatasetConfig) -> dict[str
     random.Random(cfg.seed).shuffle(indices)
     n_test = max(1, round(len(indices) * cfg.test_ratio)) if len(indices) > 2 else 0
     n_val = max(1, round(len(indices) * cfg.validation_ratio)) if len(indices) > 2 else 0
-    return {"test": [records[i] for i in indices[:n_test]], "validation": [records[i] for i in indices[n_test:n_test+n_val]], "train": [records[i] for i in indices[n_test+n_val:]]}
+    return {
+        "test": [records[i] for i in indices[:n_test]],
+        "validation": [records[i] for i in indices[n_test : n_test + n_val]],
+        "train": [records[i] for i in indices[n_test + n_val :]],
+    }
 
 
 def prepare_dataset(cfg: DatasetConfig) -> dict[str, Any]:
@@ -107,17 +115,36 @@ def prepare_dataset(cfg: DatasetConfig) -> dict[str, Any]:
             normalized.append(item)
     splits = split_records(normalized, cfg)
     for name, rows in splits.items():
-        (Path(cfg.processed_dir) / f"{name}.jsonl").write_text("\n".join(json.dumps(x, ensure_ascii=False) for x in rows) + "\n", encoding="utf-8")
-    manifest = {"dataset": cfg.source, "revision": revision, "config": asdict(cfg), "raw_count": len(raw), "accepted_count": len(normalized), "rejected": dict(rejected), "splits": {k: len(v) for k, v in splits.items()}, "roles": ["system", "user", "assistant"], "loss_scope": "all non-padding tokens; assistant-only masking is not enabled", "notes": "Split occurs before rendering/tokenization; all records are conversation-level."}
-    (Path(cfg.processed_dir) / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        (Path(cfg.processed_dir) / f"{name}.jsonl").write_text(
+            "\n".join(json.dumps(x, ensure_ascii=False) for x in rows) + "\n", encoding="utf-8"
+        )
+    manifest = {
+        "dataset": cfg.source,
+        "revision": revision,
+        "config": asdict(cfg),
+        "raw_count": len(raw),
+        "accepted_count": len(normalized),
+        "rejected": dict(rejected),
+        "splits": {k: len(v) for k, v in splits.items()},
+        "roles": ["system", "user", "assistant"],
+        "loss_scope": "all non-padding tokens; assistant-only masking is not enabled",
+        "notes": "Split occurs before rendering/tokenization; all records are conversation-level.",
+    }
+    (Path(cfg.processed_dir) / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return {"splits": splits, "manifest": manifest}
 
 
-def tokenize_split(rows: Iterable[dict[str, Any]], tokenizer: Any, max_seq_length: int = 2048) -> tuple[list[dict[str, Any]], dict[str, int]]:
+def tokenize_split(
+    rows: Iterable[dict[str, Any]], tokenizer: Any, max_seq_length: int = 2048
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
     output, stats = [], Counter()
     for row in rows:
         text = tokenizer.apply_chat_template(row["messages"], tokenize=False, add_generation_prompt=False)
-        encoded = tokenizer(text, truncation=True, max_length=max_seq_length, padding="max_length", add_special_tokens=False)
+        encoded = tokenizer(
+            text, truncation=True, max_length=max_seq_length, padding="max_length", add_special_tokens=False
+        )
         ids = encoded["input_ids"]
         stats["examples"] += 1
         if len(tokenizer(text, add_special_tokens=False)["input_ids"]) > max_seq_length:

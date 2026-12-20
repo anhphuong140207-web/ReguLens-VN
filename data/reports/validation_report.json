@@ -1,0 +1,42 @@
+{
+  "mode": "production",
+  "checks": [
+    {
+      "check": "corpus_production_gate",
+      "status": "ERROR",
+      "detail": "eligible=0 total=7 candidates=0 duplicates=0; ['record 1: missing source_page traceability', 'record 2: missing source_page traceability', 'record 3: missing source_page traceability']"
+    },
+    {
+      "check": "candidate:legal_clause_candidates.jsonl",
+      "status": "WARNING",
+      "detail": "candidate_only expected; rows=5713 duplicates=0 mojibake=0"
+    },
+    {
+      "check": "candidate:legal_clause_candidates_32.jsonl",
+      "status": "WARNING",
+      "detail": "candidate_only expected; rows=11061 duplicates=0 mojibake=0"
+    },
+    {
+      "check": "active_index",
+      "status": "BLOCKED",
+      "detail": "active index is disabled: active recovery snapshot lacks mandatory source_page traceability; no production index is activated"
+    },
+    {
+      "check": "manifest_mapping",
+      "status": "PASS",
+      "detail": "sources=41 ocr_tasks=1 review_tasks=41"
+    }
+  ],
+  "critical_failures": [
+    {
+      "check": "corpus_production_gate",
+      "status": "ERROR",
+      "detail": "eligible=0 total=7 candidates=0 duplicates=0; ['record 1: missing source_page traceability', 'record 2: missing source_page traceability', 'record 3: missing source_page traceability']"
+    },
+    {
+      "check": "active_index",
+      "status": "BLOCKED",
+      "detail": "active index is disabled: active recovery snapshot lacks mandatory source_page traceability; no production index is activated"
+    }
+  ]
+}

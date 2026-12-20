@@ -1,9 +1,9 @@
 """Contracts and validators for evidence-grounded labor-policy reports."""
+
 from __future__ import annotations
 
 import re
 from typing import Any
-
 
 HEADINGS = [
     "### 1. Kết luận tuân thủ",
@@ -75,9 +75,9 @@ def normalize_report_markdown(markdown: str) -> str:
         return markdown
     value = markdown.replace("\r\n", "\n").replace("\r", "\n").strip()
     if value.startswith("```markdown") and value.endswith("```"):
-        value = value[len("```markdown"): -3].strip()
+        value = value[len("```markdown") : -3].strip()
     elif value.startswith("```") and value.endswith("```"):
-        value = value[3: -3].strip()
+        value = value[3:-3].strip()
     for heading in HEADINGS:
         value = re.sub(rf"\s*{re.escape(heading)}\s*", f"\n\n{heading}\n\n", value)
     value = re.sub(r"\n{3,}", "\n\n", value)
@@ -87,14 +87,16 @@ def normalize_report_markdown(markdown: str) -> str:
     normalized_lines: list[str] = []
     for line in value.splitlines():
         stripped = line.lstrip()
-        if stripped.startswith(("\"", "“")) and not stripped.startswith(">"):
+        if stripped.startswith(('"', "“")) and not stripped.startswith(">"):
             line = "> " + line
         normalized_lines.append(line)
     value = "\n".join(normalized_lines)
     return value.strip() + "\n"
 
 
-def build_evidence_bundle(items: list[dict[str, Any]], *, mode: str = "production") -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def build_evidence_bundle(
+    items: list[dict[str, Any]], *, mode: str = "production"
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Normalize, deduplicate, and authorize evidence for an LLM call.
 
     Returns (allowed, excluded). Deduplication is based on evidence_id, then
@@ -117,7 +119,10 @@ def build_evidence_bundle(items: list[dict[str, Any]], *, mode: str = "productio
             "document_version": version,
             "article": article,
             "content": content,
-            "source_type": item.get("source_type") or source.get("source_type") or source.get("document_type") or "unknown",
+            "source_type": item.get("source_type")
+            or source.get("source_type")
+            or source.get("document_type")
+            or "unknown",
             "approval_status": item.get("approval_status") or source.get("review_state") or "unknown",
             "url": item.get("url") or source.get("source_url") or "",
         }
@@ -144,7 +149,9 @@ def build_evidence_bundle(items: list[dict[str, Any]], *, mode: str = "productio
 def _sections(markdown: str) -> dict[str, str]:
     positions = [(heading, markdown.find(heading)) for heading in HEADINGS]
     return {
-        heading: markdown[start + len(heading): (positions[index + 1][1] if index + 1 < len(positions) else len(markdown))].strip()
+        heading: markdown[
+            start + len(heading) : (positions[index + 1][1] if index + 1 < len(positions) else len(markdown))
+        ].strip()
         for index, (heading, start) in enumerate(positions)
         if start >= 0
     }
@@ -184,7 +191,11 @@ def validate_report(
     paragraphs = [re.sub(r"\s+", " ", block).strip() for block in re.split(r"\n\s*\n", markdown) if block.strip()]
     if len(paragraphs) != len(set(paragraphs)):
         errors.append("report contains duplicate paragraphs")
-    if "Nội dung hiện tại" not in markdown or "Nội dung đề xuất" not in markdown or "Dữ kiện cần bổ sung" not in markdown:
+    if (
+        "Nội dung hiện tại" not in markdown
+        or "Nội dung đề xuất" not in markdown
+        or "Dữ kiện cần bổ sung" not in markdown
+    ):
         errors.append("section 5 must distinguish current text, proposed text, and required facts")
 
     allowed, excluded = build_evidence_bundle(evidence_bundle, mode=mode)
@@ -200,8 +211,14 @@ def validate_report(
     for citation in re.findall(r"\((?:Căn cứ|Can cu):\s*\[([^]]+)\][^)]*\)", markdown, flags=re.IGNORECASE):
         if citation not in allowed_by_id:
             errors.append(f"legal citation is not approved/allowed: {citation}")
-    for evidence_id, quote in re.findall(r"\[([^]]+)\][^\n]*\n?>\s*\*?\"?(.*?)\"?\*?\s*\n?\s*\(Căn cứ", markdown, flags=re.DOTALL):
-        if evidence_id in allowed_by_id and quote.strip() and quote.strip() not in allowed_by_id[evidence_id]["content"]:
+    for evidence_id, quote in re.findall(
+        r"\[([^]]+)\][^\n]*\n?>\s*\*?\"?(.*?)\"?\*?\s*\n?\s*\(Căn cứ", markdown, flags=re.DOTALL
+    ):
+        if (
+            evidence_id in allowed_by_id
+            and quote.strip()
+            and quote.strip() not in allowed_by_id[evidence_id]["content"]
+        ):
             errors.append(f"quoted text does not match evidence: {evidence_id}")
 
     conclusion = _status_from_markdown(markdown)
@@ -214,9 +231,13 @@ def validate_report(
         statuses = {item.get("status") for item in proposition_results if isinstance(item, dict)}
         if not statuses <= PROPOSITION_STATUSES:
             errors.append("unknown proposition status")
-        expected = "Có vi phạm" if "violation" in statuses else (
-            "Cần thêm dữ kiện" if "need_more_information" in statuses else (
-                "Không có bằng chứng" if statuses and statuses <= {"no_evidence"} else "Chưa thấy vi phạm"
+        expected = (
+            "Có vi phạm"
+            if "violation" in statuses
+            else (
+                "Cần thêm dữ kiện"
+                if "need_more_information" in statuses
+                else ("Không có bằng chứng" if statuses and statuses <= {"no_evidence"} else "Chưa thấy vi phạm")
             )
         )
         if conclusion != expected:

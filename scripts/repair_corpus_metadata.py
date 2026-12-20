@@ -1,17 +1,14 @@
 """Apply the confirmed corpus corrections and normalize review metadata."""
+
 from __future__ import annotations
 
 import hashlib
 import json
 from pathlib import Path
 
-
 PATH = Path(__file__).resolve().parents[1] / "data" / "legal_corpus.jsonl"
 
-ND145_TITLE = (
-    "Nghị định quy định chi tiết một số điều của Bộ luật Lao động về điều kiện "
-    "lao động và quan hệ lao động"
-)
+ND145_TITLE = "Nghị định quy định chi tiết một số điều của Bộ luật Lao động về điều kiện lao động và quan hệ lao động"
 CONTENT_REVIEW_REQUIRED = {
     "BLLD2019_C3_D25_K2",
     "ND145_2020_D60",
@@ -35,7 +32,9 @@ def main() -> None:
             row["embedding_text"] = row["embedding_text"].replace("ngày nghỉ hàng tuần", "ngày nghỉ hằng tuần")
         elif chunk_id == "ND145_2020_D66":
             row["raw_text"] = row["raw_text"].replace("ngày nghỉ hàng năm cộng với", "ngày nghỉ hằng năm cộng với")
-            row["embedding_text"] = row["embedding_text"].replace("ngày nghỉ hàng năm cộng với", "ngày nghỉ hằng năm cộng với")
+            row["embedding_text"] = row["embedding_text"].replace(
+                "ngày nghỉ hàng năm cộng với", "ngày nghỉ hằng năm cộng với"
+            )
 
         if row["chunk_id"] == "BLLD2019_C2_D25_K2":
             row["chunk_id"] = "BLLD2019_C3_D25_K2"
@@ -44,11 +43,10 @@ def main() -> None:
             row["evidence_role"] = "provenance_only"
             row["document_type"] = "law"
             row["validity_basis"] = "effective_date_2021-01-01; retained for provenance"
-        elif row["chunk_id"] == "BLLD_VBHN_2026_D25":
-            row["evidence_role"] = "current_reference"
-            row["document_type"] = "consolidated_text"
-            row["validity_basis"] = "current consolidated reference snapshot"
-        elif row["chunk_id"] in {"BLLD_VBHN_2026_D107", "BLLD_VBHN_2026_D113"}:
+        elif row["chunk_id"] == "BLLD_VBHN_2026_D25" or row["chunk_id"] in {
+            "BLLD_VBHN_2026_D107",
+            "BLLD_VBHN_2026_D113",
+        }:
             row["evidence_role"] = "current_reference"
             row["document_type"] = "consolidated_text"
             row["validity_basis"] = "current consolidated reference snapshot"
@@ -56,7 +54,12 @@ def main() -> None:
             row["document_type"] = "decree"
             row["evidence_role"] = "current_reference"
             row["validity_basis"] = "provision-level review required; decree partially effective at document level"
-        elif row["chunk_id"] in {"BLLD2019_C3_D25_K2", "BLLD_VBHN_2026_D25", "BLLD_VBHN_2026_D107", "BLLD_VBHN_2026_D113"}:
+        elif row["chunk_id"] in {
+            "BLLD2019_C3_D25_K2",
+            "BLLD_VBHN_2026_D25",
+            "BLLD_VBHN_2026_D107",
+            "BLLD_VBHN_2026_D113",
+        }:
             pass
         else:
             continue
@@ -69,7 +72,9 @@ def main() -> None:
         if row["chunk_id"] in CONTENT_REVIEW_REQUIRED:
             row["review_state"] = "needs_human_verification"
             row["reviewer"] = "gpt_review_rejected_pending_correction"
-            row["review_note"] = "Official-PDF review found a transcription difference; corrected locally and awaiting human re-approval."
+            row["review_note"] = (
+                "Official-PDF review found a transcription difference; corrected locally and awaiting human re-approval."
+            )
         else:
             row["review_state"] = "approved"
             row["reviewer"] = "user_confirmed"
@@ -77,7 +82,9 @@ def main() -> None:
         row["text_hash_algorithm"] = "sha256"
         row["text_hash"] = hashlib.sha256(row["raw_text"].encode("utf-8")).hexdigest()
 
-    PATH.write_text("\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n", encoding="utf-8")
+    PATH.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n", encoding="utf-8"
+    )
     print(f"Repaired {len(rows)} corpus records")
 
 

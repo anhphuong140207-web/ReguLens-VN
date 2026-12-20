@@ -1,374 +1,784 @@
 {
-  "generated_at": "2026-11-07T05:20:27.103809+00:00",
+  "generated_at": "2026-12-06T15:54:48.799372+00:00",
   "entries": [
     {
       "file": "LUAT09_2026_QH16_THUE.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 2,
-      "extract_log": "data\\survey\\extracted\\LUAT09_2026_QH16_THUE.extract.log",
-      "ocr_text": "data\\survey\\extracted\\LUAT09_2026_QH16_THUE_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT09_2026_QH16_THUE.jsonl",
-      "chunks": 2
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "d9207c14c9af462454dd7ce9ef5b23c8a22dfea8d3462438be9ffd3897a1f94e",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\LUAT09_2026_QH16_THUE_OCR_DRAFT.txt",
+      "ocr_text_sha256": "21af96586d74b746d0266ca04287315268cfaacbbf9051bdc2af4b95ede44017",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "LUAT109_2025_TNCN.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 15,
-      "extract_log": "data\\survey\\extracted\\LUAT109_2025_TNCN.extract.log",
-      "ocr_text": "data\\survey\\extracted\\LUAT109_2025_TNCN_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT109_2025_TNCN.jsonl",
-      "chunks": 15
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "b169757e9015d3618d4b81640fbeb26bae9498a45bd8560467c3a71ce1a1c560",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\LUAT109_2025_TNCN_OCR_DRAFT.txt",
+      "ocr_text_sha256": "2d603b46a129711a16abc7f4d2dbe4db5c13f09e400aec958d6e7fa8cf71e7de",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "LUAT38_2019_QUAN_LY_THUE.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 87,
-      "extract_log": "data\\survey\\extracted\\LUAT38_2019_QUAN_LY_THUE.extract.log",
-      "ocr_text": "data\\survey\\extracted\\LUAT38_2019_QUAN_LY_THUE_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT38_2019_QUAN_LY_THUE.jsonl",
-      "chunks": 87
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "a8efac5685b982e4ea765f49d898b5118932de0738a0315bc17545a58957d2d7",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\LUAT38_2019_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "ocr_text_sha256": "626a9d32d7fe3d2efd48af661c1cac900a3753f4e66eadee92b37cb1950506e6",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "LUAT41_2024_BHXH.pdf",
-      "status": "ALREADY_PROCESSED",
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "d46db2fcf0a62e8d788f99612071c881bbba0e00ec1992691f615fd1832ce8e8",
       "pages": null,
       "extract_log": null,
-      "ocr_text": "data\\survey\\extracted\\LUAT41_2024_BHXH_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT41_2024_BHXH.jsonl",
-      "chunks": 88
+      "ocr_text": "data\\survey\\extracted\\LUAT41_2024_BHXH.txt",
+      "ocr_text_sha256": "ddfdd71137c74dee462f4c060738f8d4bba92022cf88a8a143c1e3184c640100",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "LUAT50_2024_CONG_DOAN.pdf",
-      "status": "ALREADY_PROCESSED",
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "7ddcbdf2d1db00d6d6a85ca01a086f8ed729ad3bba8d24a31913aec84965314e",
       "pages": null,
       "extract_log": null,
-      "ocr_text": "data\\survey\\extracted\\LUAT50_2024_CONG_DOAN_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT50_2024_CONG_DOAN.jsonl",
-      "chunks": 25
+      "ocr_text": "data\\survey\\extracted\\LUAT50_2024_CONG_DOAN.txt",
+      "ocr_text_sha256": "08227fb9c1dec847108ffe647e9d54f8a95bae42de90bb4b58da6c10bb94c1a8",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "LUAT74_2025_VIEC_LAM.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 26,
-      "extract_log": "data\\survey\\extracted\\LUAT74_2025_VIEC_LAM.extract.log",
-      "ocr_text": "data\\survey\\extracted\\LUAT74_2025_VIEC_LAM_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT74_2025_VIEC_LAM.jsonl",
-      "chunks": 26
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "64bc8c066afea584cd661d040b5e12996e797a9dc7460f1a0c12181d98f7e3c7",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\LUAT74_2025_VIEC_LAM_OCR_DRAFT.txt",
+      "ocr_text_sha256": "d03f23e22e60ef0dc610859b902320ecc91f1dedb1919ba650224307b99cb704",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "LUAT84_2015_ATVSLD.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 59,
-      "extract_log": "data\\survey\\extracted\\LUAT84_2015_ATVSLD.extract.log",
-      "ocr_text": "data\\survey\\extracted\\LUAT84_2015_ATVSLD_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_LUAT84_2015_ATVSLD.jsonl",
-      "chunks": 59
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "7b2eb250573593b9bd479e164f27269ed8d5cb6f9ffb5bc30266d7f8c9f27f1a",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\LUAT84_2015_ATVSLD_OCR_DRAFT.txt",
+      "ocr_text_sha256": "8f4846e4ce4c08af3144e996862514006eee934060a5b8d42407844b2d40e211",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND125_2020_XU_PHAT_THUE_HOA_DON.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 87,
-      "extract_log": "data\\survey\\extracted\\ND125_2020_XU_PHAT_THUE_HOA_DON.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND125_2020_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND125_2020_XU_PHAT_THUE_HOA_DON.jsonl",
-      "chunks": 87
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "965d027aade955b2f187c4651d9669204ceb612801793edc11be5597674c3356",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND125_2020_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "ocr_text_sha256": "7adf9eb4ae279a91ec0af9404e079c137390c0239bdf31d6706c5304a0f2cc11",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND126_2020_QUAN_LY_THUE.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 119,
-      "extract_log": "data\\survey\\extracted\\ND126_2020_QUAN_LY_THUE.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND126_2020_QUAN_LY_THUE_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND126_2020_QUAN_LY_THUE.jsonl",
-      "chunks": 119
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "310648e80396d267610946458e7fdd71ba87ef538b009d6574ed21514de3f7ca",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND126_2020_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "ocr_text_sha256": "8041a0a6fc4277385ba7b98ffcc4e2f57ff3cbcc38e5f7ff1c05ca3f1c2c0afe",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND12_2022_PHU_LUC_199_200.pdf",
-      "status": "ALREADY_PROCESSED",
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "eb67613dfc009e3450f7055349d04ece229b4f3284191cb85787ed72aa979207",
       "pages": null,
       "extract_log": null,
-      "ocr_text": "data\\survey\\extracted\\ND12_2022_PHU_LUC_199_200_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND12_2022_PHU_LUC_199_200.jsonl",
-      "chunks": 95
+      "ocr_text": "data\\survey\\extracted\\ND12_2022_PHU_LUC_199_200.txt",
+      "ocr_text_sha256": "e61232a14792f876d8eded4636530e799a69b58d13b7f5aeb37c9ee56f5a0374",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND12_2022_XU_PHAT_LAO_DONG.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 83,
-      "extract_log": "data\\survey\\extracted\\ND12_2022_XU_PHAT_LAO_DONG.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND12_2022_XU_PHAT_LAO_DONG_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND12_2022_XU_PHAT_LAO_DONG.jsonl",
-      "chunks": 83
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "6773588aae73522a26ddb1d5e5f4551912008e0ac62fcc0117be3e95e79c7ae1",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND12_2022_XU_PHAT_LAO_DONG_OCR_DRAFT.txt",
+      "ocr_text_sha256": "f0532a9011f97a37b35f561acb874f42e62a5a089133922a88ff73025414f75c",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND135_2020_TUOI_NGHI_HUU.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 15,
-      "extract_log": "data\\survey\\extracted\\ND135_2020_TUOI_NGHI_HUU.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND135_2020_TUOI_NGHI_HUU_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND135_2020_TUOI_NGHI_HUU.jsonl",
-      "chunks": 15
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "3e14d2e05041c12b6d71739dbb958015e0604eed41a6432e6d8cbbd4276455b0",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND135_2020_TUOI_NGHI_HUU_OCR_DRAFT.txt",
+      "ocr_text_sha256": "821f99149be768a8329db783ffb69605b2a4b5a6cdcbafacca46fc5948d3afce",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND145_2020_LAO_DONG.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 122,
-      "extract_log": "data\\survey\\extracted\\ND145_2020_LAO_DONG.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND145_2020_LAO_DONG_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND145_2020_LAO_DONG.jsonl",
-      "chunks": 122
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "a72a1ff295cc06fbddd335d57257688f5118826968cd8b62d58f50fc1554b230",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND145_2020_LAO_DONG_OCR_DRAFT.txt",
+      "ocr_text_sha256": "9ba1b996e1566ada2a950bc7ee7cce2fe696a6cabd3ef9671a73dbc0a7b5c337",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND145_2020_PHU_LUC_1203_1204.pdf",
-      "status": "ALREADY_PROCESSED",
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "3131bee5778b06390f4f62fcffb751fdd78bf14f1a834ae17e0f9c1f319ca65a",
       "pages": null,
       "extract_log": null,
-      "ocr_text": "data\\survey\\extracted\\ND145_2020_PHU_LUC_1203_1204_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND145_2020_PHU_LUC_1203_1204.jsonl",
-      "chunks": 95
+      "ocr_text": "data\\survey\\extracted\\ND145_2020_PHU_LUC_1203_1204.txt",
+      "ocr_text_sha256": "ee0e89dae2fbe8084543266ca5888e29e99229147a234f347d275fdce8e2255d",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND145_2020_PHU_LUC_1205_1206.pdf",
-      "status": "ALREADY_PROCESSED",
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "38de13854df47d0e27ee497b86272f874742cea7e68f1be26d81587ff95f170b",
       "pages": null,
       "extract_log": null,
-      "ocr_text": "data\\survey\\extracted\\ND145_2020_PHU_LUC_1205_1206_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND145_2020_PHU_LUC_1205_1206.jsonl",
-      "chunks": 47
+      "ocr_text": "data\\survey\\extracted\\ND145_2020_PHU_LUC_1205_1206.txt",
+      "ocr_text_sha256": "5ff24427131491f8045e471b89cf62022bbd89b35972869a7cb6b22e6db36b65",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND158_2025_BHXH_BAT_BUOC.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 52,
-      "extract_log": "data\\survey\\extracted\\ND158_2025_BHXH_BAT_BUOC.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND158_2025_BHXH_BAT_BUOC_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND158_2025_BHXH_BAT_BUOC.jsonl",
-      "chunks": 52
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "51b605010600da706432e19bf80bada5f099f66806e3eba502517febc70d3e95",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND158_2025_BHXH_BAT_BUOC_OCR_DRAFT.txt",
+      "ocr_text_sha256": "08216b52fbec1983cf92293a6bfcf41bec28b977a5ce5004d036c432c9f65faa",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND159_2025_BHXH_TU_NGUYEN.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 17,
-      "extract_log": "data\\survey\\extracted\\ND159_2025_BHXH_TU_NGUYEN.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND159_2025_BHXH_TU_NGUYEN_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND159_2025_BHXH_TU_NGUYEN.jsonl",
-      "chunks": 17
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "8ffa3bdce6cdf2856eb0ffd21161dc194d38f8c7ff88114b91e24ea3d7b07b36",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND159_2025_BHXH_TU_NGUYEN_OCR_DRAFT.txt",
+      "ocr_text_sha256": "0c6bf0a9e6e8928d79be889b16c8da23df813bbf54981693a62b61ed61790937",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND162_2026_DIEU_CHINH_LUONG_HUU.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 5,
-      "extract_log": "data\\survey\\extracted\\ND162_2026_DIEU_CHINH_LUONG_HUU.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND162_2026_DIEU_CHINH_LUONG_HUU_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND162_2026_DIEU_CHINH_LUONG_HUU.jsonl",
-      "chunks": 5
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "3d414f6371723f29a2bdec70d94951b2705751bb90e7e964dd919622390c494f",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND162_2026_DIEU_CHINH_LUONG_HUU_OCR_DRAFT.txt",
+      "ocr_text_sha256": "da1dfe891f8949b8fbf88b35028e5f09ed99240b5400bcc3d82759c5b3b36c77",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND176_2025_TRO_CAP_HUU_TRI_XA_HOI.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 10,
-      "extract_log": "data\\survey\\extracted\\ND176_2025_TRO_CAP_HUU_TRI_XA_HOI.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND176_2025_TRO_CAP_HUU_TRI_XA_HOI_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND176_2025_TRO_CAP_HUU_TRI_XA_HOI.jsonl",
-      "chunks": 10
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "7942675d74c11a731cc3d57fcbd218e85aad853b7e881fbe0988ad2d2edfeb3f",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND176_2025_TRO_CAP_HUU_TRI_XA_HOI_OCR_DRAFT.txt",
+      "ocr_text_sha256": "19ea3506c2497cc421635a1bdf79e4662d27f04e262a537cf066e375512c430a",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND219_2025_LAO_DONG_NUOC_NGOAI.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 34,
-      "extract_log": "data\\survey\\extracted\\ND219_2025_LAO_DONG_NUOC_NGOAI.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND219_2025_LAO_DONG_NUOC_NGOAI_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND219_2025_LAO_DONG_NUOC_NGOAI.jsonl",
-      "chunks": 34
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "4757806c7e00ecdee50184e7c563732ca83bb559ea74f2d5578458efb42a184f",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND219_2025_LAO_DONG_NUOC_NGOAI_OCR_DRAFT.txt",
+      "ocr_text_sha256": "7cc3e50d44654c280cb245123b654564104668555fd151f638e36b8864ee223a",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND233_2025_TAI_CHINH_BHXH.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 55,
-      "extract_log": "data\\survey\\extracted\\ND233_2025_TAI_CHINH_BHXH.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND233_2025_TAI_CHINH_BHXH_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND233_2025_TAI_CHINH_BHXH.jsonl",
-      "chunks": 55
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "1a2d2abf9da60819f6ae20db6f9cf5af3d073778f7754ffe481b216d04c046d5",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND233_2025_TAI_CHINH_BHXH_OCR_DRAFT.txt",
+      "ocr_text_sha256": "bd37ec56c2987e41ba8b3d82bea364ebe5cd911cf443fcaaeb45eaffa5e2d85d",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND274_2025_CHAM_DONG_BHXH.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 14,
-      "extract_log": "data\\survey\\extracted\\ND274_2025_CHAM_DONG_BHXH.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND274_2025_CHAM_DONG_BHXH_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND274_2025_CHAM_DONG_BHXH.jsonl",
-      "chunks": 14
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "41364e90f8f10f76755ea52fcfd95aba75c53a3e1a1d1ab76f7a945842ec93ac",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND274_2025_CHAM_DONG_BHXH_OCR_DRAFT.txt",
+      "ocr_text_sha256": "2d1ee1074c981f1836a7d3e3c39b0fc11483cde8375289ed3838f3816c10f8da",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND274_2025_PHU_LUC_1515_1516.pdf",
-      "status": "ALREADY_PROCESSED",
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "aa2a35fa9e7dd0f421df8c67da6062c5e7168531d00b1d8f5e0ae3521cffd37b",
       "pages": null,
       "extract_log": null,
-      "ocr_text": "data\\survey\\extracted\\ND274_2025_PHU_LUC_1515_1516_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND274_2025_PHU_LUC_1515_1516.jsonl",
-      "chunks": 14
+      "ocr_text": "data\\survey\\extracted\\ND274_2025_PHU_LUC_1515_1516.txt",
+      "ocr_text_sha256": "157919a25020f53cee0c060433d6e234b3a73d7f48d096cd7b1bebc409a4f993",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND283_2026_PHU_LUC_448.pdf",
-      "status": "ALREADY_PROCESSED",
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "ab560daeae424731d6c817ec6bf302358694d6c411f72e2c06123dad4bb82e68",
       "pages": null,
       "extract_log": null,
-      "ocr_text": "data\\survey\\extracted\\ND283_2026_PHU_LUC_448_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND283_2026_PHU_LUC_448.jsonl",
-      "chunks": 100
+      "ocr_text": "data\\survey\\extracted\\ND283_2026_PHU_LUC_448.txt",
+      "ocr_text_sha256": "74dce008873b931ea5850fc559b69e08d594ce85886610b0b1373eae591c4b0f",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND283_2026_XU_PHAT_LAO_DONG_BHXH.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 100,
-      "extract_log": "data\\survey\\extracted\\ND283_2026_XU_PHAT_LAO_DONG_BHXH.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND283_2026_XU_PHAT_LAO_DONG_BHXH_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND283_2026_XU_PHAT_LAO_DONG_BHXH.jsonl",
-      "chunks": 100
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "b99a15a503d63e5da9ba3125a9f23a3970933eb2ffc8830fa7d579f5962b0e58",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND283_2026_XU_PHAT_LAO_DONG_BHXH_OCR_DRAFT.txt",
+      "ocr_text_sha256": "0b97799e49fc831e80f328485a70834c47cf97779b62a56a777c4087e7afb23f",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND291_2026_XU_PHAT_THUE_HOA_DON.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 3,
-      "extract_log": "data\\survey\\extracted\\ND291_2026_XU_PHAT_THUE_HOA_DON.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND291_2026_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND291_2026_XU_PHAT_THUE_HOA_DON.jsonl",
-      "chunks": 3
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "3c1da845e96829df310ff9790a41bf80f4ba2061eee96c691acc068cdb4d951e",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND291_2026_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "ocr_text_sha256": "14aba218f11b0f63500dbcd208ce78d3cb141305534c2c5786ef838351fe0c4e",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND293_2025_LUONG_TOI_THIEU.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 14,
-      "extract_log": "data\\survey\\extracted\\ND293_2025_LUONG_TOI_THIEU.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND293_2025_LUONG_TOI_THIEU_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND293_2025_LUONG_TOI_THIEU.jsonl",
-      "chunks": 14
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "80d2943b04403338a18af20c488b4f215a98b023046ba3775f99b6e2cda93169",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND293_2025_LUONG_TOI_THIEU_OCR_DRAFT.txt",
+      "ocr_text_sha256": "4a4b4cbbbbac6aa4ed48ba9fcef2fb10656c876a5aa5cbbf24257f1d346c490c",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND310_2025_XU_PHAT_THUE_HOA_DON.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 16,
-      "extract_log": "data\\survey\\extracted\\ND310_2025_XU_PHAT_THUE_HOA_DON.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND310_2025_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND310_2025_XU_PHAT_THUE_HOA_DON.jsonl",
-      "chunks": 16
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "9c8a7f4ae823f42b396830912f82c65524b78081dbc6a8a604ba803f2b0d962d",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND310_2025_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "ocr_text_sha256": "65b15f45ed3594dbfcd9a6561546d5c98590dcec9356ecc82430f7b1cf451590",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "ND70_2025_HOA_DON_CHUNG_TU.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 74,
-      "extract_log": "data\\survey\\extracted\\ND70_2025_HOA_DON_CHUNG_TU.extract.log",
-      "ocr_text": "data\\survey\\extracted\\ND70_2025_HOA_DON_CHUNG_TU_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_ND70_2025_HOA_DON_CHUNG_TU.jsonl",
-      "chunks": 74
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "98abd34e952d976fbe6fcc99af12dc84df768bf54c131aa902c67f899c931c3a",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\ND70_2025_HOA_DON_CHUNG_TU_OCR_DRAFT.txt",
+      "ocr_text_sha256": "77b9e18f1f545406b30448b8c10cf44d61820730fc9072bcbfebd038f7d827d6",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "PHU_LUC_ND125_2020.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 1,
-      "extract_log": "data\\survey\\extracted\\PHU_LUC_ND125_2020.extract.log",
-      "ocr_text": "data\\survey\\extracted\\PHU_LUC_ND125_2020_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_PHU_LUC_ND125_2020.jsonl",
-      "chunks": 1
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "PAGE_FALLBACK_NO_ARTICLE_MARKERS",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "45cbf01734b86ae19fe22992f9d207b00662a879c13718c18027bfe664c57686",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\PHU_LUC_ND125_2020_OCR_DRAFT.txt",
+      "ocr_text_sha256": "4e087828cad903fd6d30642b7184900911aee6cdc5262015c5647da2657dcdd8",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "PHU_LUC_ND126_2020.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 147,
-      "extract_log": "data\\survey\\extracted\\PHU_LUC_ND126_2020.extract.log",
-      "ocr_text": "data\\survey\\extracted\\PHU_LUC_ND126_2020_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_PHU_LUC_ND126_2020.jsonl",
-      "chunks": 16
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "008daa92f4d699b69b9318c4a8e6fa7db8d73453305e1a4f155134656e26847b",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\PHU_LUC_ND126_2020_OCR_DRAFT.txt",
+      "ocr_text_sha256": "8f736250d6f9c73ffeec07621191947f23ec40bc0c2d405a6aae8065e9cd6c34",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "TT111_2013_TNCN.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 78,
-      "extract_log": "data\\survey\\extracted\\TT111_2013_TNCN.extract.log",
-      "ocr_text": "data\\survey\\extracted\\TT111_2013_TNCN_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_TT111_2013_TNCN.jsonl",
-      "chunks": 78
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "757131141172ebaff7ecd11ca18ee360cb4234c9fe0fab8a738bde4fc59c1522",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\TT111_2013_TNCN_OCR_DRAFT.txt",
+      "ocr_text_sha256": "2fbcf81ade70f139d6659cabea827052cc8ac2bbd881c658864c7479341c03b1",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "TT21_2026_BTC_QUAN_LY_THUE.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 8,
-      "extract_log": "data\\survey\\extracted\\TT21_2026_BTC_QUAN_LY_THUE.extract.log",
-      "ocr_text": "data\\survey\\extracted\\TT21_2026_BTC_QUAN_LY_THUE_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_TT21_2026_BTC_QUAN_LY_THUE.jsonl",
-      "chunks": 8
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "01a424c525a850ce92296fb1128f66ebfabd5bb101cfae2d4975f301f4c9248f",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\TT21_2026_BTC_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "ocr_text_sha256": "c6004630131d0da4049063f248daf03b8ff552b4241c6612b4ff9c6f03361c5e",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "TT32_2025_HOA_DON_CHUNG_TU.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 49,
-      "extract_log": "data\\survey\\extracted\\TT32_2025_HOA_DON_CHUNG_TU.extract.log",
-      "ocr_text": "data\\survey\\extracted\\TT32_2025_HOA_DON_CHUNG_TU_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_TT32_2025_HOA_DON_CHUNG_TU.jsonl",
-      "chunks": 49
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "88431d75855e9b8fa394c7afe3c1a204485caf648bc2355fd2fc8878a39fefa5",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\TT32_2025_HOA_DON_CHUNG_TU_OCR_DRAFT.txt",
+      "ocr_text_sha256": "830efdb3400e32eb83353c09718374342cf88a4cc3841973d95c8d1c725d3dc8",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "TT94_2025_BTC_QUAN_LY_THUE.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 3,
-      "extract_log": "data\\survey\\extracted\\TT94_2025_BTC_QUAN_LY_THUE.extract.log",
-      "ocr_text": "data\\survey\\extracted\\TT94_2025_BTC_QUAN_LY_THUE_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_TT94_2025_BTC_QUAN_LY_THUE.jsonl",
-      "chunks": 3
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "8da966d26e513472cd8b509e229b97d10cd7025c28249f497c9ef25aa5876f5e",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\TT94_2025_BTC_QUAN_LY_THUE_OCR_DRAFT.txt",
+      "ocr_text_sha256": "5979373af37daf7fadad96ece25ef2505b918278ffb1bd0cd13fb29168163c67",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "VBHN02_BTC_TNCN.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 80,
-      "extract_log": "data\\survey\\extracted\\VBHN02_BTC_TNCN.extract.log",
-      "ocr_text": "data\\survey\\extracted\\VBHN02_BTC_TNCN_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN02_BTC_TNCN.jsonl",
-      "chunks": 88
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "ae4ed2de4358a64beb2b38c1ec72434d0aa731cd757904a621d59fcf9ebb4d04",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\VBHN02_BTC_TNCN_OCR_DRAFT.txt",
+      "ocr_text_sha256": "74e540e2338b5d20c7c13177924fa01ed6e9b65c53f0e7944f189703e5a428bd",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "VBHN112_2026_TNCN.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 16,
-      "extract_log": "data\\survey\\extracted\\VBHN112_2026_TNCN.extract.log",
-      "ocr_text": "data\\survey\\extracted\\VBHN112_2026_TNCN_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN112_2026_TNCN.jsonl",
-      "chunks": 16
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "7be8f6acc114eade6952cbbdfb33e3b6c6574ee819722509b91c5cb2b160d0a7",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\VBHN112_2026_TNCN_OCR_DRAFT.txt",
+      "ocr_text_sha256": "323944e4387800621905995bd3510bdaa27cd47f0a6d424b5dd486e96b7ae927",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "VBHN15_2026_TRO_CAP_HUU_TRI.pdf",
-      "status": "ALREADY_PROCESSED",
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "0e26685a1cfe450ee5c92bb23e911912d2bfc23a27c3fbad910b61396486f51c",
       "pages": null,
       "extract_log": null,
-      "ocr_text": null,
-      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN15_2026_TRO_CAP_HUU_TRI.jsonl",
-      "chunks": 9
+      "ocr_text": "data\\survey\\extracted\\VBHN15_2026_TRO_CAP_HUU_TRI.txt",
+      "ocr_text_sha256": "61fbfb26fa07e780e2c90d897b748aae2f14b55e250643fd12410379b8dccf99",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "VBHN15_2026_XU_PHAT_THUE_HOA_DON.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 59,
-      "extract_log": "data\\survey\\extracted\\VBHN15_2026_XU_PHAT_THUE_HOA_DON.extract.log",
-      "ocr_text": "data\\survey\\extracted\\VBHN15_2026_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN15_2026_XU_PHAT_THUE_HOA_DON.jsonl",
-      "chunks": 59
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "0ef19267809172aee77985dbc80d6f4b28c2648dc8b6ec02bda7f93cdf5d4b76",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\VBHN15_2026_XU_PHAT_THUE_HOA_DON_OCR_DRAFT.txt",
+      "ocr_text_sha256": "41a2f47788a3eb8d4891dad90d7cdc82416cdd4bc47189528a241f7eca2a7411",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "VBHN18_2026_BO_LUAT_LAO_DONG.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 86,
-      "extract_log": "data\\survey\\extracted\\VBHN18_2026_BO_LUAT_LAO_DONG.extract.log",
-      "ocr_text": "data\\survey\\extracted\\VBHN18_2026_BO_LUAT_LAO_DONG_OCR_DRAFT.txt",
-      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN18_2026_BO_LUAT_LAO_DONG.jsonl",
-      "chunks": 12
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "5a01a5b4b778b78c7bc9372e3a7270735bd98c28160604bff95db06bb3345a6f",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted_32\\VBHN18_2026_BO_LUAT_LAO_DONG_OCR_DRAFT.txt",
+      "ocr_text_sha256": "b0460990294952485bb6c291c1ab91b652c4844751cc9f5c98f67cbb7c2d9d67",
+      "chunk_file": "data\\review\\legal_clause_candidates_32.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "chunks": 0
     },
     {
       "file": "VBHN18_2026_PHU_LUC_131.pdf",
-      "status": "ALREADY_PROCESSED",
-      "pages": 88,
-      "extract_log": "data\\survey\\extracted\\VBHN18_2026_PHU_LUC_131.extract.log",
-      "ocr_text": null,
-      "chunk_file": "data\\survey\\ocr_draft_corpus_VBHN18_2026_PHU_LUC_131.jsonl",
-      "chunks": 56
+      "status": "STRUCTURED_CANDIDATE",
+      "extraction_status": "STRUCTURED_CANDIDATE",
+      "review_status": "HUMAN_REVIEW_PENDING",
+      "structure_status": "STRUCTURED",
+      "provenance_status": "source_pdf_hash_recorded",
+      "encoding_status": "utf8_valid",
+      "source_pdf_sha256": "9f0ead44c45112ca46882b01036179c23772d1494f7af32024c07f2366a62d27",
+      "pages": null,
+      "extract_log": null,
+      "ocr_text": "data\\survey\\extracted\\VBHN18_2026_PHU_LUC_131.txt",
+      "ocr_text_sha256": "815c92018dce62062fa9f8f9d7db372741d6610fbf113d4c0f269721d204c98a",
+      "chunk_file": "data\\review\\legal_clause_candidates.jsonl",
+      "candidate_artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ],
+      "chunks": 0
     }
   ]
 }

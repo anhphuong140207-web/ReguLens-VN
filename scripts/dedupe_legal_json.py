@@ -1,4 +1,5 @@
 """Remove exact duplicate chunk records from the legal JSONL corpus."""
+
 from __future__ import annotations
 
 import json
@@ -25,7 +26,10 @@ def dedupe(path: Path) -> int:
         rows.append(row)
     if duplicates:
         temp = path.with_suffix(path.suffix + ".tmp")
-        temp.write_text("\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n", encoding="utf-8")
+        temp.write_text(
+            "\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n",
+            encoding="utf-8",
+        )
         temp.replace(path)
     return duplicates
 

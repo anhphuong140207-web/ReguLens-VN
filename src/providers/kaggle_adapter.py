@@ -1,4 +1,5 @@
 """Small adapter around the Kaggle benchmark provider used by the app."""
+
 from __future__ import annotations
 
 import json
@@ -47,7 +48,7 @@ def generate(
     prompt = f"""{system_prompt}
 
 selected_text: {selected_text}
-known_facts: {json.dumps(generation_config.get('known_facts') or {}, ensure_ascii=False)}
+known_facts: {json.dumps(generation_config.get("known_facts") or {}, ensure_ascii=False)}
 evidence:
 {chr(10).join(f"[{item.get('chunk_id', '')}] {item.get('text', '')}" for item in evidence_bundle)}
 allowed_evidence_ids: {json.dumps(sorted(allowed_evidence_ids), ensure_ascii=False)}

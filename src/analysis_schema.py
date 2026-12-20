@@ -1,9 +1,9 @@
 """Strict JSON schema validation for legal-policy LLM analysis."""
+
 from __future__ import annotations
 
 import hashlib
 from typing import Any
-
 
 CLAIM_STATUSES = {"violation", "no_violation_found", "need_more_information", "no_evidence"}
 ANALYSIS_STATUSES = {"completed", "partial", "failed"}
@@ -18,7 +18,15 @@ ANALYSIS_JSON_SCHEMA = {
             "type": "array",
             "items": {
                 "type": "object",
-                "required": ["claim_id", "original_text", "compliance_status", "detailed_analysis", "evidence_refs", "risks", "recommendations"],
+                "required": [
+                    "claim_id",
+                    "original_text",
+                    "compliance_status",
+                    "detailed_analysis",
+                    "evidence_refs",
+                    "risks",
+                    "recommendations",
+                ],
                 "properties": {
                     "claim_id": {"type": "string"},
                     "original_text": {"type": "string"},
@@ -116,13 +124,17 @@ def normalize_analysis_payload(
                 "detailed_analysis": detailed_analysis,
                 "evidence_refs": evidence_refs,
                 "risks": _string_list(raw_claim.get("risks", []), f"claims[{index}].risks", errors),
-                "recommendations": _string_list(raw_claim.get("recommendations", []), f"claims[{index}].recommendations", errors),
+                "recommendations": _string_list(
+                    raw_claim.get("recommendations", []), f"claims[{index}].recommendations", errors
+                ),
             }
         )
 
     risks = _string_list(payload.get("risks", []), "risks", errors)
     recommendations = _string_list(payload.get("recommendations", []), "recommendations", errors)
-    missing_information = _string_list(payload.get("missing_information", payload.get("missing_context", [])), "missing_information", errors)
+    missing_information = _string_list(
+        payload.get("missing_information", payload.get("missing_context", [])), "missing_information", errors
+    )
     status = payload.get("analysis_status") or "completed"
     if status not in ANALYSIS_STATUSES:
         errors.append("analysis_status is invalid")

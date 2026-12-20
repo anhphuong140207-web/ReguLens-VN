@@ -1,13 +1,14 @@
 """Kaggle Model Proxy provider backed by kaggle_benchmarks.llms."""
+
 from __future__ import annotations
 
-import logging
 import json
+import logging
 import os
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeoutError
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeoutError
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
-
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +36,7 @@ class KaggleProvider(LLMProvider):
                 raise RuntimeError(f"Kaggle model unavailable: {self.model}; available={available}")
 
             executor = ThreadPoolExecutor(max_workers=1)
+
             def invoke() -> object:
                 sink = StringIO()
                 ui_handler = getattr(getattr(kbench, "config", None), "ui_handler", None)

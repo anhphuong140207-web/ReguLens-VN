@@ -1,0 +1,19 @@
+{
+  "report_type": "structural_conflicts",
+  "candidate_files": [
+    "data\\review\\legal_clause_candidates.jsonl",
+    "data\\review\\legal_clause_candidates_32.jsonl"
+  ],
+  "candidate_records": 16774,
+  "unique_record_ids": 16774,
+  "duplicate_id_groups": 0,
+  "duplicate_extraction_groups": 162,
+  "structural_conflict_groups": 980,
+  "classification_counts": {
+    "STRUCTURAL_OR_TEXT_CONFLICT_REVIEW_REQUIRED": 643,
+    "PAGE_OVERLAP_OR_OCR_VARIATION": 337
+  },
+  "resolved_groups": 0,
+  "review_required_groups": 980,
+  "policy": "Distinct legal versions and unresolved OCR outputs are preserved; no automatic merge or deletion."
+}

@@ -1,0 +1,44 @@
+{
+  "report_type": "source_url_recovery",
+  "status": "PARTIAL_EXTERNAL_METADATA_MATCH",
+  "generated_at": "2026-12-06",
+  "policy": "These URLs match official portal metadata, but are not propagated to candidate records until the local PDF identity/hash and version are independently compared. No URL is inferred from a filename.",
+  "sources": [
+    {
+      "document_id": "ND12_2022_XU_PHAT_LAO_DONG",
+      "document_number": "12/2022/NĐ-CP",
+      "official_source_url": "https://vanban.chinhphu.vn/?classid=0&docid=205182&pageid=27160",
+      "source_verification_status": "official_metadata_match_local_pdf_comparison_pending",
+      "local_pdf": "data/survey/sources/ND12_2022_XU_PHAT_LAO_DONG.pdf",
+      "related_appendix_local_pdf": "data/survey/sources/ND12_2022_PHU_LUC_199_200.pdf",
+      "evidence": "Official portal search result identifies number, title, issuing authority, issue date, effective date, and attached PDF."
+    },
+    {
+      "document_id": "ND274_2025_CHAM_DONG_BHXH",
+      "document_number": "274/2025/NĐ-CP",
+      "official_source_url": "https://vanban.chinhphu.vn/?docid=215646&pageid=27160&typegroupid=4",
+      "source_verification_status": "official_metadata_match_local_pdf_comparison_pending",
+      "local_pdf": "data/survey/sources/ND274_2025_CHAM_DONG_BHXH.pdf",
+      "related_appendix_local_pdf": "data/survey/sources/ND274_2025_PHU_LUC_1515_1516.pdf",
+      "evidence": "Official portal page identifies number, title, issuing authority, issue date, effective date, and attached PDF."
+    },
+    {
+      "document_id": "VBHN15_2026_TRO_CAP_HUU_TRI",
+      "document_number": "15/2026/VBHN-NĐ-BYT",
+      "official_source_url": "https://vanban.chinhphu.vn/?docid=219381&orggroupid=4&pageid=27160",
+      "source_verification_status": "official_metadata_match_local_pdf_comparison_pending",
+      "local_pdf": "data/survey/sources/VBHN15_2026_TRO_CAP_HUU_TRI.pdf",
+      "evidence": "Official portal search result identifies the consolidated document number, title, issuing authority, issue date, and attached PDF."
+    },
+    {
+      "document_id": "ND283_2026_XU_PHAT_LAO_DONG_BHXH",
+      "document_number": "283/2026/NĐ-CP",
+      "official_source_url": "https://vanban.chinhphu.vn/?classid=1&docid=218871&orggroupid=2&pageid=27160",
+      "source_verification_status": "official_metadata_match_local_pdf_comparison_pending",
+      "local_pdf": "data/survey/sources/ND283_2026_XU_PHAT_LAO_DONG_BHXH.pdf",
+      "related_appendix_local_pdf": "data/survey/sources/ND283_2026_PHU_LUC_448.pdf",
+      "evidence": "Official portal search result identifies number, title, issuing authority, issue date, effective date, and attached PDF."
+    }
+  ],
+  "remaining": "URL metadata was not propagated to candidate records because local PDF content/hash/version comparison and page-level verification remain incomplete."
+}

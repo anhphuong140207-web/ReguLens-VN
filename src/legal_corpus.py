@@ -3,34 +3,154 @@
 Unreviewed, unknown-status, and superseded records are excluded by default.
 This keeps metadata files and candidate text from becoming evidence silently.
 """
+
 from __future__ import annotations
 
 import json
 from pathlib import Path
 from typing import Any
 
+from .integrity import require_eligible_corpus
 from .prepare import Chunk
-
 
 ALLOWED_REVIEW_STATES = {"approved"}
 ALLOWED_VALIDITY = {"effective", "partially_effective"}
 LEGAL_SCOPE_PHRASES = (
-    "thử việc", "hợp đồng lao động", "làm thêm", "thời giờ", "giờ làm việc",
-    "nghỉ hằng năm", "nghỉ phép", "ngày nghỉ", "tiền lương", "lao động",
+    "thử việc",
+    "hợp đồng lao động",
+    "hợp đồng thử việc",
+    "làm thêm",
+    "tăng ca",
+    "thời giờ",
+    "giờ làm việc",
+    "nghỉ hằng năm",
+    "nghỉ phép",
+    "ngày nghỉ",
+    "tiền lương",
+    "mức lương",
+    "lao động",
+    "hủy thỏa thuận",
+    "hủy bỏ hợp đồng",
+    "chấm dứt hợp đồng",
+    "bộ luật lao động",
+    "nghị định 145",
+)
+
+# Explicit non-legal task intents that must be rejected BEFORE legal keyword checks.
+NON_LEGAL_INTENT_MARKERS = (
+    # Explicit non-legal disclaimer / IT operations
+    (
+        "explicit_non_legal_request",
+        ("không đánh giá pháp lý", "không tư vấn pháp lý", "quy trình kỹ thuật sao lưu", "chỉ giải thích kỹ thuật"),
+    ),
+    # Programming / software engineering / algorithms / database design
+    (
+        "programming_or_it_task",
+        (
+            "viết chương trình",
+            "viết hàm",
+            "viết code",
+            "python",
+            "javascript",
+            "java ",
+            "c++",
+            "quicksort",
+            "thuật toán",
+            "tìm kiếm nhị phân",
+            "binary search",
+            "thiết kế cơ sở dữ liệu",
+            "cơ sở dữ liệu",
+            "khóa chính",
+            "khóa ngoại",
+            "checksum",
+            "sha-256",
+            "sao lưu mỗi đêm",
+            "máy chủ lưu",
+        ),
+    ),
+    # Translation tasks
+    (
+        "translation_task",
+        (
+            "dịch cụm từ",
+            "dịch từ ",
+            "dịch câu",
+            "dịch đoạn",
+            "phiên dịch cụm từ",
+            "phiên dịch",
+            "sang tiếng anh",
+            "sang tiếng việt",
+            "translate ",
+        ),
+    ),
+    # Math / physics / natural science tasks
+    (
+        "math_or_science_task",
+        (
+            "đạo hàm",
+            "tích phân",
+            "phương trình",
+            "f(x)",
+            "định luật coulomb",
+            "điện tích điểm",
+            "diện tích hình tròn",
+            "bán kính",
+            "chu vi hình",
+            "gia tốc trọng trường",
+            "phản ứng hóa học",
+        ),
+    ),
+    # Out-of-scope non-labor legal domains
+    (
+        "non_labor_legal_domain",
+        (
+            "thuế thu nhập cá nhân",
+            "quyền sử dụng đất",
+            "khung hình phạt",
+            "tội phạm",
+            "ly hôn",
+            "kết hôn",
+            "nhãn hiệu",
+            "vượt đèn đỏ",
+            "sở hữu trí tuệ",
+        ),
+    ),
 )
 
 
+def classify_legal_scope(query: str) -> tuple[bool, str]:
+    """Classify whether a single query/clause is in Vietnamese labor-law review scope.
+
+    Returns (in_scope, reason). Explicit non-legal intents (coding, translation,
+    math/physics, IT ops, explicit non-legal disclaimers) take precedence over
+    incidental labor keywords such as 'lương thử việc' in a Python coding prompt.
+    """
+    import unicodedata
+
+    normalized = " ".join(unicodedata.normalize("NFC", str(query or "")).casefold().split())
+    if not normalized:
+        return False, "empty_query"
+    for reason, markers in NON_LEGAL_INTENT_MARKERS:
+        if any(marker in normalized for marker in markers):
+            return False, reason
+    if any(phrase in normalized for phrase in LEGAL_SCOPE_PHRASES):
+        return True, "in_scope_labor_law"
+    return False, "no_labor_law_signal"
+
+
 def is_legal_scope_query(query: str) -> bool:
-    normalized = " ".join(query.lower().split())
-    proper_phrases = ("th\u1eed vi\u1ec7c", "h\u1ee3p \u0111\u1ed3ng lao \u0111\u1ed9ng", "l\u00e0m th\u00eam", "th\u1eddi gi\u1edd", "gi\u1edd l\u00e0m vi\u1ec7c", "ngh\u1ec9 h\u1eb1ng n\u0103m", "ngh\u1ec9 ph\u00e9p", "ng\u00e0y ngh\u1ec9", "ti\u1ec1n l\u01b0\u01a1ng", "lao \u0111\u1ed9ng")
-    return any(phrase in normalized for phrase in LEGAL_SCOPE_PHRASES) or any(phrase in normalized for phrase in proper_phrases)
+    in_scope, _ = classify_legal_scope(query)
+    return in_scope
 
 
 def filter_results_for_query(query: str, results: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Remove cross-topic legal hits when the query has a clear subject."""
     normalized = " ".join(query.lower().split())
     proper_topics = (
-        ("l\u00e0m th\u00eam", ("l\u00e0m th\u00eam", "t\u0103ng ca", "\u0111i\u1ec1u 107", "\u0111i\u1ec1u 60", "\u0111i\u1ec1u 61")),
+        (
+            "l\u00e0m th\u00eam",
+            ("l\u00e0m th\u00eam", "t\u0103ng ca", "\u0111i\u1ec1u 107", "\u0111i\u1ec1u 60", "\u0111i\u1ec1u 61"),
+        ),
         ("th\u1eed vi\u1ec7c", ("th\u1eed vi\u1ec7c", "\u0111i\u1ec1u 25")),
         ("ngh\u1ec9 h\u1eb1ng n\u0103m", ("ngh\u1ec9 h\u1eb1ng n\u0103m", "\u0111i\u1ec1u 113", "\u0111i\u1ec1u 66")),
     )
@@ -61,6 +181,12 @@ def load_legal_corpus(
     chunks: list[Chunk] = []
     seen: dict[str, str] = {}
     source_path = Path(path)
+    # Production loads fail closed. Explicit draft loading remains available
+    # only when the caller opts into both unapproved and unknown-status data.
+    if not include_unapproved and not include_unknown_status:
+        require_eligible_corpus(
+            source_path, source_path.parents[1] if source_path.name == "legal_corpus.jsonl" else None
+        )
     with source_path.open(encoding="utf-8") as source_file:
         rows = enumerate(source_file, 1)
         for line_number, line in rows:

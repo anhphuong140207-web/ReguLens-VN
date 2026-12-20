@@ -1,13 +1,13 @@
 """Shared, lightweight application configuration."""
+
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
-
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -1,0 +1,17 @@
+{
+  "benchmark_id": "TEXT-QUALITY-REVIEW-001",
+  "status": "BLOCKED_REFERENCE_CONSTRUCTION",
+  "sample_size": 300,
+  "available_verified_references": 0,
+  "ground_truth": "not available until source/page verification",
+  "metrics": {
+    "CER": "NOT_MEASURED",
+    "WER": "NOT_MEASURED",
+    "detection_precision": "NOT_MEASURED",
+    "detection_recall": "NOT_MEASURED",
+    "correction_accuracy": "NOT_MEASURED",
+    "overcorrection_rate": "NOT_MEASURED",
+    "protected_token_preservation": "NOT_MEASURED"
+  },
+  "policy": "Candidate/OCR output is not benchmark ground truth; no model output is used as reference."
+}

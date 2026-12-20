@@ -4,6 +4,7 @@ The script is intentionally conservative: if the PDF is image-only or the
 extracted text is too short, it exits with a clear instruction to provide OCR
 text. It never creates legal corpus chunks by itself.
 """
+
 from __future__ import annotations
 
 import argparse

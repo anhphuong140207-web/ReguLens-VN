@@ -1,9 +1,13 @@
-# Evaluation
+# `eval/` — Core Retrieval Evaluation Entrypoints (EN / VI)
 
-Chứa các chương trình chạy đánh giá retrieval và pipeline, tách khỏi test tự động.
+## English
+Standalone CLI evaluators for the core `src/retrieval.py` engine:
+- `benchmark_retrieval.py`: Compares BM25, dense, and hybrid retrieval on synthetic/local queries.
+- `run.py`: Runs baseline demo corpus retrieval checks.
+- `run_legal.py`: Benchmarks approved legal queries against `data/legal_corpus.jsonl` with strict `is_legal_scope_query` abstention checks.
 
-- `run.py`: entry point đánh giá tổng quát.
-- `run_legal.py`: đánh giá theo dữ liệu pháp luật.
-- `benchmark_retrieval.py`: benchmark các chiến lược retrieval.
-
-Input chuẩn nằm trong `data/eval/`; output sinh tự động nên đặt trong thư mục bị ignore, không commit nếu không có mục đích báo cáo.
+## Tiếng Việt
+Các script CLI đánh giá cho bộ truy xuất lõi `src/retrieval.py`:
+- `benchmark_retrieval.py`: So sánh BM25, dense và hybrid trên tập câu hỏi kiểm thử.
+- `run.py`: Chạy kiểm tra nhanh trên corpus demo.
+- `run_legal.py`: Đánh giá các câu hỏi pháp lý trên `data/legal_corpus.jsonl` kèm kiểm tra từ chối ngoài phạm vi `is_legal_scope_query`.

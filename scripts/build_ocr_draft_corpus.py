@@ -1,4 +1,5 @@
 """Convert confirmed OCR drafts into page-bounded, unapproved navigation chunks."""
+
 from __future__ import annotations
 
 import argparse
@@ -25,22 +26,22 @@ def build(input_path: Path, output_path: Path, document: dict, max_chars: int = 
                 continue
             suffix = f"P{page_number:03d}-{part_index // max_chars:02d}"
             record = {
-                    "chunk_id": f"{document['document_id']}::OCR-{suffix}",
-                    "provision_id": f"{document['document_id']}::OCR-{suffix}",
-                    "document_id": document["document_id"],
-                    "document_number": document["document_number"],
-                    "document_title": document["document_title"],
-                    "page_number": page_number,
-                    "raw_text": raw_text,
-                    "embedding_text": f"{document['document_title']}\nTrang {page_number}\n{raw_text}",
-                    "source_url": document["source_url"],
-                    "source_type": "official_pdf_user_confirmed_ocr_draft",
-                    "review_state": "user_confirmed_ocr_draft",
-                    "validity_status": document["validity_status"],
-                    "evidence_role": "draft_navigation_only",
-                    "ocr_source_file": input_path.name,
-                    "locator": f"Trang {page_number}, đoạn OCR {part_index // max_chars + 1}",
-                }
+                "chunk_id": f"{document['document_id']}::OCR-{suffix}",
+                "provision_id": f"{document['document_id']}::OCR-{suffix}",
+                "document_id": document["document_id"],
+                "document_number": document["document_number"],
+                "document_title": document["document_title"],
+                "page_number": page_number,
+                "raw_text": raw_text,
+                "embedding_text": f"{document['document_title']}\nTrang {page_number}\n{raw_text}",
+                "source_url": document["source_url"],
+                "source_type": "official_pdf_user_confirmed_ocr_draft",
+                "review_state": "user_confirmed_ocr_draft",
+                "validity_status": document["validity_status"],
+                "evidence_role": "draft_navigation_only",
+                "ocr_source_file": input_path.name,
+                "locator": f"Trang {page_number}, đoạn OCR {part_index // max_chars + 1}",
+            }
             output.write(json.dumps(record, ensure_ascii=False) + "\n")
             count += 1
         lines.clear()

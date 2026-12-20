@@ -1,0 +1,347 @@
+{
+  "generated_at": "2026-12-06T15:54:48.799372+00:00",
+  "entries": [
+    {
+      "file": "PHU_LUC_ND125_2020.pdf",
+      "task_type": "pending_structure_repair",
+      "affected_pages": "unknown",
+      "reason": "candidate fallback has no article markers",
+      "existing_artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ],
+      "retry_count": 0,
+      "status": "PENDING"
+    }
+  ],
+  "review_entries": [
+    {
+      "file": "LUAT09_2026_QH16_THUE.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "LUAT109_2025_TNCN.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "LUAT38_2019_QUAN_LY_THUE.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "LUAT41_2024_BHXH.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    },
+    {
+      "file": "LUAT50_2024_CONG_DOAN.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    },
+    {
+      "file": "LUAT74_2025_VIEC_LAM.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "LUAT84_2015_ATVSLD.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND125_2020_XU_PHAT_THUE_HOA_DON.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND126_2020_QUAN_LY_THUE.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND12_2022_PHU_LUC_199_200.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    },
+    {
+      "file": "ND12_2022_XU_PHAT_LAO_DONG.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND135_2020_TUOI_NGHI_HUU.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND145_2020_LAO_DONG.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND145_2020_PHU_LUC_1203_1204.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    },
+    {
+      "file": "ND145_2020_PHU_LUC_1205_1206.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    },
+    {
+      "file": "ND158_2025_BHXH_BAT_BUOC.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND159_2025_BHXH_TU_NGUYEN.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND162_2026_DIEU_CHINH_LUONG_HUU.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND176_2025_TRO_CAP_HUU_TRI_XA_HOI.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND219_2025_LAO_DONG_NUOC_NGOAI.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND233_2025_TAI_CHINH_BHXH.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND274_2025_CHAM_DONG_BHXH.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND274_2025_PHU_LUC_1515_1516.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    },
+    {
+      "file": "ND283_2026_PHU_LUC_448.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    },
+    {
+      "file": "ND283_2026_XU_PHAT_LAO_DONG_BHXH.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND291_2026_XU_PHAT_THUE_HOA_DON.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND293_2025_LUONG_TOI_THIEU.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND310_2025_XU_PHAT_THUE_HOA_DON.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "ND70_2025_HOA_DON_CHUNG_TU.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "PHU_LUC_ND125_2020.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "PHU_LUC_ND126_2020.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "TT111_2013_TNCN.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "TT21_2026_BTC_QUAN_LY_THUE.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "TT32_2025_HOA_DON_CHUNG_TU.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "TT94_2025_BTC_QUAN_LY_THUE.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "VBHN02_BTC_TNCN.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "VBHN112_2026_TNCN.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "VBHN15_2026_TRO_CAP_HUU_TRI.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    },
+    {
+      "file": "VBHN15_2026_XU_PHAT_THUE_HOA_DON.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "VBHN18_2026_BO_LUAT_LAO_DONG.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates_32.jsonl"
+      ]
+    },
+    {
+      "file": "VBHN18_2026_PHU_LUC_131.pdf",
+      "task_type": "human_review",
+      "status": "HUMAN_REVIEW_PENDING",
+      "artifacts": [
+        "data\\review\\legal_clause_candidates.jsonl"
+      ]
+    }
+  ],
+  "queue_policy": "OCR queue contains only extraction/OCR/structure work; human review is separate."
+}

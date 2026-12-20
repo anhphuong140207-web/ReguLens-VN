@@ -1,13 +1,15 @@
 """Comparable BM25, dense, and reciprocal-rank-fusion retrieval."""
+
 from __future__ import annotations
 
 import os
 import re
 import unicodedata
+from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 from time import perf_counter
-from typing import Any, Sequence
+from typing import Any
 
 import numpy as np
 from rank_bm25 import BM25Okapi
@@ -39,7 +41,14 @@ class RetrievalResult:
 
 
 class Retriever:
-    def __init__(self, chunks: list[Chunk], dense_model: str | None = None, *, dense_device: str = "auto", dense_batch_size: int = 32):
+    def __init__(
+        self,
+        chunks: list[Chunk],
+        dense_model: str | None = None,
+        *,
+        dense_device: str = "auto",
+        dense_batch_size: int = 32,
+    ):
         self.chunks = self._deduplicate_chunks(chunks)
         self.bm25_index = BM25Okapi([list(_tokenize_cached(c.text)) for c in self.chunks])
         self.encoder = None
@@ -52,8 +61,18 @@ class Retriever:
         if dense_model:
             try:
                 from sentence_transformers import SentenceTransformer
+
                 self.encoder = SentenceTransformer(dense_model, device=self._resolve_device(dense_device))
-                self.embeddings = np.asarray(self.encoder.encode([normalize_text(c.text) for c in self.chunks], batch_size=dense_batch_size, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False), dtype=np.float32)
+                self.embeddings = np.asarray(
+                    self.encoder.encode(
+                        [normalize_text(c.text) for c in self.chunks],
+                        batch_size=dense_batch_size,
+                        normalize_embeddings=True,
+                        convert_to_numpy=True,
+                        show_progress_bar=False,
+                    ),
+                    dtype=np.float32,
+                )
                 # encode(normalize_embeddings=True) already returns unit vectors;
                 # avoid allocating a second norms/division array for large corpora.
             except Exception as exc:
@@ -67,6 +86,7 @@ class Retriever:
             return requested
         try:
             import torch
+
             if torch.cuda.is_available():
                 return "cuda"
             if getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
@@ -104,7 +124,9 @@ class Retriever:
             candidates = candidates[selected]
         return [int(i) for i in candidates[np.argsort(-scores[candidates], kind="stable")]]
 
-    def _pack(self, order: list[int], scores: Sequence[float], method: str, k: int, elapsed: float) -> RetrievalResult:
+    def _pack(
+        self, order: list[int], scores: Sequence[float] | np.ndarray, method: str, k: int, elapsed: float
+    ) -> RetrievalResult:
         items = []
         seen_provisions: set[str] = set()
         for idx in order:
@@ -113,7 +135,18 @@ class Retriever:
             if provision_id in seen_provisions:
                 continue
             seen_provisions.add(provision_id)
-            items.append({"chunk_id": c.chunk_id, "provision_id": provision_id, "title": c.title, "text": c.text, "score": float(scores[idx]), "source": c.source, "parent_id": c.parent_id, "related_ids": c.related_ids or []})
+            items.append(
+                {
+                    "chunk_id": c.chunk_id,
+                    "provision_id": provision_id,
+                    "title": c.title,
+                    "text": c.text,
+                    "score": float(scores[idx]),
+                    "source": c.source,
+                    "parent_id": c.parent_id,
+                    "related_ids": c.related_ids or [],
+                }
+            )
             if len(items) >= k:
                 break
         return RetrievalResult(method, items, elapsed * 1000)
@@ -138,7 +171,12 @@ class Retriever:
         normalized_query = normalize_text(query)
         vector = self._dense_query_cache.get(normalized_query)
         if vector is None:
-            vector = np.asarray(self.encoder.encode([normalized_query], normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)[0], dtype=np.float32)
+            vector = np.asarray(
+                self.encoder.encode(
+                    [normalized_query], normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False
+                )[0],
+                dtype=np.float32,
+            )
             norm = float(np.linalg.norm(vector))
             if norm > 0:
                 vector = vector / norm
@@ -165,7 +203,18 @@ class Retriever:
         items = []
         for provision_id, score in sorted(ranks.items(), key=lambda x: -x[1]):
             c = by_provision[provision_id]
-            items.append({"chunk_id": c.chunk_id, "provision_id": provision_id, "title": c.title, "text": c.text, "score": score, "source": c.source, "parent_id": c.parent_id, "related_ids": c.related_ids or []})
+            items.append(
+                {
+                    "chunk_id": c.chunk_id,
+                    "provision_id": provision_id,
+                    "title": c.title,
+                    "text": c.text,
+                    "score": score,
+                    "source": c.source,
+                    "parent_id": c.parent_id,
+                    "related_ids": c.related_ids or [],
+                }
+            )
             if len(items) >= k:
                 break
         return RetrievalResult("hybrid", items, (perf_counter() - started) * 1000)
@@ -179,6 +228,18 @@ class Retriever:
             for related_id in [item.get("parent_id"), *(item.get("related_ids") or [])]:
                 if related_id and related_id in by_id and related_id not in seen:
                     c = by_id[related_id]
-                    expanded.append({"chunk_id": c.chunk_id, "provision_id": str(c.source.get("provision_id") or c.chunk_id), "title": c.title, "text": c.text, "score": 0.0, "source": c.source, "parent_id": c.parent_id, "related_ids": c.related_ids or [], "context_only": True})
+                    expanded.append(
+                        {
+                            "chunk_id": c.chunk_id,
+                            "provision_id": str(c.source.get("provision_id") or c.chunk_id),
+                            "title": c.title,
+                            "text": c.text,
+                            "score": 0.0,
+                            "source": c.source,
+                            "parent_id": c.parent_id,
+                            "related_ids": c.related_ids or [],
+                            "context_only": True,
+                        }
+                    )
                     seen.add(related_id)
         return expanded

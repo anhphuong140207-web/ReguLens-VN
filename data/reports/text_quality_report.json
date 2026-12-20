@@ -1,0 +1,27 @@
+{
+  "report_type": "text_quality",
+  "policy": "Confirmed source-grounded corrections are separate from suspected OCR/spelling issues; this audit never mutates text.",
+  "records": 16781,
+  "issue_counts": {
+    "DUPLICATED_WORD": 1680,
+    "MISSING_PAGE_PROVENANCE": 16781,
+    "MISSING_SOURCE_URL": 12165,
+    "OCR_GARBAGE": 562,
+    "OCR_LEGAL_REFERENCE": 3814,
+    "OCR_LETTER_DIGIT_CONFUSION": 126,
+    "PAGE_NUMBER_CONTAMINATION": 2132,
+    "UNUSUAL_CHARACTER": 2571,
+    "WORD_JOIN_ERROR": 3,
+    "WORD_SPLIT_ERROR": 1
+  },
+  "risk_bands": {
+    "CRITICAL": 634,
+    "HIGH_RISK": 1966,
+    "MINOR_ISSUES": 4579,
+    "NEEDS_REVIEW": 9602
+  },
+  "confirmed_corrections": 0,
+  "source_verified_corrections": 0,
+  "review_required_corrections": 5086,
+  "original_texts_changed": 0
+}

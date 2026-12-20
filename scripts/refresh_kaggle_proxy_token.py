@@ -1,11 +1,11 @@
 """Refresh the Kaggle access token used by the local Model Proxy setup."""
+
 from __future__ import annotations
 
 import os
 import shutil
 import subprocess
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV_FILES = (ROOT / ".env.kaggle", ROOT / ".env")
@@ -34,11 +34,7 @@ def replace_key(path: Path, token: str) -> None:
 def clear_key(path: Path) -> None:
     lines = path.read_text(encoding="utf-8").splitlines()
     path.write_text(
-        "\n".join(
-            "MODEL_PROXY_API_KEY=" if line.startswith("MODEL_PROXY_API_KEY=") else line
-            for line in lines
-        )
-        + "\n",
+        "\n".join("MODEL_PROXY_API_KEY=" if line.startswith("MODEL_PROXY_API_KEY=") else line for line in lines) + "\n",
         encoding="utf-8",
     )
 
@@ -65,7 +61,9 @@ def main() -> int:
         if path.exists():
             replace_key(path, token)
     os.environ["MODEL_PROXY_API_KEY"] = token
-    print(f"refreshed Kaggle Model Proxy token in {sum(path.exists() for path in ENV_FILES)} env file(s); token_length={len(token)}")
+    print(
+        f"refreshed Kaggle Model Proxy token in {sum(path.exists() for path in ENV_FILES)} env file(s); token_length={len(token)}"
+    )
     return 0
 
 

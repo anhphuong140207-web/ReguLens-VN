@@ -1,9 +1,10 @@
 """Validate local ReguLens dependencies and optionally probe Gemini."""
+
 from __future__ import annotations
 
-import os
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -25,6 +26,7 @@ def run_checks(require_gemini: bool = False) -> tuple[dict[str, object], bool]:
     healthy = True
     try:
         from google import genai  # noqa: F401
+
         checks["gemini_sdk"] = True
     except Exception as exc:
         checks["gemini_error"] = f"{type(exc).__name__}: {exc}"
@@ -32,6 +34,7 @@ def run_checks(require_gemini: bool = False) -> tuple[dict[str, object], bool]:
 
     try:
         from src.config import load_config
+
         load_config()
         checks["config"] = True
     except Exception as exc:
@@ -39,9 +42,12 @@ def run_checks(require_gemini: bool = False) -> tuple[dict[str, object], bool]:
         healthy = False
 
     try:
+        from src.integrity import validate_active_index
         from src.legal_corpus import load_legal_corpus
+
         corpus = ROOT / "data" / "legal_corpus.jsonl"
         load_legal_corpus(corpus)
+        validate_active_index(ROOT)
         checks["legal_corpus"] = True
     except Exception as exc:
         checks["legal_corpus_error"] = f"{type(exc).__name__}: {exc}"

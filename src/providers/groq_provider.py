@@ -1,11 +1,10 @@
 """Minimal Groq provider using the OpenAI-compatible API."""
+
 from __future__ import annotations
 
 import logging
 import os
 import re
-from typing import Any
-
 
 logger = logging.getLogger(__name__)
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
@@ -59,7 +58,9 @@ class GroqProvider(LLMProvider):
             return content
         except Exception as exc:
             status = getattr(exc, "status_code", None)
-            safe_message = re.sub(r"(?i)(api[_-]?key|authorization|bearer|token)\s*[:=]?\s*\S+", r"\1=<redacted>", str(exc))
+            safe_message = re.sub(
+                r"(?i)(api[_-]?key|authorization|bearer|token)\s*[:=]?\s*\S+", r"\1=<redacted>", str(exc)
+            )
             logger.exception(
                 "groq_generate_failed provider=groq model=%s endpoint=%s status=%s exception_type=%s message=%s",
                 self.model,

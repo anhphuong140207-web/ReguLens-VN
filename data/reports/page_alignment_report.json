@@ -1,0 +1,85 @@
+{
+  "report_type": "page_alignment",
+  "page_index_base": 0,
+  "source_page_base": 1,
+  "policy": "Only PAGE_VERIFIED mappings may satisfy production provenance; PAGE_PROPOSED and PAGE_AMBIGUOUS require review.",
+  "counts": {
+    "PAGE_AMBIGUOUS": 8,
+    "PAGE_NOT_FOUND": 2395,
+    "PAGE_PROPOSED": 9088,
+    "PAGE_VERIFIED": 5290
+  },
+  "canonical": [
+    {
+      "record_id": "BLLD2019_C3_D25_K2",
+      "document_id": "BLLD2019",
+      "source_pdf": "data\\raw\\45.signed.pdf",
+      "source_pdf_sha256": "a0c0fcc3b9e040bcdcab70191f0ab95952183be94a6f5bc6424e8d3e85697139",
+      "original_content_hash": "87226798400e1c9acd84c47282103eb08db4ccc39126c02e8710604e53a51ffb",
+      "record_source": "data\\legal_corpus.jsonl",
+      "alignment_status": "PAGE_NOT_FOUND",
+      "match_method": "source_page_text_unavailable"
+    },
+    {
+      "record_id": "BLLD_VBHN_2026_D25",
+      "document_id": "BLLD_VBHN_2026",
+      "source_pdf": "data\\raw\\18-vbhn-vpqh.pdf",
+      "source_pdf_sha256": "5a01a5b4b778b78c7bc9372e3a7270735bd98c28160604bff95db06bb3345a6f",
+      "original_content_hash": "a2360bee3b4bcc5945a61bc612287f05d89da115ea2a32a2f4016f33b0b6e4fc",
+      "record_source": "data\\legal_corpus.jsonl",
+      "alignment_status": "PAGE_NOT_FOUND",
+      "match_method": "source_page_text_unavailable"
+    },
+    {
+      "record_id": "BLLD_VBHN_2026_D107",
+      "document_id": "BLLD_VBHN_2026",
+      "source_pdf": "data\\raw\\18-vbhn-vpqh.pdf",
+      "source_pdf_sha256": "5a01a5b4b778b78c7bc9372e3a7270735bd98c28160604bff95db06bb3345a6f",
+      "original_content_hash": "f21b3925ea4f1478dd83a7fc86f87d38c5bba5c600bf89e7b4144e5f60b763f3",
+      "record_source": "data\\legal_corpus.jsonl",
+      "alignment_status": "PAGE_NOT_FOUND",
+      "match_method": "source_page_text_unavailable"
+    },
+    {
+      "record_id": "BLLD_VBHN_2026_D113",
+      "document_id": "BLLD_VBHN_2026",
+      "source_pdf": "data\\raw\\18-vbhn-vpqh.pdf",
+      "source_pdf_sha256": "5a01a5b4b778b78c7bc9372e3a7270735bd98c28160604bff95db06bb3345a6f",
+      "original_content_hash": "a0b7a28330307888a02454efe4c4c9394ebc2a9e7be0d885fa003e43cde847b1",
+      "record_source": "data\\legal_corpus.jsonl",
+      "alignment_status": "PAGE_NOT_FOUND",
+      "match_method": "source_page_text_unavailable"
+    },
+    {
+      "record_id": "ND145_2020_D60",
+      "document_id": "ND145_2020",
+      "source_pdf": "data\\raw\\145.signed.pdf",
+      "source_pdf_sha256": "a72a1ff295cc06fbddd335d57257688f5118826968cd8b62d58f50fc1554b230",
+      "original_content_hash": "8c342a326331e441b6b696ee08c73ab4ab45190c88f6a8853e6ef93c759fb887",
+      "record_source": "data\\legal_corpus.jsonl",
+      "alignment_status": "PAGE_NOT_FOUND",
+      "match_method": "source_page_text_unavailable"
+    },
+    {
+      "record_id": "ND145_2020_D61",
+      "document_id": "ND145_2020",
+      "source_pdf": "data\\raw\\145.signed.pdf",
+      "source_pdf_sha256": "a72a1ff295cc06fbddd335d57257688f5118826968cd8b62d58f50fc1554b230",
+      "original_content_hash": "6634cabf64ef59a7c3e0a655cbaa6e69e284c7f3103ff0a2e57bae770f138493",
+      "record_source": "data\\legal_corpus.jsonl",
+      "alignment_status": "PAGE_NOT_FOUND",
+      "match_method": "source_page_text_unavailable"
+    },
+    {
+      "record_id": "ND145_2020_D66",
+      "document_id": "ND145_2020",
+      "source_pdf": "data\\raw\\145.signed.pdf",
+      "source_pdf_sha256": "a72a1ff295cc06fbddd335d57257688f5118826968cd8b62d58f50fc1554b230",
+      "original_content_hash": "b249b5833e9cdced84bb45d651a054d985867a2177f0468e0bb6cbc1e153fdc6",
+      "record_source": "data\\legal_corpus.jsonl",
+      "alignment_status": "PAGE_NOT_FOUND",
+      "match_method": "source_page_text_unavailable"
+    }
+  ],
+  "candidate_total": 16774
+}

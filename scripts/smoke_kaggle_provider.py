@@ -1,4 +1,5 @@
 """Live smoke test for Kaggle Model Proxy only."""
+
 from __future__ import annotations
 
 import os

@@ -46,8 +46,7 @@ def build_dictionary() -> dict[str, str]:
                 candidates[plain(word)][word] += 1
     result = {}
     for key, counts in candidates.items():
-        best, count = counts.most_common(1)[0]
-        total = sum(counts.values())
+        best, _count = counts.most_common(1)[0]
         # Only restore a form when the corpus gives a strong signal.
         if len(key) >= 3 and len(counts) == 1 and key not in plain_forms:
             result[key] = best

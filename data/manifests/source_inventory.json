@@ -1,0 +1,436 @@
+{
+  "inventory_version": "1.0",
+  "source_dir": "data\\survey\\sources",
+  "file_count": 43,
+  "pdf_count": 41,
+  "items": [
+    {
+      "path": "data\\survey\\sources\\LUAT09_2026_QH16_THUE.pdf",
+      "sha256": "d9207c14c9af462454dd7ce9ef5b23c8a22dfea8d3462438be9ffd3897a1f94e",
+      "bytes": 176913,
+      "readable": true,
+      "page_count": 2,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\LUAT109_2025_TNCN.pdf",
+      "sha256": "b169757e9015d3618d4b81640fbeb26bae9498a45bd8560467c3a71ce1a1c560",
+      "bytes": 6797837,
+      "readable": true,
+      "page_count": 15,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\LUAT38_2019_QUAN_LY_THUE.pdf",
+      "sha256": "a8efac5685b982e4ea765f49d898b5118932de0738a0315bc17545a58957d2d7",
+      "bytes": 5413255,
+      "readable": true,
+      "page_count": 87,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\LUAT41_2024_BHXH.pdf",
+      "sha256": "d46db2fcf0a62e8d788f99612071c881bbba0e00ec1992691f615fd1832ce8e8",
+      "bytes": 1311363,
+      "readable": true,
+      "page_count": 88,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\LUAT50_2024_CONG_DOAN.pdf",
+      "sha256": "7ddcbdf2d1db00d6d6a85ca01a086f8ed729ad3bba8d24a31913aec84965314e",
+      "bytes": 260498,
+      "readable": true,
+      "page_count": 25,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\LUAT74_2025_VIEC_LAM.pdf",
+      "sha256": "64bc8c066afea584cd661d040b5e12996e797a9dc7460f1a0c12181d98f7e3c7",
+      "bytes": 1230315,
+      "readable": true,
+      "page_count": 26,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\LUAT84_2015_ATVSLD.pdf",
+      "sha256": "7b2eb250573593b9bd479e164f27269ed8d5cb6f9ffb5bc30266d7f8c9f27f1a",
+      "bytes": 4629724,
+      "readable": true,
+      "page_count": 59,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND125_2020_XU_PHAT_THUE_HOA_DON.pdf",
+      "sha256": "965d027aade955b2f187c4651d9669204ceb612801793edc11be5597674c3356",
+      "bytes": 4158252,
+      "readable": true,
+      "page_count": 87,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND126_2020_QUAN_LY_THUE.pdf",
+      "sha256": "310648e80396d267610946458e7fdd71ba87ef538b009d6574ed21514de3f7ca",
+      "bytes": 7183367,
+      "readable": true,
+      "page_count": 119,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND12_2022_PHU_LUC_199_200.pdf",
+      "sha256": "eb67613dfc009e3450f7055349d04ece229b4f3284191cb85787ed72aa979207",
+      "bytes": 1153557,
+      "readable": true,
+      "page_count": 95,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND12_2022_XU_PHAT_LAO_DONG.pdf",
+      "sha256": "6773588aae73522a26ddb1d5e5f4551912008e0ac62fcc0117be3e95e79c7ae1",
+      "bytes": 4766689,
+      "readable": true,
+      "page_count": 83,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND135_2020_TUOI_NGHI_HUU.pdf",
+      "sha256": "3e14d2e05041c12b6d71739dbb958015e0604eed41a6432e6d8cbbd4276455b0",
+      "bytes": 697036,
+      "readable": true,
+      "page_count": 15,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND145_2020_LAO_DONG.pdf",
+      "sha256": "a72a1ff295cc06fbddd335d57257688f5118826968cd8b62d58f50fc1554b230",
+      "bytes": 6176759,
+      "readable": true,
+      "page_count": 122,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND145_2020_PHU_LUC_1203_1204.pdf",
+      "sha256": "3131bee5778b06390f4f62fcffb751fdd78bf14f1a834ae17e0f9c1f319ca65a",
+      "bytes": 1256507,
+      "readable": true,
+      "page_count": 95,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND145_2020_PHU_LUC_1205_1206.pdf",
+      "sha256": "38de13854df47d0e27ee497b86272f874742cea7e68f1be26d81587ff95f170b",
+      "bytes": 2743013,
+      "readable": true,
+      "page_count": 47,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND158_2025_BHXH_BAT_BUOC.pdf",
+      "sha256": "51b605010600da706432e19bf80bada5f099f66806e3eba502517febc70d3e95",
+      "bytes": 2276739,
+      "readable": true,
+      "page_count": 52,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND159_2025_BHXH_TU_NGUYEN.pdf",
+      "sha256": "8ffa3bdce6cdf2856eb0ffd21161dc194d38f8c7ff88114b91e24ea3d7b07b36",
+      "bytes": 760542,
+      "readable": true,
+      "page_count": 17,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND162_2026_DIEU_CHINH_LUONG_HUU.pdf",
+      "sha256": "3d414f6371723f29a2bdec70d94951b2705751bb90e7e964dd919622390c494f",
+      "bytes": 309720,
+      "readable": true,
+      "page_count": 5,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND176_2025_TRO_CAP_HUU_TRI_XA_HOI.pdf",
+      "sha256": "7942675d74c11a731cc3d57fcbd218e85aad853b7e881fbe0988ad2d2edfeb3f",
+      "bytes": 381990,
+      "readable": true,
+      "page_count": 10,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND219_2025_LAO_DONG_NUOC_NGOAI.pdf",
+      "sha256": "4757806c7e00ecdee50184e7c563732ca83bb559ea74f2d5578458efb42a184f",
+      "bytes": 1409245,
+      "readable": true,
+      "page_count": 34,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND233_2025_TAI_CHINH_BHXH.pdf",
+      "sha256": "1a2d2abf9da60819f6ae20db6f9cf5af3d073778f7754ffe481b216d04c046d5",
+      "bytes": 2171405,
+      "readable": true,
+      "page_count": 55,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND274_2025_CHAM_DONG_BHXH.pdf",
+      "sha256": "41364e90f8f10f76755ea52fcfd95aba75c53a3e1a1d1ab76f7a945842ec93ac",
+      "bytes": 685537,
+      "readable": true,
+      "page_count": 14,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND274_2025_PHU_LUC_1515_1516.pdf",
+      "sha256": "aa2a35fa9e7dd0f421df8c67da6062c5e7168531d00b1d8f5e0ae3521cffd37b",
+      "bytes": 261785,
+      "readable": true,
+      "page_count": 14,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND283_2026_PHU_LUC_448.pdf",
+      "sha256": "ab560daeae424731d6c817ec6bf302358694d6c411f72e2c06123dad4bb82e68",
+      "bytes": 1545687,
+      "readable": true,
+      "page_count": 100,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND283_2026_XU_PHAT_LAO_DONG_BHXH.pdf",
+      "sha256": "b99a15a503d63e5da9ba3125a9f23a3970933eb2ffc8830fa7d579f5962b0e58",
+      "bytes": 4373852,
+      "readable": true,
+      "page_count": 100,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND291_2026_XU_PHAT_THUE_HOA_DON.pdf",
+      "sha256": "3c1da845e96829df310ff9790a41bf80f4ba2061eee96c691acc068cdb4d951e",
+      "bytes": 1271954,
+      "readable": true,
+      "page_count": 3,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND293_2025_LUONG_TOI_THIEU.pdf",
+      "sha256": "80d2943b04403338a18af20c488b4f215a98b023046ba3775f99b6e2cda93169",
+      "bytes": 711910,
+      "readable": true,
+      "page_count": 14,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND310_2025_XU_PHAT_THUE_HOA_DON.pdf",
+      "sha256": "9c8a7f4ae823f42b396830912f82c65524b78081dbc6a8a604ba803f2b0d962d",
+      "bytes": 782307,
+      "readable": true,
+      "page_count": 16,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\ND70_2025_HOA_DON_CHUNG_TU.pdf",
+      "sha256": "98abd34e952d976fbe6fcc99af12dc84df768bf54c131aa902c67f899c931c3a",
+      "bytes": 2806910,
+      "readable": true,
+      "page_count": 74,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\PHU_LUC_ND125_2020.pdf",
+      "sha256": "45cbf01734b86ae19fe22992f9d207b00662a879c13718c18027bfe664c57686",
+      "bytes": 164387,
+      "readable": true,
+      "page_count": 1,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\PHU_LUC_ND126_2020.pdf",
+      "sha256": "008daa92f4d699b69b9318c4a8e6fa7db8d73453305e1a4f155134656e26847b",
+      "bytes": 5836798,
+      "readable": true,
+      "page_count": 147,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\TT111_2013_TNCN.pdf",
+      "sha256": "757131141172ebaff7ecd11ca18ee360cb4234c9fe0fab8a738bde4fc59c1522",
+      "bytes": 3461741,
+      "readable": true,
+      "page_count": 78,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\TT21_2026_BTC_QUAN_LY_THUE.pdf",
+      "sha256": "01a424c525a850ce92296fb1128f66ebfabd5bb101cfae2d4975f301f4c9248f",
+      "bytes": 2828004,
+      "readable": true,
+      "page_count": 8,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\TT32_2025_HOA_DON_CHUNG_TU.pdf",
+      "sha256": "88431d75855e9b8fa394c7afe3c1a204485caf648bc2355fd2fc8878a39fefa5",
+      "bytes": 7080597,
+      "readable": true,
+      "page_count": 49,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\TT94_2025_BTC_QUAN_LY_THUE.pdf",
+      "sha256": "8da966d26e513472cd8b509e229b97d10cd7025c28249f497c9ef25aa5876f5e",
+      "bytes": 222664,
+      "readable": true,
+      "page_count": 3,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\VBHN02_BTC_TNCN.pdf",
+      "sha256": "ae4ed2de4358a64beb2b38c1ec72434d0aa731cd757904a621d59fcf9ebb4d04",
+      "bytes": 3383636,
+      "readable": true,
+      "page_count": 80,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\VBHN112_2026_TNCN.pdf",
+      "sha256": "7be8f6acc114eade6952cbbdfb33e3b6c6574ee819722509b91c5cb2b160d0a7",
+      "bytes": 6836177,
+      "readable": true,
+      "page_count": 16,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\VBHN15_2026_TRO_CAP_HUU_TRI.pdf",
+      "sha256": "0e26685a1cfe450ee5c92bb23e911912d2bfc23a27c3fbad910b61396486f51c",
+      "bytes": 1290295,
+      "readable": true,
+      "page_count": 14,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\VBHN15_2026_TRO_CAP_HUU_TRI.txt",
+      "sha256": "61fbfb26fa07e780e2c90d897b748aae2f14b55e250643fd12410379b8dccf99",
+      "bytes": 40665,
+      "readable": true,
+      "artifact_type": "text_artifact",
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\VBHN15_2026_XU_PHAT_THUE_HOA_DON.pdf",
+      "sha256": "0ef19267809172aee77985dbc80d6f4b28c2648dc8b6ec02bda7f93cdf5d4b76",
+      "bytes": 21852957,
+      "readable": true,
+      "page_count": 59,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\VBHN18_2026_BO_LUAT_LAO_DONG.pdf",
+      "sha256": "5a01a5b4b778b78c7bc9372e3a7270735bd98c28160604bff95db06bb3345a6f",
+      "bytes": 38999953,
+      "readable": true,
+      "page_count": 86,
+      "has_text_layer": false,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\VBHN18_2026_PHU_LUC_131.pdf",
+      "sha256": "9f0ead44c45112ca46882b01036179c23772d1494f7af32024c07f2366a62d27",
+      "bytes": 2296937,
+      "readable": true,
+      "page_count": 88,
+      "has_text_layer": true,
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    },
+    {
+      "path": "data\\survey\\sources\\VBHN18_2026_PHU_LUC_131.txt",
+      "sha256": "815c92018dce62062fa9f8f9d7db372741d6610fbf113d4c0f269721d204c98a",
+      "bytes": 271441,
+      "readable": true,
+      "artifact_type": "text_artifact",
+      "duplicate_paths": [],
+      "provenance_status": "source_artifact_hash_recorded"
+    }
+  ]
+}

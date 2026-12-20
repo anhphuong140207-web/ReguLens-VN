@@ -1,0 +1,28 @@
+{
+  "snapshot_id": "corpus_2026-12-06_core_recovered_v5",
+  "schema_version": "1.0",
+  "corpus_checksum": "cd564d7a51fb33c9d62286da616070801f692c0c4e5f6de029447d4cc8718b34",
+  "corpus_file_sha256": "0031acae00b92d81ce172c71ef14b4a891f690577d99839183a894c90462ebd8",
+  "source_registry_version": "source_registry.json@working-tree",
+  "approved_record_count": 6,
+  "provenance_only_record_count": 1,
+  "candidate_record_count": 0,
+  "quarantined_record_count": 0,
+  "included_document_versions": [
+    "BLLD_VBHN_2026@corpus_2026-12-06_core_recovered_v1",
+    "ND145_2020@corpus_2026-12-06_core_recovered_v1"
+  ],
+  "build_timestamp": "2026-12-06T15:24:15.067087+00:00",
+  "code_version": "a6f34dda509ddbf18e90e81910aa0441b54f6488",
+  "validator_results": {
+    "eligible": 7,
+    "duplicates": 0,
+    "errors": []
+  },
+  "coverage_limitations": [
+    "Core reviewed records only; candidate and OCR material excluded.",
+    "Graph artifacts not built."
+  ],
+  "deterministic_order": "document_id, article_number, locator, chunk_id",
+  "platform": "Windows-10-10.0.19045-SP0"
+}

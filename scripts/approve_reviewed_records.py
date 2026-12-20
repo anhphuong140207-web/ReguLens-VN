@@ -1,10 +1,10 @@
 """Apply an explicit human confirmation to the reviewed draft records."""
+
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 from pathlib import Path
-
 
 PATH = Path(__file__).resolve().parents[1] / "data" / "legal_corpus.jsonl"
 CONFIRMED = {
@@ -45,11 +45,11 @@ def main() -> None:
         if row.get("chunk_id") not in CONFIRMED:
             continue
         row["review_note"] = "Human-confirmed against the official PDF after correction review."
-        row["parent_ids"] = [
-            parent_id for parent_id in row.get("parent_ids", []) if parent_id in existing_ids
-        ]
+        row["parent_ids"] = [parent_id for parent_id in row.get("parent_ids", []) if parent_id in existing_ids]
 
-    PATH.write_text("\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n", encoding="utf-8")
+    PATH.write_text(
+        "\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n", encoding="utf-8"
+    )
     print(f"Approved {len(found)} records: {', '.join(sorted(found))}")
 
 

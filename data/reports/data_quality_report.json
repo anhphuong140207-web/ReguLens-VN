@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-06T16:27:13.606849+00:00",
+  "source_coverage": {
+    "source_artifacts": 43,
+    "source_pdfs": 41,
+    "verified_hashes": 43,
+    "unreadable": 0
+  },
+  "extraction_quality": {
+    "ocr_drafts": 32,
+    "mapped_ocr_pdfs": 32,
+    "fallback_structure": 1
+  },
+  "candidate_artifacts": [
+    {
+      "path": "data\\review\\legal_clause_candidates.jsonl",
+      "exists": true,
+      "count": 5713,
+      "empty_chunks": 0,
+      "whitespace_only": 0,
+      "length_bins": {
+        "241-1000": 1440,
+        "41-240": 3765,
+        "1-40": 460,
+        ">1000": 48
+      },
+      "duplicate_id_groups": 0,
+      "duplicate_id_examples": {},
+      "conflicting_structural_groups": 28,
+      "conflict_examples": {
+        "ND12_2022_PHU_LUC_199_200|candidate_from_local_pdf_2026-11-09|38|Điều 38, Khoản 75": 2,
+        "ND12_2022_PHU_LUC_199_200|candidate_from_local_pdf_2026-11-09|53|Điều 53, Khoản 2": 2,
+        "ND145_2020_PHU_LUC_1205_1206|candidate_from_local_pdf_2026-11-09|1|Điều 1": 3,
+        "ND145_2020_PHU_LUC_1205_1206|candidate_from_local_pdf_2026-11-09|2|Điều 2": 3,
+        "ND145_2020_PHU_LUC_1205_1206|candidate_from_local_pdf_2026-11-09|3|Điều 3": 3,
+        "ND145_2020_PHU_LUC_1205_1206|candidate_from_local_pdf_2026-11-09|3|Điều 3, Khoản 1": 4,
+        "ND145_2020_PHU_LUC_1205_1206|candidate_from_local_pdf_2026-11-09|3|Điều 3, Khoản 2": 4,
+        "ND145_2020_PHU_LUC_1205_1206|candidate_from_local_pdf_2026-11-09|3|Điều 3, Khoản 3": 4,
+        "ND145_2020_PHU_LUC_1205_1206|candidate_from_local_pdf_2026-11-09|3|Điều 3, Khoản 4": 4,
+        "ND145_2020_PHU_LUC_1205_1206|candidate_from_local_pdf_2026-11-09|3|Điều 3, Khoản 5": 4
+      },
+      "missing_page": 5713,
+      "missing_source_reference": 0,
+      "missing_source_url": 1104,
+      "mojibake_records": 0,
+      "min_length": 9,
+      "max_length": 6185
+    },
+    {
+      "path": "data\\review\\legal_clause_candidates_32.jsonl",
+      "exists": true,
+      "count": 11061,
+      "empty_chunks": 0,
+      "whitespace_only": 0,
+      "length_bins": {
+        "241-1000": 3555,
+        "41-240": 6289,
+        "1-40": 805,
+        ">1000": 412
+      },
+      "duplicate_id_groups": 0,
+      "duplicate_id_examples": {},
+      "conflicting_structural_groups": 952,
+      "conflict_examples": {
+        "LUAT109_2025_TNCN|candidate_from_local_pdf_2026-11-09|7|Điều 7, Khoản 1": 2,
+        "LUAT109_2025_TNCN|candidate_from_local_pdf_2026-11-09|7|Điều 7, Khoản 2": 2,
+        "LUAT109_2025_TNCN|candidate_from_local_pdf_2026-11-09|7|Điều 7, Khoản 3": 2,
+        "LUAT109_2025_TNCN|candidate_from_local_pdf_2026-11-09|13|Điều 13, Khoản 1": 3,
+        "LUAT109_2025_TNCN|candidate_from_local_pdf_2026-11-09|13|Điều 13, Khoản 2": 3,
+        "LUAT109_2025_TNCN|candidate_from_local_pdf_2026-11-09|13|Điều 13, Khoản 3": 3,
+        "LUAT109_2025_TNCN|candidate_from_local_pdf_2026-11-09|23|Điều 23, Khoản 1": 2,
+        "LUAT109_2025_TNCN|candidate_from_local_pdf_2026-11-09|23|Điều 23, Khoản 2": 2,
+        "LUAT38_2019_QUAN_LY_THUE|candidate_from_local_pdf_2026-11-09|3|Điều 3, Khoản 1": 2,
+        "LUAT38_2019_QUAN_LY_THUE|candidate_from_local_pdf_2026-11-09|3|Điều 3, Khoản 2": 2
+      },
+      "missing_page": 11061,
+      "missing_source_reference": 0,
+      "missing_source_url": 11061,
+      "mojibake_records": 0,
+      "min_length": 8,
+      "max_length": 17655
+    }
+  ],
+  "corpus": {
+    "path": "data\\legal_corpus.jsonl",
+    "exists": true,
+    "count": 7,
+    "empty_chunks": 0,
+    "whitespace_only": 0,
+    "length_bins": {
+      "41-240": 1,
+      "241-1000": 3,
+      ">1000": 3
+    },
+    "duplicate_id_groups": 0,
+    "duplicate_id_examples": {},
+    "conflicting_structural_groups": 0,
+    "conflict_examples": {},
+    "missing_page": 7,
+    "missing_source_reference": 0,
+    "missing_source_url": 0,
+    "mojibake_records": 0,
+    "min_length": 115,
+    "max_length": 1825
+  },
+  "retrieval": {
+    "active_index_status": "disabled_or_invalid:IntegrityError",
+    "dense_status": "unavailable",
+    "candidate_leakage": 0,
+    "quarantine_leakage": 0,
+    "production_chunks": 0
+  },
+  "disk": {
+    "root": "D:\\RAG",
+    "free_bytes": 19791491072,
+    "total_bytes": 42321571840
+  },
+  "summary": {
+    "source_pdfs": 41,
+    "ocr_drafts": 32,
+    "candidate_records": 16774,
+    "approved_field_records": 7,
+    "quarantined_records": 1,
+    "duplicate_groups_candidates": 0,
+    "missing_page_candidate_records": 16774,
+    "missing_source_url_candidate_records": 12165,
+    "production_chunks": 0,
+    "active_index": "disabled_or_invalid:IntegrityError",
+    "dense": "unavailable",
+    "disk_free_gb": 18.43
+  }
+}

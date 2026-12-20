@@ -1,31 +1,30 @@
 """Evidence assembly, Gemini generation, and output validation."""
+
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import os
 import re
-from time import monotonic, perf_counter, sleep
 from threading import Lock
+from time import monotonic, perf_counter, sleep
 from typing import Any
 
-from .prepare import Chunk
-from .review_contract import normalize_report_markdown, validate_report
-from .observability import log_stage
-from .document_parser import article_units_for_analysis
 from .analysis_schema import ANALYSIS_JSON_SCHEMA, normalize_analysis_payload
+from .document_parser import article_units_for_analysis
 from .gemini_runtime import (
     GeminiRequestError,
     classify_error,
     create_client,
     is_retryable,
-    retry_after_seconds,
     retry_attempts,
     retry_base_seconds,
     retry_max_delay_seconds,
     total_timeout_seconds,
 )
-
+from .observability import log_stage
+from .prepare import Chunk
+from .review_contract import normalize_report_markdown, validate_report
 
 _GEMINI_FAILURES = 0
 _GEMINI_OPEN_UNTIL = 0.0
@@ -95,23 +94,36 @@ def _model_candidates() -> list[str]:
     return list(dict.fromkeys([primary, *configured]))[: 1 + max_fallbacks]
 
 
-def _stable_analysis_key(selected_text: str, evidence: list[dict[str, Any]], model: str, document_id: str = "", known_facts: dict[str, Any] | None = None) -> str:
+def _stable_analysis_key(
+    selected_text: str,
+    evidence: list[dict[str, Any]],
+    model: str,
+    document_id: str = "",
+    known_facts: dict[str, Any] | None = None,
+) -> str:
     evidence_payload = []
     for item in sorted(evidence, key=lambda value: _evidence_id(value)):
-        evidence_payload.append({
-            "id": _evidence_id(item),
-            "text": _evidence_text(item),
-            "document_id": item.get("document_id") or (item.get("source") or {}).get("document_id"),
-            "version": item.get("document_version") or (item.get("source") or {}).get("snapshot_id"),
-        })
-    payload = json.dumps({
-        "selected_text": selected_text,
-        "evidence": evidence_payload,
-        "model": model,
-        "document_id": document_id,
-        "known_facts": known_facts or {},
-        "prompt_version": _PROMPT_VERSION,
-    }, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        evidence_payload.append(
+            {
+                "id": _evidence_id(item),
+                "text": _evidence_text(item),
+                "document_id": item.get("document_id") or (item.get("source") or {}).get("document_id"),
+                "version": item.get("document_version") or (item.get("source") or {}).get("snapshot_id"),
+            }
+        )
+    payload = json.dumps(
+        {
+            "selected_text": selected_text,
+            "evidence": evidence_payload,
+            "model": model,
+            "document_id": document_id,
+            "known_facts": known_facts or {},
+            "prompt_version": _PROMPT_VERSION,
+        },
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
@@ -171,7 +183,9 @@ def _retryable_call(call: Any, *, model: str, trace_id: str, request_id: str) ->
                 delay = min(delay, max(0, error.retry_after_seconds))
             if perf_counter() - total_started + delay >= total_timeout_seconds():
                 raise GeminiRequestError(
-                    "TIMEOUT", "gemini", model,
+                    "TIMEOUT",
+                    "gemini",
+                    model,
                     "Gemini vượt quá thời gian xử lý tối đa. Bạn có thể thử lại.",
                 ) from exc
             if delay > 0:
@@ -198,7 +212,9 @@ def _generate_cached(
                     cache_key = prior[1]
         cached = _cache_get(cache_key)
         if cached is not None:
-            log_stage("llm_cache_hit", trace_id=trace_id, request_id=request_id, model=models[0], cache_key=cache_key[:12])
+            log_stage(
+                "llm_cache_hit", trace_id=trace_id, request_id=request_id, model=models[0], cache_key=cache_key[:12]
+            )
             return cached, True, cache_key
 
         last_error: GeminiRequestError | None = None
@@ -220,7 +236,13 @@ def _generate_cached(
                     with _ANALYSIS_CACHE_LOCK:
                         _ANALYSIS_IDEMPOTENCY[idempotency_key] = (monotonic(), cache_key)
                 if index:
-                    log_stage("llm_model_fallback", trace_id=trace_id, request_id=request_id, model=model, reason="primary_rate_limited")
+                    log_stage(
+                        "llm_model_fallback",
+                        trace_id=trace_id,
+                        request_id=request_id,
+                        model=model,
+                        reason="primary_rate_limited",
+                    )
                 return generated, False, cache_key
             except GeminiRequestError as exc:
                 last_error = exc
@@ -255,6 +277,7 @@ List numbers, conditions, or requirements not found in evidence.
 ### 5. Hành động đề xuất
 Identify text to change or facts the user must provide.
 Do not use a code fence. Do not reveal chain-of-thought or internal reasoning. Keep `detailed_analysis` to at most 45 words per claim and `assessment` to at most 150 words. Use only the minimum evidence needed for each conclusion."""
+
 
 def citation_quote(text: str, limit: int = 240) -> str:
     if len(text) <= limit:
@@ -314,7 +337,11 @@ def _with_response_schema(
     result["analysis_status"] = analysis_status
     result["retrieval_result"] = _retrieval_result(evidence, "success" if evidence else "empty")
     result["llm_analysis"] = (
-        {key: value for key, value in result.items() if key not in {"retrieval_result", "llm_analysis", "analysis_status"}}
+        {
+            key: value
+            for key, value in result.items()
+            if key not in {"retrieval_result", "llm_analysis", "analysis_status"}
+        }
         if analysis_status == "success"
         else None
     )
@@ -323,7 +350,9 @@ def _with_response_schema(
     return result
 
 
-def expand_context(results: list[dict[str, Any]], chunks: list[Chunk], include_parent: bool = True) -> list[dict[str, Any]]:
+def expand_context(
+    results: list[dict[str, Any]], chunks: list[Chunk], include_parent: bool = True
+) -> list[dict[str, Any]]:
     by_id = {c.chunk_id: c for c in chunks}
     output = list(results)
     present = {x["chunk_id"] for x in output}
@@ -333,7 +362,19 @@ def expand_context(results: list[dict[str, Any]], chunks: list[Chunk], include_p
             for context_id in context_ids:
                 if context_id and context_id not in present and context_id in by_id:
                     context = by_id[context_id]
-                    output.append({"chunk_id": context.chunk_id, "provision_id": str(context.source.get("provision_id") or context.chunk_id), "title": context.title, "text": context.text, "score": 0.0, "source": context.source, "parent_id": context.parent_id, "related_ids": context.related_ids or [], "context_only": True})
+                    output.append(
+                        {
+                            "chunk_id": context.chunk_id,
+                            "provision_id": str(context.source.get("provision_id") or context.chunk_id),
+                            "title": context.title,
+                            "text": context.text,
+                            "score": 0.0,
+                            "source": context.source,
+                            "parent_id": context.parent_id,
+                            "related_ids": context.related_ids or [],
+                            "context_only": True,
+                        }
+                    )
                     present.add(context_id)
     return output
 
@@ -354,14 +395,18 @@ def empty_analysis(reason: str, evidence: list[dict[str, Any]]) -> dict[str, Any
 
 
 def retrieval_only_review(evidence: list[dict[str, Any]]) -> dict[str, Any]:
-    return _with_response_schema({
-        "status": "retrieval_only",
-        "assessment": None,
-        "citations": [],
-        "missing_context": ["Đã truy xuất, chưa phân tích bằng LLM."],
-        "next_questions": [],
-        "evidence_ids": [_evidence_id(x) for x in evidence],
-    }, evidence, analysis_status="not_run")
+    return _with_response_schema(
+        {
+            "status": "retrieval_only",
+            "assessment": None,
+            "citations": [],
+            "missing_context": ["Đã truy xuất, chưa phân tích bằng LLM."],
+            "next_questions": [],
+            "evidence_ids": [_evidence_id(x) for x in evidence],
+        },
+        evidence,
+        analysis_status="not_run",
+    )
 
 
 def validate_analysis(value: dict[str, Any], evidence: list[dict[str, Any]]) -> dict[str, Any]:
@@ -506,13 +551,14 @@ evidence:
                 raise IncompleteReportError(f"Proposition {index} thiếu claim.")
             normalized_proposition = dict(proposition)
             normalized_proposition["claim_id"] = str(
-                proposition.get("claim_id")
-                or "claim_" + hashlib.sha256(claim.strip().encode("utf-8")).hexdigest()[:16]
+                proposition.get("claim_id") or "claim_" + hashlib.sha256(claim.strip().encode("utf-8")).hexdigest()[:16]
             )
             normalized_proposition["claim"] = claim
             normalized_proposition["comment"] = comment
             normalized_proposition["status"] = proposition.get("compliance_status") or proposition.get("status")
-            normalized_proposition["evidence_ids"] = proposition.get("evidence_refs") or proposition.get("evidence_ids") or []
+            normalized_proposition["evidence_ids"] = (
+                proposition.get("evidence_refs") or proposition.get("evidence_ids") or []
+            )
             normalized_propositions.append(normalized_proposition)
         value["propositions"] = normalized_propositions
         normalized_schema, schema_errors = normalize_analysis_payload(
@@ -542,9 +588,7 @@ evidence:
             mode="production",
         )
         if report_errors:
-            raise IncompleteReportError(
-                "Báo cáo không đủ 5 phần hoặc không hợp lệ: " + " | ".join(report_errors)
-            )
+            raise IncompleteReportError("Báo cáo không đủ 5 phần hoặc không hợp lệ: " + " | ".join(report_errors))
         value["provider"] = "gemini"
         value["model"] = model
         return validate_analysis(value, evidence)
@@ -577,7 +621,7 @@ evidence:
         raise
 
 
-def _generate_with_kaggle(
+def _generate_with_kaggle_adapter(
     selected_text: str,
     known_facts: dict[str, Any],
     evidence: list[dict[str, Any]],
@@ -613,15 +657,17 @@ def _generate_with_kaggle(
         raise IncompleteReportError("Kaggle response does not contain a complete legal analysis schema.")
     propositions = []
     for claim in normalized_schema["claims"]:
-        propositions.append({
-            "claim_id": claim["claim_id"],
-            "claim": claim["original_text"],
-            "comment": claim["detailed_analysis"],
-            "status": claim["compliance_status"],
-            "evidence_ids": claim["evidence_refs"],
-            "risks": claim["risks"],
-            "recommendations": claim["recommendations"],
-        })
+        propositions.append(
+            {
+                "claim_id": claim["claim_id"],
+                "claim": claim["original_text"],
+                "comment": claim["detailed_analysis"],
+                "status": claim["compliance_status"],
+                "evidence_ids": claim["evidence_refs"],
+                "risks": claim["risks"],
+                "recommendations": claim["recommendations"],
+            }
+        )
     value["propositions"] = propositions
     value["claims"] = normalized_schema["claims"]
     value["analysis_schema"] = normalized_schema
@@ -643,10 +689,13 @@ def _repair_kaggle_report(markdown: str, propositions: list[dict[str, Any]]) -> 
     value = normalize_report_markdown(markdown)
     statuses = {item.get("status") for item in propositions}
     expected = (
-        "C\u00f3 vi ph\u1ea1m" if "violation" in statuses else
-        "C\u1ea7n th\u00eam d\u1eef ki\u1ec7n" if "need_more_information" in statuses else
-        "Kh\u00f4ng c\u00f3 b\u1eb1ng ch\u1ee9ng" if statuses and statuses <= {"no_evidence"} else
-        "Ch\u01b0a th\u1ea5y vi ph\u1ea1m"
+        "C\u00f3 vi ph\u1ea1m"
+        if "violation" in statuses
+        else "C\u1ea7n th\u00eam d\u1eef ki\u1ec7n"
+        if "need_more_information" in statuses
+        else "Kh\u00f4ng c\u00f3 b\u1eb1ng ch\u1ee9ng"
+        if statuses and statuses <= {"no_evidence"}
+        else "Ch\u01b0a th\u1ea5y vi ph\u1ea1m"
     )
     # The model often emits "Có vi phạm." without the bold marker required by
     # the renderer contract. Replace only the first section's conclusion.
@@ -689,7 +738,7 @@ def _run_kaggle_fallback(
     if not _kaggle_fallback_allowed(gemini_error):
         return None
     try:
-        generated = _generate_with_kaggle(
+        generated = _generate_with_kaggle_adapter(
             selected_text,
             known_facts,
             evidence,
@@ -754,9 +803,7 @@ def _generate_with_text_provider(
     """Generate and validate one report through a text provider."""
     import json as _json
 
-    evidence_text = "\n\n".join(
-        f"[{_evidence_id(item)}] {_evidence_text(item)}" for item in evidence
-    )
+    evidence_text = "\n\n".join(f"[{_evidence_id(item)}] {_evidence_text(item)}" for item in evidence)
     prompt = f"""You review Vietnamese labor policy using only the supplied evidence. Return JSON only.
 {REPORT_INSTRUCTION}
 
@@ -796,15 +843,17 @@ evidence:
         raise IncompleteReportError(f"{provider_name} analysis schema invalid: " + " | ".join(schema_errors))
     propositions = []
     for claim in normalized_schema["claims"]:
-        propositions.append({
-            "claim_id": claim["claim_id"],
-            "claim": claim["original_text"],
-            "comment": claim["detailed_analysis"],
-            "status": claim["compliance_status"],
-            "evidence_ids": claim["evidence_refs"],
-            "risks": claim["risks"],
-            "recommendations": claim["recommendations"],
-        })
+        propositions.append(
+            {
+                "claim_id": claim["claim_id"],
+                "claim": claim["original_text"],
+                "comment": claim["detailed_analysis"],
+                "status": claim["compliance_status"],
+                "evidence_ids": claim["evidence_refs"],
+                "risks": claim["risks"],
+                "recommendations": claim["recommendations"],
+            }
+        )
     value["propositions"] = propositions
     value["claims"] = normalized_schema["claims"]
     value["analysis_schema"] = normalized_schema
@@ -823,11 +872,18 @@ evidence:
     return validate_analysis(value, evidence)
 
 
-def _generate_with_groq(selected_text: str, known_facts: dict[str, Any], evidence: list[dict[str, Any]], *, document_id: str) -> dict[str, Any]:
+def _generate_with_groq(
+    selected_text: str, known_facts: dict[str, Any], evidence: list[dict[str, Any]], *, document_id: str
+) -> dict[str, Any]:
     from .providers.groq_provider import GroqProvider
+
     return _generate_with_text_provider(
-        selected_text, known_facts, evidence, document_id=document_id,
-        provider=GroqProvider(), provider_name="groq",
+        selected_text,
+        known_facts,
+        evidence,
+        document_id=document_id,
+        provider=GroqProvider(),
+        provider_name="groq",
     )
 
 
@@ -849,7 +905,9 @@ def _parse_json_text(raw_text: str) -> dict[str, Any]:
     return value
 
 
-def _generate_with_kaggle(selected_text: str, known_facts: dict[str, Any], evidence: list[dict[str, Any]], *, document_id: str) -> dict[str, Any]:
+def _generate_with_kaggle(
+    selected_text: str, known_facts: dict[str, Any], evidence: list[dict[str, Any]], *, document_id: str
+) -> dict[str, Any]:
     from .providers.kaggle_provider import KaggleProvider
 
     evidence_ids = {_evidence_id(item) for item in evidence}
@@ -888,7 +946,9 @@ evidence:
         raise ValueError("selection_id and assessment must be strings")
     if not isinstance(value["evidence_ids"], list) or not all(item in evidence_ids for item in value["evidence_ids"]):
         raise ValueError("Kaggle evidence_ids contains an unknown ID")
-    if not isinstance(value["missing_context"], list) or not all(isinstance(item, str) for item in value["missing_context"]):
+    if not isinstance(value["missing_context"], list) or not all(
+        isinstance(item, str) for item in value["missing_context"]
+    ):
         raise ValueError("missing_context must be an array of strings")
     try:
         value["coverage"] = max(0.0, min(1.0, float(value["coverage"])))
@@ -901,31 +961,37 @@ evidence:
         "no_obvious_conflict": "no_violation_found",
         "insufficient_evidence": "no_evidence",
     }
-    value.update({
-        "provider": "kaggle",
-        "model": os.getenv("KAGGLE_MODEL", ""),
-        "analysis_status": "completed",
-        "claims": [{
-            "claim_id": value["selection_id"],
-            "original_text": selected_text,
-            "compliance_status": status_map[value["status"]],
-            "detailed_analysis": value["assessment"],
-            "evidence_refs": value["evidence_ids"],
-            "risks": [],
-            "recommendations": [value["next_action"]],
-        }],
-        "propositions": [{
-            "claim_id": value["selection_id"],
-            "claim": selected_text,
-            "comment": value["assessment"],
-            "status": status_map[value["status"]],
-            "evidence_ids": value["evidence_ids"],
-            "risks": [],
-            "recommendations": [value["next_action"]],
-        }],
-        "missing_context": value["missing_context"],
-        "assessment": value["assessment"],
-    })
+    value.update(
+        {
+            "provider": "kaggle",
+            "model": os.getenv("KAGGLE_MODEL", ""),
+            "analysis_status": "completed",
+            "claims": [
+                {
+                    "claim_id": value["selection_id"],
+                    "original_text": selected_text,
+                    "compliance_status": status_map[value["status"]],
+                    "detailed_analysis": value["assessment"],
+                    "evidence_refs": value["evidence_ids"],
+                    "risks": [],
+                    "recommendations": [value["next_action"]],
+                }
+            ],
+            "propositions": [
+                {
+                    "claim_id": value["selection_id"],
+                    "claim": selected_text,
+                    "comment": value["assessment"],
+                    "status": status_map[value["status"]],
+                    "evidence_ids": value["evidence_ids"],
+                    "risks": [],
+                    "recommendations": [value["next_action"]],
+                }
+            ],
+            "missing_context": value["missing_context"],
+            "assessment": value["assessment"],
+        }
+    )
     return value
 
 
@@ -944,12 +1010,8 @@ def generate_review(
     if not evidence:
         return empty_analysis("Không tìm thấy evidence trong corpus hiện tại.", evidence)
     provider_name = os.getenv("LLM_PROVIDER", "kaggle").lower()
-    cache_model = (
-        f"{provider_name}:{os.getenv('GROQ_MODEL' if provider_name == 'groq' else 'KAGGLE_MODEL', '')}"
-    )
-    provider_cache_key = _stable_analysis_key(
-        selected_text, evidence, cache_model, document_id, known_facts
-    )
+    cache_model = f"{provider_name}:{os.getenv('GROQ_MODEL' if provider_name == 'groq' else 'KAGGLE_MODEL', '')}"
+    provider_cache_key = _stable_analysis_key(selected_text, evidence, cache_model, document_id, known_facts)
     cached_result = _cache_get(provider_cache_key)
     if cached_result is not None:
         cached_result["cache_hit"] = True
@@ -1027,88 +1089,42 @@ def generate_review(
             )
     if os.getenv("LLM_PROVIDER", "groq").lower() in {"disabled", "none", "off"}:
         return retrieval_only_review(evidence)
-    # Prefer the live Kaggle proxy when configured. This avoids waiting for
-    # Gemini retries before reaching the already-available fallback provider.
-    if False and os.getenv("LLM_PREFER_KAGGLE", "false").strip().lower() in {"1", "true", "yes"}:
-        try:
-            generated = _generate_with_kaggle(
-                selected_text,
-                known_facts,
-                evidence,
-                document_id=document_id,
-                trace_id=trace_id,
-                request_id=request_id,
-            )
-            result = _with_response_schema(generated, evidence, analysis_status="success")
-            result["provider"] = "kaggle"
-            result["cache_hit"] = False
-            return result
-        except Exception as preferred_error:
-            log_stage(
-                "preferred_provider_error",
-                trace_id=trace_id,
-                request_id=request_id,
-                provider="kaggle",
-                error_type=type(preferred_error).__name__,
-            )
-            from .providers.kaggle_adapter import KaggleAdapterError
-            if isinstance(preferred_error, KaggleAdapterError):
-                error = {
-                    "error_code": preferred_error.error_code,
-                    "provider": "kaggle",
-                    "model": preferred_error.model,
-                    "user_message": str(preferred_error),
-                }
-            elif isinstance(preferred_error, IncompleteReportError):
-                error = {
-                    "error_code": "KAGGLE_SCHEMA_INVALID",
-                    "provider": "kaggle",
-                    "model": os.getenv("KAGGLE_MODEL") or os.getenv("LLM_DEFAULT", ""),
-                    "user_message": str(preferred_error),
-                }
-            else:
-                error = {
-                    "error_code": "KAGGLE_PROVIDER_ERROR",
-                    "provider": "kaggle",
-                    "model": os.getenv("KAGGLE_MODEL") or os.getenv("LLM_DEFAULT", ""),
-                    "user_message": "Kaggle provider error; xem log kỹ thuật để biết chi tiết.",
-                }
-            # Kaggle is the explicitly selected provider in this mode. Do not
-            # silently switch to Gemini and do not discard retrieved evidence.
-            return _with_response_schema(
-                {
-                    "status": "generation_failed",
-                    "assessment": None,
-                    "citations": [],
-                    "missing_context": [error["user_message"]],
-                    "next_questions": [],
-                    "evidence_ids": [_evidence_id(x) for x in evidence],
-                    "error": error,
-                },
-                evidence,
-                analysis_status="failed",
-            )
+    # Note: Legacy LLM_PREFER_KAGGLE bypass before Gemini is intentionally disabled;
+    # explicit Kaggle selection is handled above via LLM_PROVIDER=kaggle.
     if not os.getenv("GEMINI_API_KEY"):
         return retrieval_only_review(evidence)
     if monotonic() < _GEMINI_QUOTA_UNTIL:
         remaining = max(1, int(_GEMINI_QUOTA_UNTIL - monotonic()))
         error = GeminiRequestError(
-            "QUOTA_EXHAUSTED", "gemini", _model_candidates()[0],
+            "QUOTA_EXHAUSTED",
+            "gemini",
+            _model_candidates()[0],
             "Gemini đang trong thời gian cooldown do hết quota theo ngày. Vui lòng thử lại sau.",
             remaining,
         )
         fallback_result = _run_kaggle_fallback(
-            selected_text, known_facts, evidence,
-            document_id=document_id, trace_id=trace_id, request_id=request_id,
+            selected_text,
+            known_facts,
+            evidence,
+            document_id=document_id,
+            trace_id=trace_id,
+            request_id=request_id,
             gemini_error=error,
         )
         if fallback_result is not None:
             return fallback_result
         return _with_response_schema(
-            {"status": "llm_error", "assessment": None, "citations": [],
-             "missing_context": [error.user_message], "next_questions": [],
-             "evidence_ids": [_evidence_id(x) for x in evidence], "error": error.as_dict()},
-            evidence, analysis_status="failed",
+            {
+                "status": "llm_error",
+                "assessment": None,
+                "citations": [],
+                "missing_context": [error.user_message],
+                "next_questions": [],
+                "evidence_ids": [_evidence_id(x) for x in evidence],
+                "error": error.as_dict(),
+            },
+            evidence,
+            analysis_status="failed",
         )
     try:
         generated, cache_hit, cache_key = _generate_cached(
@@ -1132,8 +1148,12 @@ def generate_review(
                 cooldown = 3600.0
             _GEMINI_QUOTA_UNTIL = monotonic() + (exc.retry_after_seconds or cooldown)
         fallback_result = _run_kaggle_fallback(
-            selected_text, known_facts, evidence,
-            document_id=document_id, trace_id=trace_id, request_id=request_id,
+            selected_text,
+            known_facts,
+            evidence,
+            document_id=document_id,
+            trace_id=trace_id,
+            request_id=request_id,
             gemini_error=exc,
         )
         if fallback_result is not None:
